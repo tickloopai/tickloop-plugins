@@ -20,11 +20,11 @@
 
 **AI 可以换，做好的东西不用重来。**
 
-Tickloop 为支持 Claude 格式插件的 Agent 发布的插件；同一个插件也是一个 pi 包，它的 Skills 和服务器也能装进其他 Agent。
+Tickloop 为支持 Claude 格式插件的 Agent 发布的插件；同一个插件也是一个 pi 包，它的技能和服务器也能装进其他 Agent。
 
 | 插件 | 用途 |
 | --- | --- |
-| [`tickloop-artifacts`](plugins/tickloop-artifacts/README.md) | 保存在你 Tickloop 账号里的网页、文档、幻灯片、设计、设计系统、数据、Motion、白板、电子表格、站点，以及制作它们的 Skills。 |
+| [`tickloop-artifacts`](plugins/tickloop-artifacts/README.md) | 保存在你 Tickloop 账号里的网页、文档、幻灯片、设计、设计系统、数据、Motion、白板、电子表格、站点，以及制作它们的技能。 |
 
 ## Claude Code
 
@@ -108,7 +108,7 @@ pi remove git:github.com/tickloopai/tickloop-plugins
 
 ## 其他 Agent
 
-Cursor、Gemini CLI、OpenCode、GitHub Copilot、Windsurf 等 Agent 没有自己的插件格式，可以用两个跨 Agent 的安装工具装上同样的 Skills 和服务器：[`skills`](https://github.com/vercel-labs/skills) 把 Skills 复制进每个 Agent 的 Skills 目录，[`add-mcp`](https://github.com/neon-solutions/add-mcp) 把 `tickloop-artifacts` 加进每个 Agent 的 MCP 配置。两个工具都会问你要设置哪些 Agent；用 `-a <agent>` 可以指定一个，例如 `-a cursor`。`skills` 需要 Node.js 22.20 或更高版本。
+Cursor、Gemini CLI、OpenCode、GitHub Copilot、Windsurf 等 Agent 没有自己的插件格式，可以用两个跨 Agent 的安装工具装上同样的技能和服务器：[`skills`](https://github.com/vercel-labs/skills) 把技能复制进每个 Agent 的技能目录，[`add-mcp`](https://github.com/neon-solutions/add-mcp) 把 `tickloop-artifacts` 加进每个 Agent 的 MCP 配置。两个工具都会问你要设置哪些 Agent；用 `-a <agent>` 可以指定一个，例如 `-a cursor`。`skills` 需要 Node.js 22.20 或更高版本。
 
 安装：
 
@@ -119,9 +119,9 @@ npx add-mcp https://tickloop.ai/artifacts/mcp -g --name tickloop-artifacts --hea
 
 登录：Agent 第一次使用 Tickloop 作品的工具时，会用它自己的 MCP 登录流程让你登录 Tickloop，通常在浏览器里完成。
 
-确认：`npx skills list -g` 列出这些 Skills，`npx add-mcp list -g` 在每个 Agent 下列出 `tickloop-artifacts`。
+确认：`npx skills list -g` 列出这些技能，`npx add-mcp list -g` 在每个 Agent 下列出 `tickloop-artifacts`。
 
-更新：服务器地址不变，只需更新 Skills。下面这条命令会更新所有用 `skills` 全局安装的 Skills：
+更新：服务器地址不变，只需更新技能。下面这条命令会更新所有用 `skills` 全局安装的技能：
 
 ```
 npx skills update -g
