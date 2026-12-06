@@ -140,7 +140,7 @@ script, `set` it (`if_version`). Every later write of the script keeps the state
 
 When a film first speaks, this whole close in place of the one SKILL.md quotes (and finalize.md's "Stop"), with the film's url after its first sentence, unless a tool's reply plainly says a card is showing:
 
-> Here's your animation. It has captions and a voiceover in a synthetic voice, and starts muted: the speaker button turns the sound on.
+> Here's your animation. It has captions and a voiceover in a synthetic voice.
 > Only you, and your organization if you have one, hear the voice from the link;
 > Export says so if a video won't include the voice;
 > and its recordings are kept until you delete the animation.

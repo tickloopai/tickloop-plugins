@@ -25,7 +25,7 @@ Never republish: the store is the truth. `list` `modules` (and `assets`) first, 
 
 Change only what was asked: a scene's module, `scenes.json` for order, names, seconds and `desc`, or `base.css` and `shared.js` for something across the film. Then `set` just those, and keep names stable. A scene added, dropped or retimed goes by "A change", so that the score still fits. A thing on `W` that is to change everywhere changes where it's drawn, once: in `shared.js`, or at the head of the scene that first shows it. A small change stays small: the richness of a finished scene is no reason to redraw it.
 
-If you're unsure what they mean, ask one clear question, and name your pick when offering options. Then apply the change in one pass. Tell the user what changed, in their words. Music they asked for goes as "The music: [mood], [two instruments]." After a first score, add "It starts muted: the speaker button turns the sound on."
+If you're unsure what they mean, ask one clear question, and name your pick when offering options. Then apply the change in one pass. Tell the user what changed, in their words. Music they asked for goes as "The music: [mood], [two instruments]."
 
 ## A change
 

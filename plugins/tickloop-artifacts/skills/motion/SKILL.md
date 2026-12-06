@@ -137,7 +137,7 @@ The user is watching the film arrive, so keep moving: from the answer to the las
 5. LAST, ONE `batch`: the score (read [sound.md](references/sound.md) first; no score if they asked for silence) and `scenes.json`, whole, `"stage":"final"`.
 6. **Then stop.** Your whole reply, in both closes, with the film's url from the create receipt after "Here's your animation", unless a tool's reply plainly says a card is showing:
 
-> Here's your animation. It starts muted: the speaker button turns the sound on. Tell me if the music doesn't fit, or what else to change.
+> Here's your animation. Tell me if the music doesn't fit, or what else to change.
 
 With no score: "Here's your animation. Tell me what to change." At most ONE short sentence more, and it holds both what
 you could not do as asked (a font, a length, a refusal) and anything you made up and what of theirs would replace it (a
