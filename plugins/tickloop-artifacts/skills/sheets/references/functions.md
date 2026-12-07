@@ -67,8 +67,8 @@
   refused. Set it when asked, or first in Sheets that you just made, if you know where the person is. Never guess, and
   never replace one unasked.
 - THE LOCALE is the whole Sheets' too: `"locale"` in `readSheets`. `{"kind":"setLocale","locale":"de-DE"}` sets it, one
-  of `en-US`, `en-GB`, `de-DE`, `es-ES`, `fr-FR` and `it-IT` (any other is refused with `localeNotKnown`). It rewrites
-  no cell, but each `shown` changes; a formula's answer does not. Set it
+  of `en-US`, `en-GB`, `de-DE`, `es-ES`, `fr-FR`, `it-IT` and `zh-CN` (any other is refused with `localeNotKnown`). It
+  rewrites no cell, but each `shown` changes; a formula's answer does not. Set it
   when asked, or first in Sheets that you just made, if they are in `en-US` and you know where the person is. Never
   guess.
 - WHAT A FORMULA'S CELL SHOWS: `DATE`, `EDATE`, `EOMONTH`, `WORKDAY` and `TODAY` show a date, and `NOW` a date and a
