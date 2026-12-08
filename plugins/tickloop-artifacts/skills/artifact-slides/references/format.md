@@ -4,7 +4,7 @@ Slides markup is a closed subset of HTML with inline styles. The service parses 
 
 ## Structure
 
-- Each Slide is one file, `project/slides/<id>.html`, holding exactly one `<section>` whose `id` is the file's name; `project/deck.json` orders them and names the cover ([the deck's files](deck-files.md)). Nothing else sits in the file: no `<html>`, `<head>`, `<body>`, `<style>`, `<script>`, `<link>` or loose text. Comments are dropped.
+- Each Slide is one file, `project/slides/<id>.html`, holding exactly one `<section>` whose `id` is the file's name; `project/deck.json` orders them and names the cover ([the deck's files](deck-files.md)). Nothing else sits in the file: no `<html>`, `<head>`, `<body>`, `<style>`, `<script>`, `<link>` or loose text. Comments are dropped. A design system's `styles.css` and `tokens.css` in the deck are never linked: write the values they set into each element's `style` ([the deck's files](deck-files.md#a-design-system-in-the-deck)).
 - Every `<section>` has an `id` that is unique in the deck and never changes, and a `style` that sets `background`. The outline lives in `project/deck.json` `sections`, so a Slide file leaves `data-section` out.
 - Speaker notes are one `<aside>`, the last child of the `<section>`, holding plain text.
 - A `<section>` or `<div>` holds block elements and lays them out; only these two take `display`, `gap` and the other layout properties. Text elements (`h1`, `h2`, `h3`, `p`, `li`) hold text and inline marks. Text written directly in a `<section>` or `<div>` is rejected; wrap it in `<p>`.
