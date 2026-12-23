@@ -14,7 +14,7 @@ What the data decides (a number, a word, a chart, a `<tbody>`, a `<select>`'s ch
 
 When data picks between whole sentences, each is in the HTML. An empty drawing beside them sets `hidden` on the rest.
 
-`dash.draw(name, fn)` runs `fn(el)` on each `data-draw="name"` after the scripts, and whenever data, a filter, the page's width or `el`'s own width changes. `el` still holds what the last call left. So `fn` replaces or d3-joins its contents, including the `—`, so that two calls leave one chart, and puts the `—` back when a status isn't `"ok"`. Inside a drawing your code may write from a handler, a timer or a frame. `dash.draw(name)` reruns the drawing, say after a sort.
+`dash.draw(name, fn)` runs `fn(el)` on each `data-draw="name"` after the scripts, and whenever data, a filter, the look, the page's width or `el`'s own width changes. `el` still holds what the last call left. So `fn` replaces or d3-joins its contents, including the `—`, so that two calls leave one chart, and puts the `—` back when a status isn't `"ok"`. Inside a drawing your code may write from a handler, a timer or a frame. `dash.draw(name)` reruns the drawing, say after a sort.
 
 Put what's set up once, like a listener, timer or animation, in `dash.draw(name, {mount, update, unmount})`. `mount(el)` gets the emptied element, and runs again after a throw. `update(el, made)` runs at each call with what `mount` returned. `unmount(el, made)` runs when the element leaves or a call throws.
 

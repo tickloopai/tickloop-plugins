@@ -26,13 +26,22 @@ The dashboard sets plain text defaults and an outer gutter, so don't pad your ou
 
 Only these tokens are guaranteed; a name you guess can silently resolve to nothing. Use them rather than typed colors, so the page keeps the dashboard's look.
 
+Under `appearance: "auto"` the tokens turn dark with the reader's theme and a typed color doesn't, so every color is a token or from `dash.colors`. Before you write the page, look through its source for typed ones (hex, `rgb()`, `white`) and replace them.
+
+- A tint is `color-mix(in srgb, var(--cds-chart-1) 12%, transparent)`, and a shadow `--cds-shadow-popover`. A mark's value stands beside or above it in a text token, not on the fill.
+- A canvas, or a scale that mixes colors, needs a token's value: `getComputedStyle(el).getPropertyValue("--cds-chart-1")`. Read it inside the `dash.draw` function (its `update`, not `mount`), which runs again when the look changes.
+- Never write `@media (prefers-color-scheme)` or `color-scheme`: in some browsers they disagree with the look shown.
+- Pictures and logos have to read on a light and a dark ground.
+
+The tokens:
+
 - Color: `var(--color-fg)`, `--color-fg-muted`, `--color-bg`, `--color-panel`, `--color-border-line`, `--color-ok`, `--color-warn`, `--color-bad`.
 - Text: `var(--font-anthropic-sans)`, and `--font-anthropic-serif` at weight 400 for big numbers and the page title. Sizes are `--cds-font-size-` plus `caption`, `body`, `heading` or `title`, with `--cds-font-weight-medium`. `font-variant-numeric: tabular-nums` keeps numbers lined up.
 - Space: `--cds-gap-` and `--cds-pad-` plus `xs`, `sm`, `md`, `lg` or `xl`, with `--cds-radius` for corners.
 - Cards: `--color-panel` with a 1px `--color-border-line` border, `--cds-radius` and `--cds-pad-lg`.
 - Charts: bars, lines and dots take `dash.colors` in order, `dash.colors[0]` where there is one series. They are `var(--…)` strings, which `d3.color()` can't parse, so set them as styles. `--cds-chart-muted` is for context, `--cds-chart-status-critical` for a value past its limit, and `--cds-chart-grid`, `--cds-chart-axis` and `--cds-chart-reference` for the lines behind a chart. The grid and axis colors are too faint for words, so tick labels are `--cds-text-secondary` at caption size: CSS on an axis's `text` sets that over the size and font that d3.axis puts on its group.
 - Tooltips: `--cds-surface-popover`, `--cds-border`, `--cds-shadow-popover`, `--cds-text-secondary`.
-- Put motion inside `@media (prefers-reduced-motion: no-preference)`, or the same `matchMedia` test in a script, so people who turned motion off get none. Use `--cds-dur-slow` and `--cds-ease-out`. Drawing code reruns on every data or width change, so play entry motion once, on the first draw with rows.
+- Put motion inside `@media (prefers-reduced-motion: no-preference)`, or the same `matchMedia` test in a script, so people who turned motion off get none. Use `--cds-dur-slow` and `--cds-ease-out`. Drawing code reruns on every data, width or look change, so play entry motion once, on the first draw with rows.
 
 ### States
 
@@ -42,7 +51,7 @@ A chart's box with no `min-height` is at most a line tall until its data arrives
 
 ### Handing over
 
-This part isn't a suggestion, since the person learns it only from you. Tell them, in a line each, what they can do next: ask you for any chart or control by name, such as a flow diagram, a date filter or a click that filters the whole page; and open Sources to see where any number comes from. If you attached a file, also: download its rows there; and, as an editor, edit or replace it there, test it on the page and save it. If a source is live, also: its numbers update each time the page opens, or with the refresh button above it; each reader runs it with their own access and is asked once to allow the connector; and an editor can let readers use their access instead, in Sources. Then what to know about their data: everyone who can open the dashboard can read its attached files, whatever their own access, and a file's numbers change only when someone attaches a newer one.
+This part isn't a suggestion, since the person learns it only from you. Tell them, in a line each, what they can do next: ask you for any chart or control by name, such as a flow diagram, a date filter or a click that filters the whole page; and open Sources to see where any number comes from. If you attached a file, also: download its rows there; and, as an editor, edit or replace it there, test it on the page and save it. If a source is live, also: its numbers update each time the page opens, or with the refresh button above it; each reader runs it with their own access and is asked once to allow the connector; and an editor can let readers use their access instead, in Sources. If you wrote `appearance: "auto"`, also: it follows light and dark, and an editor can change "Follow light and dark" (跟随深浅色, 跟隨深淺色) to "Always light" (始终浅色, 一律淺色) in the title menu. Then what to know about their data: everyone who can open the dashboard can read its attached files, whatever their own access, and a file's numbers change only when someone attaches a newer one.
 
 If you couldn't attach a file, because you had no way to write or reach one, promise none of that, since Sources then has no file to download or edit. Say instead that the numbers are written into the page, so changing them means asking you, and that a Chat started from Work, or a connected app, can attach them as a file that they can then edit in Sources.
 
