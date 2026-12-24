@@ -25,7 +25,8 @@ changed since you made them: call `readSheets`, then go on as below.
 
 The title is what people see on the Sheets and in their lists. Sheets made without a name of yours, such as empty Sheets
 the person opened beside the Chat, may read "Untitled": rename them with `ArtifactEdit rename` for what they hold when you
-first build in them, so "Untitled" never stays. Rename `Sheet1` too (`renameSheet`) for what goes in it.
+first build in them, so "Untitled" never stays. Rename `Sheet1` too (`renameSheet`) for what goes in it; where a person
+made the Sheets in Chinese, it is called `工作表1`.
 
 ## Every call
 

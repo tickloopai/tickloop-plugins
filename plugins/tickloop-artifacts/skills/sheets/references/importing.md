@@ -6,7 +6,7 @@ cells and frozen rows and columns. Of a .csv file it brings what the cells hold.
 It takes seconds, where reading the file yourself and writing its cells takes many updates.
 So a table that you have put together yourself can go in as cells, or as a file that you write, upload and import: a
 .csv file, or an .xlsx file if it has formulas. The choice is yours, and over 500 cells the file is recommended.
-It fills no sheet that is there, but the blank `Sheet1` of new Sheets (below): where the person named another sheet,
+It fills no sheet that is there, but the blank first sheet of new Sheets (below): where the person named another sheet,
 write its cells.
 
 1. UPLOAD THE FILE TO THE SHEETS with `ArtifactUpload` (`file_path` and the Sheets' `artifact_id`, no `path`), under a
@@ -33,8 +33,9 @@ ArtifactEdit edit_sheet {"artifact_id":"<id>","base":1,"edits":[{"kind":"importF
 - EACH SHEET OF AN .xlsx FILE BECOMES A NEW SHEET, after the ones that are there, and nothing that was there changes.
   `name` is what it is called now, which differs from `nameInTheFile` where that name was taken ("Costs 2"). A chart on a
   sheet of its own is left out (`sheetsThatHoldNoCells`), and a blank sheet comes in blank. But while new Sheets are as
-  they were made, one blank `Sheet1` with no looks, sizes or frozen rows, the first sheet of the file takes the place of
-  `Sheet1` and its name: import before you rename or write.
+  they were made, one blank sheet with no looks, sizes or frozen rows, called `Sheet1`, or `工作表1` where a person made
+  them in Chinese, the first sheet of the file takes that sheet's place and gives it its name: import before you rename
+  or write.
 - A .csv FILE BECOMES ONE NEW SHEET, in the same way, called what `sheetName` says, or `Sheet`. An .xlsx file's sheets
   keep their names, whatever it says. Cells end at commas, or at semicolons or tabs if the first line has more of those,
   and a cell in quotation marks may hold any of them, line ends too.
