@@ -25,6 +25,7 @@ The plugins Tickloop publishes for agents that install Claude-format plugins, th
 | Plugin | What it does |
 | --- | --- |
 | [`tickloop-artifacts`](plugins/tickloop-artifacts/README.md) | Pages, Docs, Slides, Designs, Design systems, Data dashboards, Motion films, Whiteboards, Sheets and Sites kept in your Tickloop account, with the Skills to make them. |
+| [`tickloop-town`](plugins/tickloop-town/README.md) | Open a shop in Tickloop Town, a street of short 3D stories, with an agent that starts Chats in your Tickloop account and asks on in them. For Claude Code, Codex and Tickloop Code. |
 
 ## Claude Code
 
@@ -131,3 +132,85 @@ npx add-mcp remove tickloop-artifacts -g
 These agents get no `prefer_tickloop` setting, as they share no hook that runs when a session starts. To have them save artifacts to Tickloop by default, add the text quoted in the plugin's README under "The prefer_tickloop setting" to the agent's own instructions.
 
 Each agent, and each of its configuration directories, signs in once and keeps the sign-in. A free Tickloop account can use every feature.
+
+## Tickloop Town
+
+### Claude Code
+
+```
+/plugin marketplace add tickloopai/tickloop-plugins
+/plugin install tickloop-town@tickloopai
+```
+
+This installs `tickloop-artifacts` with it, or switches it on again if you had it off. An `tickloop-artifacts` you already had keeps its sign-in.
+
+Sign in: run `/mcp`, select `plugin:tickloop-town:tickloop-chat`, then "Authenticate", and sign in to Tickloop in the browser it opens. Do the same for `plugin:tickloop-artifacts:tickloop-artifacts` if `/mcp` shows that it needs it.
+
+Update: the two plugins are updated separately, so name both, then restart Claude Code:
+
+```
+claude plugin marketplace update tickloopai
+claude plugin update tickloop-town@tickloopai
+claude plugin update tickloop-artifacts@tickloopai
+```
+
+Uninstall: `tickloop-artifacts` stays. If it only came with this plugin, the second command removes it:
+
+```
+claude plugin uninstall tickloop-town@tickloopai
+claude plugin prune
+```
+
+### Codex
+
+```
+codex plugin marketplace add tickloopai/tickloop-plugins
+codex plugin add tickloop-town@tickloopai
+```
+
+The Codex package holds Tickloop Artifacts too. If you have the `tickloop-artifacts` plugin, remove it after adding this one, or its Skills are there twice. You stay signed in:
+
+```
+codex plugin remove tickloop-artifacts@tickloopai
+```
+
+The first time Codex runs after the install, it asks you to trust the SessionStart hook of Tickloop Artifacts, which gives the agent the `prefer_tickloop` text: trusting it keeps that setting on.
+
+Sign in: in a Codex session, run `/mcp login tickloop-chat`; or, in a terminal, run `codex mcp login tickloop-chat`. Do the same for `tickloop-artifacts` if `codex mcp list` shows that it is not logged in. After a new sign-in to `tickloop-chat`, Codex no longer reaches the Chats it started before; you still have them in Tickloop.
+
+Update: refresh the marketplace, then add the plugin again to install its new version. This updates its Tickloop Artifacts too:
+
+```
+codex plugin marketplace upgrade tickloopai
+codex plugin add tickloop-town@tickloopai
+```
+
+Uninstall:
+
+```
+codex plugin remove tickloop-town@tickloopai
+```
+
+### Tickloop Code
+
+```
+tickloop plugin marketplace add tickloopai/tickloop-plugins
+tickloop plugin install tickloop-town@tickloopai
+```
+
+Tickloop Artifacts is built in, so the package brings only `tickloop-chat` and the Skill.
+
+Sign in: in a terminal, run `tickloop mcp login plugin:tickloop-town:tickloop-chat` and open the link it prints.
+
+Update:
+
+```
+tickloop plugin marketplace update tickloopai
+tickloop plugin update tickloop-town
+```
+
+Uninstall:
+
+```
+tickloop plugin uninstall tickloop-town
+```

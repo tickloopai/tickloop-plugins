@@ -1,0 +1,32 @@
+{
+  "name": "tickloopai",
+  "interface": {
+    "displayName": "Tickloop"
+  },
+  "plugins": [
+    {
+      "name": "tickloop-artifacts",
+      "source": {
+        "source": "local",
+        "path": "./plugins/tickloop-artifacts"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Productivity"
+    },
+    {
+      "name": "tickloop-town",
+      "source": {
+        "source": "local",
+        "path": "./codex/tickloop-town"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Productivity"
+    }
+  ]
+}

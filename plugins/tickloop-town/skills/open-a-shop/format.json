@@ -1,0 +1,12 @@
+{
+  "version": 1,
+  "languages": ["zh-Hans"],
+  "title_letters": 12,
+  "summary_letters": { "least": 40, "most": 80 },
+  "says_letters": 40,
+  "line_letters": 14,
+  "blank_letters": 16,
+  "telephone_letters": 6,
+  "act_seconds": { "least": 25, "most": 40 },
+  "read_seconds": { "least": 0.8, "letter": 0.19 }
+}

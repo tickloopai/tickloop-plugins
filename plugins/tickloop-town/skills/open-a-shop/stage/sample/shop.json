@@ -1,0 +1,70 @@
+{
+  "format": 1,
+  "id": "sample",
+  "language": "zh-Hans",
+  "sample": true,
+  "name": "示例小摊",
+  "trade": "绿豆汤",
+  "line": "只有一口锅的周末小摊",
+  "summary": "这是一家编出来的示例店，只用来测试：小禾想在巷口摆摊卖绿豆汤，手里只有一口锅，还不知道牌子上写什么。",
+  "cover": "menu",
+  "lead": "xiaohe",
+  "people": {
+    "xiaohe": {
+      "name": "小禾",
+      "tall": 1.85,
+      "coat": "leaf",
+      "hair": "dark",
+      "style": "bun",
+      "build": "plain",
+      "scarf": "sun",
+      "voice": {"pitch": 240, "pace": 0.13, "mouth": 1, "range": 1.1, "breath": 0.07}
+    }
+  },
+  "look": {"building": "shop", "wall": "cafe", "trim": "cream"},
+  "sound": "corner",
+  "acts": [
+    {
+      "id": "menu",
+      "title": "一口锅，卖几样",
+      "summary": "示例的第一幕，站在一次对话上：小禾只有一口锅，却想卖三样东西。她把难处写成一句话问出去，等来一张价目牌。",
+      "state": "to-let",
+      "words": {"office": "巷尾", "gate": "巷口", "lane": "老街"},
+      "picture": "screens/menu.webp",
+      "asks": "我周末想在巷口摆摊卖绿豆汤，只有一口锅。帮我写一张价目牌，三样东西，每样标上价钱，远远就能看清。",
+      "says": "我周末想在巷口摆摊卖绿豆汤，只有一口锅。……三样东西……",
+      "case": "0000000000000000000001",
+      "work": "https://example.com/artifacts/0000000000000000000002",
+      "mine": {
+        "line": "我想在{place}摆摊卖{goods}，帮我写一张价目牌。",
+        "hints": {"place": "巷口", "goods": "绿豆汤"},
+        "pick": "goods",
+        "choices": [{"place": "公园门口", "goods": "柠檬茶"}, {"place": "夜市", "goods": "烤红薯"}, {"place": "学校旁边", "goods": "贴纸"}],
+        "then": "三样东西，每样标上价钱，字要大。",
+        "sign": "{goods}",
+        "go": "出摊",
+        "question": "一口锅，\n卖几样？",
+        "answer": "一种汤，分成三样卖。"
+      }
+    },
+    {
+      "id": "board",
+      "title": "牌子挂上了",
+      "summary": "示例的第二幕，只站在一件作品上：价目牌做好了，小禾把它挂到摊前，看看路过的人会不会停下来，这一幕没有对话。",
+      "state": "taken",
+      "sum": {"text": "3 样", "line": "一口锅卖出来的"},
+      "work": "https://example.com/artifacts/0000000000000000000003",
+      "mine": {
+        "line": "我的小摊卖{goods}，帮我做一块招牌。",
+        "hints": {"goods": "绿豆汤"},
+        "pick": "goods",
+        "choices": [{"goods": "柠檬茶"}, {"goods": "烤红薯"}, {"goods": "贴纸"}],
+        "then": "字要大，远远就能看清。",
+        "sign": "{goods}",
+        "go": "挂上去",
+        "question": "牌子上，\n写什么？",
+        "answer": "写得越少，看得越清。"
+      }
+    }
+  ]
+}

@@ -1,0 +1,12 @@
+{
+  "name": "tickloop-town",
+  "version": "1.0.0",
+  "description": "Open a shop in Tickloop Town, a street of short 3D stories, with an agent that starts Chats in your Tickloop account and asks on in them",
+  "author": {
+    "name": "Tickloop",
+    "url": "https://tickloop.ai"
+  },
+  "homepage": "https://tickloop.ai",
+  "license": "LicenseRef-Tickloop-Terms",
+  "privacyPolicyUrl": "https://tickloop.ai/legal/privacy"
+}

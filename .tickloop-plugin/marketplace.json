@@ -1,0 +1,15 @@
+{
+  "name": "tickloopai",
+  "owner": {
+    "name": "Tickloop",
+    "email": "support@tickloop.ai"
+  },
+  "description": "Plugins from Tickloop",
+  "plugins": [
+    {
+      "name": "tickloop-town",
+      "source": "./tickloop-code/tickloop-town",
+      "description": "Open a shop in Tickloop Town, a street of short 3D stories, with an agent that starts Chats in your Tickloop account and asks on in them"
+    }
+  ]
+}

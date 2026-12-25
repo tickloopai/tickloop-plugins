@@ -1,0 +1,1450 @@
+{
+  "lin": {
+    "age": null,
+    "trade": "owner of the coffee shop in 成都",
+    "city": "成都",
+    "character": "left her job to open a place that hurries nobody",
+    "carries": "a small metronome",
+    "speaks": "short, soft, breaks off with ……",
+    "knows": [
+      "mama",
+      "crew-1",
+      "crew-2",
+      "crew-3",
+      "teacher",
+      "ache",
+      "xiaoman",
+      "wangshifu",
+      "laoge",
+      "xiaoai",
+      "laoduan",
+      "cenan"
+    ],
+    "shops": [
+      "慢半拍"
+    ]
+  },
+  "mama": {
+    "age": null,
+    "trade": "林夏's mother",
+    "city": null,
+    "character": "asks for the loss because she is worried",
+    "carries": "a telephone; a hat in act 8",
+    "speaks": "questions, all of them about money; at the end 不急，慢慢做",
+    "knows": [
+      "lin"
+    ],
+    "shops": [
+      "慢半拍"
+    ]
+  },
+  "landlord": {
+    "age": null,
+    "trade": "had the shop before",
+    "city": "成都",
+    "character": "looks for a long time, then gives way",
+    "carries": null,
+    "speaks": "few words",
+    "knows": [
+      "lin"
+    ],
+    "shops": [
+      "慢半拍"
+    ]
+  },
+  "crew-1": {
+    "age": null,
+    "trade": "works in the shop",
+    "city": "成都",
+    "character": "the first to run",
+    "carries": null,
+    "speaks": null,
+    "knows": [
+      "lin",
+      "crew-2",
+      "crew-3"
+    ],
+    "shops": [
+      "慢半拍"
+    ]
+  },
+  "crew-2": {
+    "age": null,
+    "trade": "works in the shop",
+    "city": "成都",
+    "character": null,
+    "carries": null,
+    "speaks": null,
+    "knows": [
+      "lin",
+      "crew-1",
+      "crew-3"
+    ],
+    "shops": [
+      "慢半拍"
+    ]
+  },
+  "crew-3": {
+    "age": null,
+    "trade": "works in the shop",
+    "city": "成都",
+    "character": null,
+    "carries": null,
+    "speaks": null,
+    "knows": [
+      "lin",
+      "crew-1",
+      "crew-2"
+    ],
+    "shops": [
+      "慢半拍"
+    ]
+  },
+  "teacher": {
+    "age": null,
+    "trade": "teaches physics at the school beside the shop",
+    "city": "成都",
+    "character": "wants the last row to see",
+    "carries": "his board",
+    "speaks": "patient, asks 看得清吗？",
+    "knows": [
+      "lin"
+    ],
+    "shops": [
+      "慢半拍"
+    ]
+  },
+  "ache": {
+    "age": null,
+    "trade": "films visits to shops",
+    "city": "成都",
+    "character": "says the good and the bad, else nobody believes him",
+    "carries": "a camera",
+    "speaks": "dry, honest: 就是……偏甜",
+    "knows": [
+      "lin",
+      "youyi"
+    ],
+    "shops": [
+      "慢半拍"
+    ]
+  },
+  "xiaoman": {
+    "age": null,
+    "trade": "writes a morning page on coffee chains",
+    "city": "成都",
+    "character": "counts cups across the road for 23 days before she comes in",
+    "carries": "a notebook",
+    "speaks": "hardly speaks",
+    "knows": [
+      "lin"
+    ],
+    "shops": [
+      "慢半拍"
+    ]
+  },
+  "laobai": {
+    "age": null,
+    "trade": "explains models to people outside the trade",
+    "city": null,
+    "character": "answers what is asked",
+    "carries": "letters from readers",
+    "speaks": "dry, never from above",
+    "knows": [
+      "librarian",
+      "foreman",
+      "pupil",
+      "wangshifu",
+      "xinhong",
+      "laoduan"
+    ],
+    "shops": [
+      "下一个字"
+    ]
+  },
+  "librarian": {
+    "age": null,
+    "trade": "librarian",
+    "city": null,
+    "character": "looked for three books a whole morning",
+    "carries": "a slip with three titles",
+    "speaks": "out of breath, cross",
+    "knows": [
+      "laobai"
+    ],
+    "shops": [
+      "下一个字"
+    ]
+  },
+  "foreman": {
+    "age": null,
+    "trade": "puts in doors and windows",
+    "city": null,
+    "character": "shows once, corrects once, nods once",
+    "carries": null,
+    "speaks": "as little as possible",
+    "knows": [
+      "pupil",
+      "laobai"
+    ],
+    "shops": [
+      "下一个字"
+    ]
+  },
+  "pupil": {
+    "age": null,
+    "trade": "learns from the foreman",
+    "city": null,
+    "character": "has read everything and understood nothing yet",
+    "carries": "piles of books",
+    "speaks": "first very fluent, then slow and right",
+    "knows": [
+      "foreman"
+    ],
+    "shops": [
+      "下一个字"
+    ]
+  },
+  "row-7": {
+    "age": null,
+    "trade": "stands last in the row of words",
+    "city": null,
+    "character": "the only one who asks ……能说不知道吗？",
+    "carries": null,
+    "speaks": "very quiet",
+    "knows": [],
+    "shops": [
+      "下一个字"
+    ]
+  },
+  "jianghe": {
+    "name": "姜禾",
+    "tall": 1.85,
+    "coat": "grey",
+    "hair": "dark",
+    "style": "bun",
+    "build": "plain",
+    "scarf": "pink",
+    "age": 26,
+    "trade": "tests games",
+    "city": "深圳",
+    "character": "so tired that she steals from herself, and owns up at once",
+    "carries": "a blanket round the shoulders",
+    "speaks": "sleepy, stops half way through a sentence",
+    "knows": [
+      "laomo",
+      "xiaolu",
+      "dingding"
+    ],
+    "shops": [
+      "谁偷吃了我的酸奶"
+    ],
+    "wish": "the bun sits crooked; a blanket worn round the shoulders",
+    "voice": {
+      "pitch": 232,
+      "pace": 0.16,
+      "mouth": 1,
+      "range": 0.6,
+      "breath": 0.2
+    }
+  },
+  "aning": {
+    "name": "阿宁",
+    "tall": 1.85,
+    "coat": "white",
+    "hair": "trunk",
+    "style": "long",
+    "build": "flared",
+    "scarf": "red",
+    "age": 29,
+    "trade": null,
+    "city": "苏州",
+    "character": "wants to win, and is the first to laugh",
+    "carries": "a sunshade",
+    "speaks": "fast, speaks first and thinks after",
+    "knows": [
+      "dapeng"
+    ],
+    "shops": [
+      "今年去谁家过年"
+    ],
+    "voice": {
+      "pitch": 256,
+      "pace": 0.1,
+      "mouth": 1.03,
+      "range": 1.4,
+      "breath": 0.06
+    }
+  },
+  "hemiao": {
+    "name": "何苗",
+    "tall": 1.9,
+    "coat": "leaf",
+    "hair": "trunk",
+    "style": "curls",
+    "build": "flared",
+    "scarf": "sun",
+    "age": 31,
+    "trade": "draws pictures",
+    "city": "上海",
+    "character": "harder in words than at heart",
+    "carries": "half a scallion pancake",
+    "speaks": "answers with a question",
+    "knows": [
+      "hemiao-mama"
+    ],
+    "shops": [
+      "我妈把我挂在了相亲角"
+    ],
+    "voice": {
+      "pitch": 218,
+      "pace": 0.125,
+      "mouth": 0.99,
+      "range": 1.2,
+      "breath": 0.07
+    }
+  },
+  "chenbo": {
+    "name": "陈伯",
+    "tall": 1.85,
+    "coat": "cream",
+    "hair": "white",
+    "style": "short",
+    "build": "plain",
+    "scarf": "coral",
+    "glasses": true,
+    "age": 68,
+    "trade": "mends radios",
+    "city": "广州",
+    "character": "would go on for one listener",
+    "carries": "a screwdriver and a flask",
+    "speaks": "slow, polite even to the cat",
+    "knows": [
+      "mantou"
+    ],
+    "shops": [
+      "凌晨两点四十的观众"
+    ],
+    "voice": {
+      "pitch": 116,
+      "pace": 0.19,
+      "mouth": 0.85,
+      "range": 0.7,
+      "breath": 0.16
+    }
+  },
+  "fangyuan": {
+    "name": "方圆",
+    "tall": 1.85,
+    "coat": "lilac",
+    "hair": "dark",
+    "style": "long",
+    "build": "plain",
+    "scarf": "white",
+    "glasses": true,
+    "age": 27,
+    "trade": "runs the office",
+    "city": null,
+    "character": "writes everything down and believes what is written",
+    "carries": "the minute book",
+    "speaks": "quiet, every sentence like a minute",
+    "knows": [
+      "xiaowu",
+      "taoran",
+      "zhangjie"
+    ],
+    "shops": [
+      "第六次会"
+    ],
+    "voice": {
+      "pitch": 222,
+      "pace": 0.145,
+      "mouth": 1,
+      "range": 0.55,
+      "breath": 0.09
+    }
+  },
+  "luoyiyi": {
+    "name": "罗一一",
+    "tall": 1.8,
+    "coat": "pink",
+    "hair": "dark",
+    "style": "plaits",
+    "build": "flared",
+    "scarf": "blue",
+    "age": 23,
+    "trade": "makes the channel 一分钟讲完",
+    "city": "长沙",
+    "character": "does not publish what she has not understood",
+    "carries": "a telephone on a stick",
+    "speaks": "jumps, then suddenly whispers",
+    "knows": [
+      "luo-baba"
+    ],
+    "shops": [
+      "手机在偷听我吗"
+    ],
+    "voice": {
+      "pitch": 270,
+      "pace": 0.105,
+      "mouth": 1.04,
+      "range": 1.5,
+      "breath": 0.08
+    }
+  },
+  "zhaoxiaoyue": {
+    "name": "赵小跃",
+    "tall": 1.75,
+    "coat": "blue",
+    "hair": "dark",
+    "style": "curls",
+    "build": "plain",
+    "scarf": "sun",
+    "age": 16,
+    "trade": "first year of senior school",
+    "city": "武汉",
+    "character": "would rather run than ask",
+    "carries": "an empty tray",
+    "speaks": "out of breath, short sentences",
+    "knows": [
+      "dayu"
+    ],
+    "shops": [
+      "跑第一，也没有鸡腿"
+    ],
+    "voice": {
+      "pitch": 178,
+      "pace": 0.105,
+      "mouth": 0.95,
+      "range": 1.2,
+      "breath": 0.18
+    }
+  },
+  "xuzhe": {
+    "name": "徐哲",
+    "tall": 2,
+    "coat": "cafe",
+    "hair": "dark",
+    "style": "short",
+    "build": "plain",
+    "tie": "sun",
+    "age": 34,
+    "trade": "works in an office",
+    "city": "南京",
+    "character": "takes every question at its word",
+    "carries": "a staff card; one shoe missing",
+    "speaks": "low, begins with 因为……",
+    "knows": [
+      "mili"
+    ],
+    "shops": [
+      "她一晚上问了 11 个为什么"
+    ],
+    "wish": "the tie hangs loose; one foot in a sock",
+    "voice": {
+      "pitch": 126,
+      "pace": 0.16,
+      "mouth": 0.88,
+      "range": 0.8,
+      "breath": 0.09
+    }
+  },
+  "laoqin": {
+    "name": "老秦",
+    "tall": 1.95,
+    "coat": "brick",
+    "hair": "dark",
+    "style": "cap",
+    "build": "plain",
+    "scarf": "white",
+    "moustache": true,
+    "age": 45,
+    "trade": "lays tiles, captain of 水平尺",
+    "city": "重庆",
+    "character": "does not stop before the whistle",
+    "carries": "a spirit level",
+    "speaks": "never three words where two do",
+    "knows": [
+      "laoqin-pupil",
+      "laoqin-boss"
+    ],
+    "shops": [
+      "三十八场，没赢过"
+    ],
+    "wish": "a helmet in its own colour, yellow (cap takes the colour of the coat)",
+    "voice": {
+      "pitch": 102,
+      "pace": 0.14,
+      "mouth": 0.82,
+      "range": 0.8,
+      "breath": 0.1
+    }
+  },
+  "xumin": {
+    "name": "许敏",
+    "tall": 1.9,
+    "coat": "red",
+    "hair": "dark",
+    "style": "bun",
+    "build": "plain",
+    "scarf": "cream",
+    "age": 33,
+    "trade": null,
+    "city": "西安",
+    "character": "thinks she is being tested",
+    "carries": "the greasy recipe book",
+    "speaks": "even, funny with a straight face",
+    "knows": [
+      "popo"
+    ],
+    "shops": [
+      "盐，适量"
+    ],
+    "wish": "an apron",
+    "voice": {
+      "pitch": 212,
+      "pace": 0.14,
+      "mouth": 0.98,
+      "range": 0.6,
+      "breath": 0.06
+    }
+  },
+  "laomo": {
+    "name": "老莫",
+    "tall": 2.15,
+    "coat": "lilac",
+    "hair": "dark",
+    "style": "short",
+    "build": "plain",
+    "age": null,
+    "trade": null,
+    "city": "深圳",
+    "character": "owns up first: 饺子……是我",
+    "carries": "a pillow",
+    "speaks": null,
+    "knows": [
+      "jianghe"
+    ],
+    "shops": [
+      "谁偷吃了我的酸奶"
+    ],
+    "voice": {
+      "pitch": 110,
+      "pace": 0.17,
+      "mouth": 0.84,
+      "range": 0.7,
+      "breath": 0.08
+    }
+  },
+  "xiaolu": {
+    "name": "小鹿",
+    "tall": 1.65,
+    "coat": "leaf2",
+    "hair": "trunk",
+    "style": "long",
+    "build": "flared",
+    "age": null,
+    "trade": null,
+    "city": "深圳",
+    "character": "takes only half",
+    "carries": "a slice of melon",
+    "speaks": null,
+    "knows": [
+      "jianghe"
+    ],
+    "shops": [
+      "谁偷吃了我的酸奶"
+    ],
+    "wish": "a hair band",
+    "voice": {
+      "pitch": 284,
+      "pace": 0.12,
+      "mouth": 1.06,
+      "range": 1.2,
+      "breath": 0.07
+    }
+  },
+  "dingding": {
+    "name": "丁丁",
+    "tall": 1.8,
+    "coat": "cream",
+    "hair": "dark",
+    "style": "short",
+    "build": "round",
+    "age": null,
+    "trade": null,
+    "city": "深圳",
+    "character": "is accused of everything and did three things",
+    "carries": "a tube of toothpaste",
+    "speaks": "always adds one sentence too many",
+    "knows": [
+      "jianghe"
+    ],
+    "shops": [
+      "谁偷吃了我的酸奶"
+    ],
+    "wish": "toothpaste round the mouth",
+    "voice": {
+      "pitch": 152,
+      "pace": 0.135,
+      "mouth": 0.92,
+      "range": 1,
+      "breath": 0.07
+    }
+  },
+  "dapeng": {
+    "name": "大鹏",
+    "tall": 2.05,
+    "coat": "dark",
+    "hair": "dark",
+    "style": "cap",
+    "build": "plain",
+    "scarf": "sun",
+    "age": 31,
+    "trade": null,
+    "city": "苏州",
+    "character": "pays the twenty himself",
+    "carries": null,
+    "speaks": "loud",
+    "knows": [
+      "aning"
+    ],
+    "shops": [
+      "今年去谁家过年"
+    ],
+    "wish": "a padded cap with ear flaps",
+    "voice": {
+      "pitch": 118,
+      "pace": 0.12,
+      "mouth": 0.82,
+      "range": 1.4,
+      "breath": 0.05
+    }
+  },
+  "hemiao-mama": {
+    "name": "何苗的妈妈",
+    "tall": 1.75,
+    "coat": "pink",
+    "hair": "grey",
+    "style": "bun",
+    "build": "round",
+    "age": 58,
+    "trade": null,
+    "city": "上海",
+    "character": "mends lamps and is always in the right",
+    "carries": "an umbrella; a bulb",
+    "speaks": "as if giving orders",
+    "knows": [
+      "hemiao"
+    ],
+    "shops": [
+      "我妈把我挂在了相亲角"
+    ],
+    "voice": {
+      "pitch": 208,
+      "pace": 0.12,
+      "mouth": 0.97,
+      "range": 1.4,
+      "breath": 0.08
+    }
+  },
+  "mantou": {
+    "name": "馒头铺大姐",
+    "tall": 1.8,
+    "coat": "white",
+    "hair": "dark",
+    "style": "bun",
+    "build": "round",
+    "scarf": "coral",
+    "age": null,
+    "trade": "makes steamed buns at night",
+    "city": "广州",
+    "character": "washes her hands before she answers",
+    "carries": "dough",
+    "speaks": "short, warm",
+    "knows": [
+      "chenbo"
+    ],
+    "shops": [
+      "凌晨两点四十的观众"
+    ],
+    "wish": "an apron; flour on the hands",
+    "voice": {
+      "pitch": 196,
+      "pace": 0.13,
+      "mouth": 0.95,
+      "range": 1,
+      "breath": 0.08
+    }
+  },
+  "xiaowu": {
+    "name": "小伍",
+    "tall": 1.8,
+    "coat": "white",
+    "hair": "trunk",
+    "style": "curls",
+    "build": "plain",
+    "tie": "blue",
+    "age": 21,
+    "trade": "trainee",
+    "city": null,
+    "character": "was right in the first meeting, minute 14",
+    "carries": "his right hand, half up",
+    "speaks": "so low that a door drowns it",
+    "knows": [
+      "fangyuan",
+      "zhangjie"
+    ],
+    "shops": [
+      "第六次会"
+    ],
+    "voice": {
+      "pitch": 172,
+      "pace": 0.15,
+      "mouth": 0.96,
+      "range": 0.7,
+      "breath": 0.2
+    }
+  },
+  "luo-baba": {
+    "name": "罗爸爸",
+    "tall": 1.95,
+    "coat": "blue",
+    "hair": "grey",
+    "style": "short",
+    "build": "round",
+    "glasses": true,
+    "age": 52,
+    "trade": null,
+    "city": "长沙",
+    "character": "hears everything and denies it",
+    "carries": "the tablet",
+    "speaks": "denies in two words",
+    "knows": [
+      "luoyiyi"
+    ],
+    "shops": [
+      "手机在偷听我吗"
+    ],
+    "wish": "an inflatable green dinosaur, two metres, that he walks about in; checked pyjamas",
+    "voice": {
+      "pitch": 124,
+      "pace": 0.15,
+      "mouth": 0.87,
+      "range": 0.9,
+      "breath": 0.1
+    }
+  },
+  "dayu": {
+    "name": "大宇",
+    "tall": 1.75,
+    "coat": "sun",
+    "hair": "dark",
+    "style": "short",
+    "build": "round",
+    "age": 16,
+    "trade": "first year of senior school",
+    "city": "武汉",
+    "character": "knew it all the time and was never asked",
+    "carries": "a lunch box",
+    "speaks": "with a full mouth",
+    "knows": [
+      "zhaoxiaoyue"
+    ],
+    "shops": [
+      "跑第一，也没有鸡腿"
+    ],
+    "voice": {
+      "pitch": 160,
+      "pace": 0.15,
+      "mouth": 0.92,
+      "range": 0.9,
+      "breath": 0.06
+    }
+  },
+  "mili": {
+    "name": "米粒",
+    "tall": 1.15,
+    "coat": "pink",
+    "hair": "dark",
+    "style": "plaits",
+    "build": "plain",
+    "age": 6,
+    "trade": null,
+    "city": "南京",
+    "character": "asks so that he stays",
+    "carries": "a crayon",
+    "speaks": "one why after another",
+    "knows": [
+      "xuzhe"
+    ],
+    "shops": [
+      "她一晚上问了 11 个为什么"
+    ],
+    "voice": {
+      "pitch": 330,
+      "pace": 0.125,
+      "mouth": 1.14,
+      "range": 1.4,
+      "breath": 0.08
+    }
+  },
+  "laoqin-pupil": {
+    "name": "老秦的小徒弟",
+    "tall": 1.65,
+    "coat": "leaf2",
+    "hair": "dark",
+    "style": "cap",
+    "build": "plain",
+    "age": null,
+    "trade": "learns to lay tiles",
+    "city": "重庆",
+    "character": "says what the others think",
+    "carries": null,
+    "speaks": "one dry sentence",
+    "knows": [
+      "laoqin"
+    ],
+    "shops": [
+      "三十八场，没赢过"
+    ],
+    "wish": "a helmet too large for him, in its own colour",
+    "voice": {
+      "pitch": 186,
+      "pace": 0.115,
+      "mouth": 0.97,
+      "range": 1.2,
+      "breath": 0.08
+    }
+  },
+  "laoqin-boss": {
+    "name": "工头",
+    "tall": 1.95,
+    "coat": "white",
+    "hair": "dark",
+    "style": "cap",
+    "build": "round",
+    "age": null,
+    "trade": "runs the site",
+    "city": "重庆",
+    "character": "gives them rain",
+    "carries": "a lunch box; the hose",
+    "speaks": "gruff",
+    "knows": [
+      "laoqin"
+    ],
+    "shops": [
+      "三十八场，没赢过"
+    ],
+    "voice": {
+      "pitch": 108,
+      "pace": 0.15,
+      "mouth": 0.83,
+      "range": 0.8,
+      "breath": 0.08
+    }
+  },
+  "popo": {
+    "name": "许敏的婆婆",
+    "tall": 1.75,
+    "coat": "dark",
+    "hair": "grey",
+    "style": "curls",
+    "build": "round",
+    "glasses": true,
+    "age": 66,
+    "trade": null,
+    "city": "西安",
+    "character": "gave up coriander and never said so",
+    "carries": "the account at the back of the recipe book",
+    "speaks": "at most six words",
+    "knows": [
+      "xumin"
+    ],
+    "shops": [
+      "盐，适量"
+    ],
+    "wish": "reading glasses on a string",
+    "voice": {
+      "pitch": 190,
+      "pace": 0.17,
+      "mouth": 0.95,
+      "range": 0.5,
+      "breath": 0.14
+    }
+  },
+  "zongjian": {
+    "name": "总监",
+    "tall": 2.05,
+    "coat": "roof",
+    "hair": "grey",
+    "style": "short",
+    "build": "plain",
+    "tie": "red",
+    "age": null,
+    "trade": "head of the small company in 第六次会",
+    "city": null,
+    "character": "puts everything off with good cheer",
+    "carries": "a sheet of paper",
+    "speaks": "short and final: 下次再定",
+    "knows": [
+      "fangyuan",
+      "xiaowu",
+      "zhangjie"
+    ],
+    "shops": [
+      "第六次会"
+    ],
+    "voice": {
+      "pitch": 114,
+      "pace": 0.14,
+      "mouth": 0.85,
+      "range": 0.9,
+      "breath": 0.07
+    }
+  },
+  "tian": {
+    "name": "田大壮",
+    "tall": 2.1,
+    "coat": "leaf",
+    "hair": "dark",
+    "style": "short",
+    "build": "round",
+    "scarf": "sun",
+    "age": 35,
+    "trade": "sells fruit and vegetables",
+    "city": null,
+    "character": "says too little and is surprised by what comes of it",
+    "carries": "a winter melon under one arm",
+    "speaks": "loud, half sentences, then ……啊？",
+    "knows": [
+      "laoma",
+      "wangshifu",
+      "cenan"
+    ],
+    "shops": [
+      "三百个冬瓜"
+    ],
+    "voice": {
+      "pitch": 128,
+      "pace": 0.125,
+      "mouth": 0.84,
+      "range": 1.3,
+      "breath": 0.07
+    }
+  },
+  "wangshifu": {
+    "name": "汪师傅",
+    "tall": 1.9,
+    "coat": "white",
+    "hair": "grey",
+    "style": "short",
+    "build": "plain",
+    "scarf": "red",
+    "moustache": true,
+    "age": 52,
+    "trade": "cooks noodles at the mouth of the lane",
+    "city": null,
+    "character": "knows everybody by what they order",
+    "carries": "a ladle",
+    "speaks": "calls orders across the room, short",
+    "knows": [
+      "tian",
+      "laobai",
+      "lin",
+      "laoma",
+      "zhuangjie",
+      "laoduan"
+    ],
+    "shops": [
+      "老样子"
+    ],
+    "wish": "an apron; a ladle",
+    "voice": {
+      "pitch": 106,
+      "pace": 0.13,
+      "mouth": 0.83,
+      "range": 1.1,
+      "breath": 0.1
+    }
+  },
+  "cheming": {
+    "name": "车明",
+    "tall": 2.05,
+    "coat": "brick",
+    "hair": "trunk",
+    "style": "curls",
+    "build": "plain",
+    "scarf": "cream",
+    "age": 30,
+    "trade": "mends bicycles, one half of 两个轮子",
+    "city": null,
+    "character": "counts what he does and never what the other does",
+    "carries": "a pump",
+    "speaks": "quick, begins with 我",
+    "knows": [
+      "shenji",
+      "xinhong"
+    ],
+    "shops": [
+      "一人七成"
+    ],
+    "voice": {
+      "pitch": 148,
+      "pace": 0.11,
+      "mouth": 0.9,
+      "range": 1.2,
+      "breath": 0.06
+    }
+  },
+  "shenji": {
+    "name": "沈吉",
+    "tall": 1.8,
+    "coat": "leaf2",
+    "hair": "dark",
+    "style": "short",
+    "build": "plain",
+    "scarf": "coral",
+    "glasses": true,
+    "age": 30,
+    "trade": "mends bicycles, the other half of 两个轮子",
+    "city": null,
+    "character": "has written it all down and told nobody",
+    "carries": "the same pump",
+    "speaks": "slow, exact, a number in every sentence",
+    "knows": [
+      "cheming"
+    ],
+    "shops": [
+      "一人七成"
+    ],
+    "voice": {
+      "pitch": 136,
+      "pace": 0.155,
+      "mouth": 0.89,
+      "range": 0.6,
+      "breath": 0.08
+    }
+  },
+  "xinhong": {
+    "name": "辛红",
+    "tall": 1.85,
+    "coat": "red",
+    "hair": "trunk",
+    "style": "curls",
+    "build": "plain",
+    "scarf": "cream",
+    "age": 39,
+    "trade": "makes chilli sauce",
+    "city": null,
+    "character": "writes an answer fourteen times and does not send it",
+    "carries": "a jar",
+    "speaks": "hot at once, sorry at once",
+    "knows": [
+      "laobai",
+      "laoduan",
+      "cheming"
+    ],
+    "shops": [
+      "好吃，打不开"
+    ],
+    "voice": {
+      "pitch": 224,
+      "pace": 0.11,
+      "mouth": 1,
+      "range": 1.4,
+      "breath": 0.07
+    }
+  },
+  "taoran": {
+    "name": "陶然",
+    "tall": 1.95,
+    "coat": "cream",
+    "hair": "trunk",
+    "style": "curls",
+    "build": "plain",
+    "scarf": "blue",
+    "age": 28,
+    "trade": "made the sign-in app 来不来",
+    "city": null,
+    "character": "blushes when somebody asks who uses it",
+    "carries": "a telephone with the curtain drawn behind him",
+    "speaks": "fast, practised, stumbles at the one question",
+    "knows": [
+      "tao-mama",
+      "fangyuan"
+    ],
+    "shops": [
+      "三个是我妈"
+    ],
+    "voice": {
+      "pitch": 156,
+      "pace": 0.105,
+      "mouth": 0.93,
+      "range": 1.1,
+      "breath": 0.12
+    }
+  },
+  "tao-mama": {
+    "name": "陶然的妈妈",
+    "tall": 1.8,
+    "coat": "coral",
+    "hair": "grey",
+    "style": "curls",
+    "build": "flared",
+    "scarf": "sun",
+    "age": 56,
+    "trade": "leads the dance at the fountain",
+    "city": null,
+    "character": "uses what others only praise",
+    "carries": "a loudspeaker on a strap",
+    "speaks": "counts out loud: 五六七八",
+    "knows": [
+      "taoran",
+      "zhangjie"
+    ],
+    "shops": [
+      "三个是我妈"
+    ],
+    "wish": "a loudspeaker on a strap",
+    "voice": {
+      "pitch": 214,
+      "pace": 0.115,
+      "mouth": 0.98,
+      "range": 1.3,
+      "breath": 0.09
+    }
+  },
+  "zhangjie": {
+    "name": "章姐",
+    "tall": 1.85,
+    "coat": "dark",
+    "hair": "dark",
+    "style": "bun",
+    "build": "flared",
+    "scarf": "coral",
+    "glasses": true,
+    "age": 47,
+    "trade": "personnel in the company of 第六次会; the tenth, who is never asked to a meeting",
+    "city": null,
+    "character": "reads every word that is printed, and only those",
+    "carries": "the stamp",
+    "speaks": "dry, official, one eyebrow",
+    "knows": [
+      "fangyuan",
+      "xiaowu",
+      "zongjian",
+      "yujing",
+      "tao-mama"
+    ],
+    "shops": [
+      "全批了"
+    ],
+    "wish": "a stamp on a ribbon",
+    "voice": {
+      "pitch": 204,
+      "pace": 0.14,
+      "mouth": 0.97,
+      "range": 0.7,
+      "breath": 0.07
+    }
+  },
+  "aqiao": {
+    "name": "阿乔",
+    "tall": 1.75,
+    "coat": "leaf",
+    "hair": "trunk",
+    "style": "plaits",
+    "build": "plain",
+    "scarf": "white",
+    "age": 24,
+    "trade": "takes over the early shift of the depot",
+    "city": null,
+    "character": "learns forty points by heart and looks for the next",
+    "carries": "a clipboard",
+    "speaks": "eager, repeats what she was told",
+    "knows": [
+      "zhuangjie",
+      "laoma"
+    ],
+    "shops": [
+      "第 41 条"
+    ],
+    "voice": {
+      "pitch": 262,
+      "pace": 0.115,
+      "mouth": 1.03,
+      "range": 1.1,
+      "breath": 0.08
+    }
+  },
+  "zhuangjie": {
+    "name": "庄姐",
+    "tall": 1.8,
+    "coat": "blue",
+    "hair": "grey",
+    "style": "bun",
+    "build": "round",
+    "scarf": "sun",
+    "age": 55,
+    "trade": "ran the depot for 22 years",
+    "city": null,
+    "character": "does not count what she does every day as work",
+    "carries": "a telephone",
+    "speaks": "calm; says 就这些了 when it is not all",
+    "knows": [
+      "aqiao",
+      "laoma",
+      "wangshifu"
+    ],
+    "shops": [
+      "第 41 条"
+    ],
+    "voice": {
+      "pitch": 188,
+      "pace": 0.15,
+      "mouth": 0.95,
+      "range": 0.7,
+      "breath": 0.1
+    }
+  },
+  "laoma": {
+    "name": "老马",
+    "tall": 2,
+    "coat": "grey",
+    "hair": "dark",
+    "style": "cap",
+    "build": "round",
+    "scarf": "blue",
+    "age": 49,
+    "trade": "drives the first lorry",
+    "city": null,
+    "character": "drives well and does not wake up",
+    "carries": "a pillow on the seat",
+    "speaks": "yawns in the middle of a word",
+    "knows": [
+      "zhuangjie",
+      "aqiao",
+      "tian",
+      "wangshifu"
+    ],
+    "shops": [
+      "第 41 条"
+    ],
+    "voice": {
+      "pitch": 98,
+      "pace": 0.18,
+      "mouth": 0.81,
+      "range": 0.7,
+      "breath": 0.22
+    }
+  },
+  "laoge": {
+    "name": "老葛",
+    "tall": 1.85,
+    "coat": "sun",
+    "hair": "grey",
+    "style": "cap",
+    "build": "plain",
+    "glasses": true,
+    "moustache": true,
+    "age": 48,
+    "trade": "makes signs; made that of 慢半拍",
+    "city": null,
+    "character": "asks of others what he cannot do himself",
+    "carries": "a brush",
+    "speaks": "reads his own notices aloud",
+    "knows": [
+      "lin",
+      "xiaoai"
+    ],
+    "shops": [
+      "十四条要求"
+    ],
+    "voice": {
+      "pitch": 112,
+      "pace": 0.135,
+      "mouth": 0.85,
+      "range": 0.9,
+      "breath": 0.09
+    }
+  },
+  "xiaoai": {
+    "name": "小艾",
+    "tall": 1.7,
+    "coat": "pink",
+    "hair": "trunk",
+    "style": "ponytail",
+    "build": "plain",
+    "scarf": "leaf",
+    "age": 22,
+    "trade": "looks for work; early shift only",
+    "city": null,
+    "character": "has read the notice every morning for two months",
+    "carries": "a thermos",
+    "speaks": "few words, then exactly the right ones",
+    "knows": [
+      "laoge",
+      "lin"
+    ],
+    "shops": [
+      "十四条要求"
+    ],
+    "voice": {
+      "pitch": 248,
+      "pace": 0.13,
+      "mouth": 1.02,
+      "range": 0.9,
+      "breath": 0.1
+    }
+  },
+  "yujing": {
+    "name": "俞静",
+    "tall": 1.85,
+    "coat": "white",
+    "hair": "trunk",
+    "style": "bun",
+    "build": "plain",
+    "scarf": "dark",
+    "glasses": true,
+    "age": 44,
+    "trade": "keeps the books of 龚家门窗",
+    "city": null,
+    "character": "stays polite and does not hurry",
+    "carries": "a pen behind the ear",
+    "speaks": "even; asks 您哪位？",
+    "knows": [
+      "gongzong",
+      "zhangjie",
+      "cenan"
+    ],
+    "shops": [
+      "他说了“请”"
+    ],
+    "voice": {
+      "pitch": 208,
+      "pace": 0.145,
+      "mouth": 0.98,
+      "range": 0.5,
+      "breath": 0.06
+    }
+  },
+  "gongzong": {
+    "name": "龚总",
+    "tall": 2.1,
+    "coat": "dark",
+    "hair": "white",
+    "style": "short",
+    "build": "round",
+    "scarf": "red",
+    "age": 57,
+    "trade": "owns 龚家门窗",
+    "city": null,
+    "character": "has never said 请 and never noticed",
+    "carries": "two telephones",
+    "speaks": "barks; two words are enough",
+    "knows": [
+      "yujing"
+    ],
+    "shops": [
+      "他说了“请”"
+    ],
+    "voice": {
+      "pitch": 94,
+      "pace": 0.105,
+      "mouth": 0.8,
+      "range": 1.2,
+      "breath": 0.05
+    }
+  },
+  "youyi": {
+    "name": "尤一",
+    "tall": 1.9,
+    "coat": "cafe",
+    "hair": "dark",
+    "style": "ponytail",
+    "build": "plain",
+    "scarf": "cream",
+    "age": 32,
+    "trade": "a company of one: makes wooden toys",
+    "city": null,
+    "character": "holds meetings with herself and loses them",
+    "carries": "five hats",
+    "speaks": "five ways of speaking, one for each hat",
+    "knows": [
+      "ache"
+    ],
+    "shops": [
+      "一个人的年会"
+    ],
+    "wish": "five hats that can be changed: owner, books, service, post, workshop",
+    "voice": {
+      "pitch": 234,
+      "pace": 0.12,
+      "mouth": 1,
+      "range": 1.5,
+      "breath": 0.07
+    }
+  },
+  "laoduan": {
+    "name": "老段",
+    "tall": 1.95,
+    "coat": "roof",
+    "hair": "dark",
+    "style": "cap",
+    "build": "plain",
+    "scarf": "sun",
+    "age": 51,
+    "trade": "electrician, keeps the lights of the town",
+    "city": null,
+    "character": "writes 无 where others write a page",
+    "carries": "a screwdriver",
+    "speaks": "says 好了 and is gone",
+    "knows": [
+      "laobai",
+      "xinhong",
+      "lin",
+      "wangshifu"
+    ],
+    "shops": [
+      "亮点：无"
+    ],
+    "voice": {
+      "pitch": 104,
+      "pace": 0.16,
+      "mouth": 0.84,
+      "range": 0.5,
+      "breath": 0.11
+    }
+  },
+  "cenan": {
+    "name": "岑安",
+    "tall": 1.9,
+    "coat": "cream",
+    "hair": "dark",
+    "style": "short",
+    "build": "plain",
+    "age": null,
+    "trade": "made Tickloop",
+    "city": null,
+    "character": "makes it rather than wait for it; hides what was mended and is proud of what is new",
+    "carries": "a coil of lead over one shoulder, a desk lamp at its end",
+    "speaks": "few words, answers a hard question honestly",
+    "knows": [
+      "tian",
+      "lin",
+      "yujing"
+    ],
+    "shops": [
+      "钥匙在谁手里"
+    ],
+    "wish": "a hood, down on the shoulders; the coil worn, not held; the lamp set down, plugged in and lit. Never called he or she",
+    "voice": {
+      "pitch": 186,
+      "pace": 0.14,
+      "mouth": 0.97,
+      "range": 0.8,
+      "breath": 0.1
+    }
+  }
+}

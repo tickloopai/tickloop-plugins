@@ -1,0 +1,33 @@
+{
+  "hour": "day",
+  "screen": "off",
+  "tick": 96,
+  "pace": 0.3,
+  "card": {"beat": "turns-over", "part": 0.7},
+  "less": ["trouble", "turns-over", "last-picture"],
+  "art": {
+    "tag-wrong": {"text": "先看错的"},
+    "title-turn": {"text": "一个数，或一句"}
+  },
+  "cast": {
+    "LEAD": {"at": [0.4, 2.3], "turn": 0, "mood": "worried", "arms": "down", "look": "ahead"}
+  },
+  "props": {
+    "wrong": {"kind": "panel", "art": "tag-wrong", "wide": 1.5, "at": [-1.3, 2.0, 1.1], "frame": "trunk", "legs": 0.96, "shown": false},
+    "turn": {"kind": "panel", "art": "title-turn", "wide": 2.6, "at": [0, 1.9, 1.5], "frame": "dark", "shown": false}
+  },
+  "beats": [
+    {"name": "trouble", "seconds": 2.6, "shot": {"on": "LEAD", "high": 3.2, "wide": 3.4, "yaw": -8, "pitch": 3, "far": 8, "lift": 0.4, "push": 1.05}, "say": ["LEAD", "又来了。", "worried"]},
+    {"name": "close", "seconds": 2.4, "shot": {"cut": true, "on": "LEAD", "high": 1.7, "yaw": -14, "pitch": 3, "far": 6, "push": 1.05}, "say": ["LEAD", "这回我自己来。", "firm"], "cast": {"LEAD": [{"mood": "firm", "look": "reader"}]}},
+    {"name": "alone", "seconds": 2.8, "shot": {"cut": true, "on": [-0.6, 2.1, 1.5], "high": 3.0, "wide": 3.3, "yaw": -4, "pitch": 3, "far": 9}, "props": {"wrong": [{"after": 0.4, "do": "pop"}]}, "cast": {"LEAD": [{"turn": -50, "look": "wrong", "arms": "point"}]}},
+    {"name": "goes-wrong", "seconds": 2.4, "shot": {"cut": true, "on": "LEAD", "high": 1.7, "yaw": -20, "pitch": 3, "far": 6}, "say": ["LEAD", "……不对。", "tired"], "cast": {"LEAD": [{"turn": -20, "look": "down", "mood": "tired", "arms": "down"}]}},
+    {"name": "clock", "seconds": 2.6, "shot": {"on": "LEAD", "high": 3.4, "wide": 3.4, "yaw": 6, "pitch": 4, "far": 9, "over": 0.8}, "tick": 126, "props": {"wrong": [{"after": 1.2, "do": "fall", "to": [-0.7, 2.2, 0.3]}]}, "cast": {"LEAD": [{"look": "wrong"}, {"after": 1.3, "do": "hop", "mood": "surprised"}]}},
+    {"name": "asks-tickloop", "seconds": 3.0, "shot": {"cut": true, "on": "phone", "side": -0.16, "high": 1.75, "wide": 1.12, "yaw": 0, "pitch": 3, "far": 6, "push": 1.04}, "asks": true, "screen": "on", "cue": ["screen-on", "typing"], "props": {"wrong": [{"do": "hide"}]}, "cast": {"LEAD": [{"turn": 180, "arms": "show", "look": "ahead", "mood": "holding", "over": 0.05}]}},
+    {"name": "lands", "seconds": 2.0, "shot": {"cut": true, "on": [0, 1.9, 1.7], "high": 3.4, "wide": 3.3, "yaw": 0, "pitch": 3, "far": 11}, "cue": ["page-lands"], "tick": 72, "props": {"wrong": [{"do": "hide"}], "turn": [{"after": 0.2, "do": "drop"}]}, "cast": {"LEAD": [{"jump": [1.25, 2.6], "turn": -60, "arms": "down", "look": "turn", "mood": "calm"}]}},
+    {"name": "turns-over", "seconds": 2.6, "shot": {"cut": true, "on": [0, 1.9, 1.9], "high": 1.9, "wide": 2.8, "yaw": 0, "pitch": 1, "far": 9, "push": 1.03}, "cue": ["hush", "tick-alone"], "tick": 0, "cast": {"LEAD": [{"jump": [2.4, 2.6]}]}},
+    {"name": "silence", "seconds": 1.6, "shot": {"cut": true, "on": "LEAD", "high": 1.5, "yaw": -10, "pitch": 3, "far": 6, "push": 1.06}, "tick": 0, "cast": {"LEAD": [{"turn": -10, "look": "turn", "mood": "holding"}]}},
+    {"name": "short-line", "seconds": 2.2, "shot": {"on": "LEAD", "high": 1.5, "yaw": -6, "pitch": 3, "far": 6, "over": 0.5}, "say": ["LEAD", "……是这样啊。", "calm"], "cast": {"LEAD": [{"look": "reader", "mood": "soft"}]}},
+    {"name": "does-it", "seconds": 3.0, "shot": {"cut": true, "on": [1.0, 2.6, 1.4], "high": 3.4, "wide": 3.6, "yaw": 8, "pitch": 4, "far": 11}, "cue": ["steps-walk"], "tick": 66, "props": {"turn": [{"do": "hide"}]}, "cast": {"LEAD": [{"jump": [0, 2.6], "to": [1.6, 2.6], "over": 1.6, "look": "ahead", "mood": "glad"}]}},
+    {"name": "last-picture", "seconds": 3.0, "shot": {"cut": true, "on": [1.6, 2.4, 2.0], "high": 5.0, "wide": 5.6, "yaw": 4, "pitch": 5, "far": 15, "push": 0.96}, "cue": ["question"], "cast": {"LEAD": [{"turn": 0, "look": "up"}]}}
+  ]
+}

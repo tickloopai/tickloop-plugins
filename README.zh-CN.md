@@ -25,6 +25,7 @@ Tickloop 为支持 Claude 格式插件的 Agent 发布的插件；同一个插�
 | 插件 | 用途 |
 | --- | --- |
 | [`tickloop-artifacts`](plugins/tickloop-artifacts/README.md) | 保存在你 Tickloop 账号里的网页、文档、幻灯片、设计、设计系统、数据、Motion、白板、电子表格、站点，以及制作它们的技能。 |
+| [`tickloop-town`](plugins/tickloop-town/README.md) | 在 Tickloop 小镇开一家店：一条街上的 3D 短故事。Agent 可以在你的 Tickloop 账号里发起对话，并接着追问。支持 Claude Code、Codex 和 Tickloop Code。 |
 
 ## Claude Code
 
@@ -137,3 +138,91 @@ npx add-mcp remove tickloop-artifacts -g
 这些 Agent 没有 `prefer_tickloop` 设置，因为它们没有共同的会话启动 hook。想让它们默认把作品保存到 Tickloop，可以把[插件 README](plugins/tickloop-artifacts/README.md)（英文）「The prefer_tickloop setting」一节引用的那段话，加进 Agent 自己的指令。
 
 每个 Agent，以及它的每个配置目录，只需登录一次，之后会保持登录。免费的 Tickloop 账号也能使用全部功能。
+
+## Tickloop 小镇
+
+### Claude Code
+
+安装：
+
+```
+/plugin marketplace add tickloopai/tickloop-plugins
+/plugin install tickloop-town@tickloopai
+```
+
+`tickloop-artifacts` 会一起装上；如果你之前把它关了，会重新打开。已经装过的，登录会保留。
+
+登录：运行 `/mcp`，选中 `plugin:tickloop-town:tickloop-chat`，再选「Authenticate」，在打开的浏览器里登录 Tickloop。如果 `/mcp` 显示 `plugin:tickloop-artifacts:tickloop-artifacts` 也需要登录，照样再做一次。
+
+更新：两个插件分开更新，所以两个都要写上，然后重启 Claude Code：
+
+```
+claude plugin marketplace update tickloopai
+claude plugin update tickloop-town@tickloopai
+claude plugin update tickloop-artifacts@tickloopai
+```
+
+卸载：`tickloop-artifacts` 会留下。如果它只是随这个插件装上的，第二条命令会把它删掉：
+
+```
+claude plugin uninstall tickloop-town@tickloopai
+claude plugin prune
+```
+
+### Codex
+
+安装：
+
+```
+codex plugin marketplace add tickloopai/tickloop-plugins
+codex plugin add tickloop-town@tickloopai
+```
+
+Codex 的安装包里已经带着 Tickloop 作品。如果你装过 `tickloop-artifacts` 插件，添加这个插件之后请把它删掉，不然它的技能会出现两份。登录会保留：
+
+```
+codex plugin remove tickloop-artifacts@tickloopai
+```
+
+安装后第一次运行 Codex 时，它会请你信任 Tickloop 作品的 SessionStart hook。这个 hook 把 `prefer_tickloop` 那段话告诉 Agent，信任它就会让这项设置保持开启。
+
+登录：在 Codex 会话里运行 `/mcp login tickloop-chat`；或在终端运行 `codex mcp login tickloop-chat`。如果 `codex mcp list` 显示 `tickloop-artifacts` 没有登录，照样再做一次。重新登录 `tickloop-chat` 之后，Codex 读不到它以前发起的对话；这些对话仍在你的 Tickloop 里。
+
+更新：先刷新 marketplace，再重新添加插件，装上新版本。里面的 Tickloop 作品会一起更新：
+
+```
+codex plugin marketplace upgrade tickloopai
+codex plugin add tickloop-town@tickloopai
+```
+
+卸载：
+
+```
+codex plugin remove tickloop-town@tickloopai
+```
+
+### Tickloop Code
+
+安装：
+
+```
+tickloop plugin marketplace add tickloopai/tickloop-plugins
+tickloop plugin install tickloop-town@tickloopai
+```
+
+Tickloop Code 自带作品功能，所以安装包里只有 `tickloop-chat` 和技能。
+
+登录：在终端运行 `tickloop mcp login plugin:tickloop-town:tickloop-chat`，打开它给出的链接。
+
+更新：
+
+```
+tickloop plugin marketplace update tickloopai
+tickloop plugin update tickloop-town
+```
+
+卸载：
+
+```
+tickloop plugin uninstall tickloop-town
+```

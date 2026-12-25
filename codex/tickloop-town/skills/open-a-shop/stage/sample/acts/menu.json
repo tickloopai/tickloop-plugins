@@ -1,0 +1,82 @@
+{
+  "hour": "morning",
+  "tick": 100,
+  "screen": "off",
+  "called": {"auntie": "隔壁阿姨"},
+  "card": {"beat": "one-pot", "part": 0.5},
+  "less": ["one-pot", "board-lands", "smiles"],
+  "cast": {"xiaohe": {"at": [0, 2.6], "mood": "worried", "arms": "chin", "look": "down"}},
+  "art": {"prices": {"from": "works/prices.webp", "cut": [0, 0, 600, 300]}},
+  "props": {
+    "prices": {
+      "kind": "panel",
+      "art": "prices",
+      "wide": 2.4,
+      "frame": "white",
+      "at": [0, 1.4, 0.6],
+      "shown": false
+    }
+  },
+  "beats": [
+    {
+      "name": "one-pot",
+      "seconds": 3.2,
+      "shot": {"on": "xiaohe", "high": 1.7, "yaw": 0, "pitch": 3, "far": 6, "cut": true},
+      "seen": "小禾蹲在一口大锅前，手里的粉笔停在空牌子上。"
+    },
+    {
+      "name": "what-to-sell",
+      "seconds": 3,
+      "shot": {"on": "xiaohe", "high": 1.7, "yaw": 0, "pitch": 3, "far": 6},
+      "say": ["xiaohe", "一口锅，能卖三样吗？", "worried"]
+    },
+    {
+      "name": "asks-tickloop",
+      "seconds": 4,
+      "shot": {"on": "phone", "high": 1.7, "yaw": 0, "pitch": 3, "far": 6, "cut": true},
+      "asks": true,
+      "cast": {"xiaohe": [{"turn": 180, "arms": "show", "mood": "holding", "look": "ahead"}]}
+    },
+    {
+      "name": "answer-comes",
+      "seconds": 4.6,
+      "shot": {"on": "xiaohe", "high": 1.7, "yaw": 0, "pitch": 3, "far": 6, "cut": true},
+      "answer": "只有一口锅，就只卖一种汤",
+      "cast": {"xiaohe": [{"turn": 0, "arms": "read", "holds": "phone", "look": "phone"}]}
+    },
+    {
+      "name": "board-lands",
+      "seconds": 3.4,
+      "shot": {"on": [0, 1.4, 1.2], "high": 1.7, "yaw": 0, "pitch": 3, "far": 6, "cut": true, "wide": 3},
+      "seen": "一张价目牌落在摊前，上面只有三行大字。",
+      "cue": ["paper-unroll"],
+      "props": {"prices": [{"do": "leave"}]}
+    },
+    {
+      "name": "auntie-calls",
+      "seconds": 3,
+      "shot": {"on": "xiaohe", "high": 1.7, "yaw": 0, "pitch": 3, "far": 6, "cut": true},
+      "say": ["auntie", "小碗的，给我来一份！", "glad"],
+      "cast": {"xiaohe": [{"arms": "call", "look": "reader"}]}
+    },
+    {
+      "name": "quotes-herself",
+      "seconds": 3.4,
+      "shot": {"on": "xiaohe", "high": 1.7, "yaw": 0, "pitch": 3, "far": 6},
+      "say": ["xiaohe", "远远就能看清。", "glad"],
+      "quoted": true
+    },
+    {
+      "name": "next-door",
+      "mention": "xiaohe",
+      "shot": {"on": "xiaohe", "high": 1.7, "yaw": 0, "pitch": 3, "far": 6, "cut": true}
+    },
+    {
+      "name": "smiles",
+      "seconds": 3,
+      "shot": {"on": "xiaohe", "high": 1.7, "yaw": 0, "pitch": 3, "far": 6, "push": 1.05},
+      "seen": "小禾把粉笔插回围裙口袋，笑了。",
+      "cast": {"xiaohe": [{"mood": "glad", "arms": "hips", "holds": "nothing"}]}
+    }
+  ]
+}

@@ -1,0 +1,91 @@
+import { LETTERING } from './buildings.mjs';
+
+/*
+ * What a shop has to write beside the names of the stage (names.mjs), so that nothing is drawn as nonsense or not at
+ * all: shop-check.mjs refuses what lacks it, and what the stage would not read. A new kind of thing, or a new move, gets
+ * its line here too; web/vite-plugins/townNeeds.test.ts compares the lines with what the stage plays.
+ */
+
+/**
+ * The fields of each kind of thing beside `kind`, `at` and `shown`: those it `needs`, of which a list means any one of
+ * them, and those it `may` have. `art` is one name; with `pieces` it is a list of that many. `isSwinging`: it moves with
+ * the act's `tick`.
+ */
+export const THING_NEEDS = {
+  panel: { needs: ['art', 'wide'], may: ['frame', 'label', 'legs'] },
+  bar: { needs: ['art', 'wide', 'paint', ['tall', 'hours']], may: ['none'] },
+  strings: { needs: ['art'], pieces: { least: 2 }, isSwinging: true },
+  metronome: { needs: ['tall'], isSwinging: true },
+  clock: { needs: ['hour'] },
+  cup: { needs: ['tall'] },
+  hat: { needs: ['size'] },
+  dressing: { needs: ['what'] },
+  // `wide` and `tall` of the small things of clay also say how a move turns them, and how high one looks at them.
+  tally: { needs: ['art', 'wide', 'rows'], may: ['tall'] },
+  stroke: { needs: ['tall'], may: ['wide'] },
+  college: { needs: ['art'], may: ['wide', 'tall'] },
+  bell: { needs: ['tall'], may: ['wide'] },
+  leaf: { needs: ['wide', 'tall'] },
+  house: { may: ['wide', 'tall'] },
+  limit: { needs: ['tall'], may: ['wide'] },
+  coin: { needs: ['tall'], may: ['wide'] },
+  piggy: { needs: ['tall'], may: ['wide', 'art'] },
+  carton: { needs: ['art', 'wide'], may: ['tall'] },
+  sugar: { needs: ['tall'], may: ['wide'] },
+  shutter: { needs: ['wide', 'tall'] },
+  pocket: { needs: ['tall'], may: ['wide'] },
+  doodle: { needs: ['tall'], may: ['wide'] },
+  tests: { needs: ['tall'], may: ['wide'] },
+  'lamps-out': { may: ['wide', 'tall'] },
+  letter: { needs: ['art'], pieces: { least: 1 } },
+  choices: { needs: ['art', 'shares'], may: ['pick'], pieces: { least: 1 } },
+  book: { needs: ['art', 'paint'], pieces: { least: 2, most: 2 } },
+  stamp: { needs: ['art', 'wide'] },
+  pile: { needs: ['many', 'seed'] },
+  shelf: {},
+  pages: {},
+  stop: {},
+};
+
+/**
+ * The fields of each move beside `do`, `after` and `over`, in the same way. `only`: the one kind of thing that shows it.
+ * `isFromTelephone`: it begins at the telephone of whoever asks the AI.
+ */
+export const MOVE_NEEDS = {
+  drop: {},
+  crash: {},
+  leave: { may: ['arc'], isFromTelephone: true },
+  blown: {},
+  grow: {},
+  swept: { may: ['by'] },
+  pop: {},
+  hide: {},
+  unroll: {},
+  hoist: {},
+  'flip-away': {},
+  'flip-in': {},
+  fly: { needs: ['to'], may: ['tilt'] },
+  straighten: { only: 'strings' },
+  slide: { needs: ['to'] },
+  turn: { needs: ['by'] },
+  read: { needs: ['by'], only: 'pages' },
+  into: { needs: ['to'] },
+  gulp: {},
+  ring: {},
+  tip: { needs: ['by'] },
+  stand: { needs: ['by'] },
+  minute: { only: 'clock' },
+  strike: { only: 'clock' },
+  rise: { needs: ['to'] },
+  fall: { needs: ['to'] },
+};
+
+/** What for, how much, and what more there is to say. */
+const NOTE_WITH_A_SUM = { least: 2, most: 3 };
+/** The kinds of art that can be written on, and in how many rows; every other kind shows a picture only. */
+export const ROWS = {
+  ...Object.fromEntries(Object.keys(LETTERING).map(kind => [kind, {}])),
+  bill: NOTE_WITH_A_SUM,
+  owed: NOTE_WITH_A_SUM,
+  saved: NOTE_WITH_A_SUM,
+};

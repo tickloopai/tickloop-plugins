@@ -10,6 +10,11 @@
       "name": "tickloop-artifacts",
       "source": "./plugins/tickloop-artifacts",
       "description": "Pages, Docs, Slides, Designs, Design systems, Data dashboards, Motion films, Whiteboards, Sheets and Sites kept in your Tickloop account, with the Skills to make them"
+    },
+    {
+      "name": "tickloop-town",
+      "source": "./plugins/tickloop-town",
+      "description": "Open a shop in Tickloop Town, a street of short 3D stories, with an agent that starts Chats in your Tickloop account and asks on in them"
     }
   ]
 }
