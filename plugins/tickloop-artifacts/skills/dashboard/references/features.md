@@ -41,6 +41,8 @@ Every name with a rule needs a default here that the rule allows. An unset value
 
 `dash.setParams({name: value})` sets values for this viewer and re-runs the queries that name them, and `dash.resetParams()` restores these defaults. Each set of values is run and kept by itself, so send coarse ones: a date, not a time, when a date will do. Set a default computed in code, such as a date, at the top of the script before the first run, and again after `resetParams` in a Reset. A value is one line of text, a number, a boolean, null or a list of the first three. Anything else is silently dropped.
 
+Set what a control shows from `dash.params()`, in its drawing or `onData`, never from a value the script worked out or was told: a shared copy keeps a live query's filter at its default when the top of the script, a click or a control sets another, and the control must show the value the rows are for. A value set in a drawing or `onData` is taken, but such a copy may have no rows for it, so set only what another query's answer gives there.
+
 A date field is an `<input type="date">` outside any form. It fires `change` while a date is half typed (a year of `0002` on the way to `2026`), which would run the query for that date. With a `min` and `max` on the field (in the HTML, or set in its drawing where they come from data), a value is whole when `el.value && el.validity.valid`. Without them `0002` is a valid year. Take only a whole one, and show the date in use again when the field loses the focus.
 
 A click on a row or a bar can set a filter too: every query that names it runs again. The page then shows what is picked, with a way to clear it. Each `<tr>` with a `data-key` carries its value, and a bar has its row in d3's `.on('click', (event, d) => …)`.

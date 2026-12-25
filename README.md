@@ -144,7 +144,7 @@ Each agent, and each of its configuration directories, signs in once and keeps t
 
 This installs `tickloop-artifacts` with it, or switches it on again if you had it off. An `tickloop-artifacts` you already had keeps its sign-in.
 
-Sign in: run `/mcp`, select `plugin:tickloop-town:tickloop-chat`, then "Authenticate", and sign in to Tickloop in the browser it opens. Do the same for `plugin:tickloop-artifacts:tickloop-artifacts` if `/mcp` shows that it needs it.
+Sign in: run `/mcp`, select `plugin:tickloop-town:tickloop-chat`, then "Authenticate", and sign in to Tickloop in the browser it opens. Do the same for `plugin:tickloop-artifacts:tickloop-artifacts` if `/mcp` shows that it needs it. Each of the two servers asks for its own permission once; in a browser already signed in to Tickloop, the second time you only press Approve.
 
 Update: the two plugins are updated separately, so name both, then restart Claude Code:
 
@@ -165,27 +165,23 @@ claude plugin prune
 
 ```
 codex plugin marketplace add tickloopai/tickloop-plugins
+codex plugin add tickloop-artifacts@tickloopai
 codex plugin add tickloop-town@tickloopai
 ```
 
-The Codex package holds Tickloop Artifacts too. If you have the `tickloop-artifacts` plugin, remove it after adding this one, or its Skills are there twice. You stay signed in:
+Codex does not install one plugin with another, so add both, in either order. If you already had `tickloop-artifacts`, it keeps its sign-in.
 
-```
-codex plugin remove tickloop-artifacts@tickloopai
-```
+Sign in: in a Codex session, run `/mcp login tickloop-chat` and `/mcp login tickloop-artifacts`; or, in a terminal, run `codex mcp login tickloop-chat` and `codex mcp login tickloop-artifacts`. Each of the two servers asks for its own permission once; in a browser already signed in to Tickloop, the second time you only press Approve. After a new sign-in to `tickloop-chat`, Codex no longer reaches the Chats it started before; you still have them in Tickloop.
 
-The first time Codex runs after the install, it asks you to trust the SessionStart hook of Tickloop Artifacts, which gives the agent the `prefer_tickloop` text: trusting it keeps that setting on.
-
-Sign in: in a Codex session, run `/mcp login tickloop-chat`; or, in a terminal, run `codex mcp login tickloop-chat`. Do the same for `tickloop-artifacts` if `codex mcp list` shows that it is not logged in. After a new sign-in to `tickloop-chat`, Codex no longer reaches the Chats it started before; you still have them in Tickloop.
-
-Update: refresh the marketplace, then add the plugin again to install its new version. This updates its Tickloop Artifacts too:
+Update: refresh the marketplace, then add both plugins again to install their new versions. Earlier versions of this plugin brought Tickloop Artifacts along and this one does not, so if you have only `tickloop-town`, the last command adds the `tickloop-artifacts` you now need:
 
 ```
 codex plugin marketplace upgrade tickloopai
 codex plugin add tickloop-town@tickloopai
+codex plugin add tickloop-artifacts@tickloopai
 ```
 
-Uninstall:
+Uninstall: `tickloop-artifacts` stays:
 
 ```
 codex plugin remove tickloop-town@tickloopai

@@ -13,7 +13,16 @@ The town is called **Tickloop 小镇**, in every text and on every sign. A shop 
 
 Everything goes into data. You write JSON; the stage draws it. You never write drawing code, and you never copy a value of the stage into your head or a file: ask `scripts/values.mjs`.
 
-**What it needs**: `node`, 22 or later, and nothing else; no network and nothing to install. Pictures with letters in them need a Chinese font on the machine; checking and building do not. In the commands `<skill>` is the folder of this file and `<shop>` the folder of the shop. `<skill>/stage/` is the town's own stage: use it, never change it.
+**What the scripts need**: `node`, 22 or later, and nothing else; no network and nothing to install. Pictures with letters in them need a Chinese font on the machine; checking and building do not. In the commands `<skill>` is the folder of this file and `<shop>` the folder of the shop. `<skill>/stage/` is the town's own stage: use it, never change it.
+
+## First: is Tickloop Artifacts there?
+
+Before any work on a shop, look through your tools for `ArtifactRead` and `ArtifactEdit`. If you have a tool search, search for them once before you call them missing. If they are missing, **stop here** and tell the person what to do:
+
+- In Codex, all in one go: in a terminal, run `codex plugin add tickloop-artifacts@tickloopai`, then `codex mcp login tickloop-artifacts` if they have not signed in to it yet, and begin a new session.
+- Elsewhere: the Tickloop Artifacts plugin is missing, off or not signed in. Tickloop Code has Artifacts built in: there the person is not signed in to their Tickloop account, so never send them to install the plugin.
+
+Only starting a talk with Tickloop, reading it or asking on in it needs none of these tools: do that without them.
 
 ## The way through
 

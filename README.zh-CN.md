@@ -152,7 +152,7 @@ npx add-mcp remove tickloop-artifacts -g
 
 `tickloop-artifacts` 会一起装上；如果你之前把它关了，会重新打开。已经装过的，登录会保留。
 
-登录：运行 `/mcp`，选中 `plugin:tickloop-town:tickloop-chat`，再选「Authenticate」，在打开的浏览器里登录 Tickloop。如果 `/mcp` 显示 `plugin:tickloop-artifacts:tickloop-artifacts` 也需要登录，照样再做一次。
+登录：运行 `/mcp`，选中 `plugin:tickloop-town:tickloop-chat`，再选「Authenticate」，在打开的浏览器里登录 Tickloop。如果 `/mcp` 显示 `plugin:tickloop-artifacts:tickloop-artifacts` 也需要登录，照样再做一次。两个服务器各授权一次；浏览器已经登录 Tickloop 时，第二次只要点「允许」。
 
 更新：两个插件分开更新，所以两个都要写上，然后重启 Claude Code：
 
@@ -175,27 +175,23 @@ claude plugin prune
 
 ```
 codex plugin marketplace add tickloopai/tickloop-plugins
+codex plugin add tickloop-artifacts@tickloopai
 codex plugin add tickloop-town@tickloopai
 ```
 
-Codex 的安装包里已经带着 Tickloop 作品。如果你装过 `tickloop-artifacts` 插件，添加这个插件之后请把它删掉，不然它的技能会出现两份。登录会保留：
+Codex 不会随一个插件装上另一个，所以两个都要添加，先后不限。已经装过 `tickloop-artifacts` 的，登录会保留。
 
-```
-codex plugin remove tickloop-artifacts@tickloopai
-```
+登录：在 Codex 会话里运行 `/mcp login tickloop-chat` 和 `/mcp login tickloop-artifacts`；或在终端运行 `codex mcp login tickloop-chat` 和 `codex mcp login tickloop-artifacts`。两个服务器各授权一次；浏览器已经登录 Tickloop 时，第二次只要点「允许」。重新登录 `tickloop-chat` 之后，Codex 读不到它以前发起的对话；这些对话仍在你的 Tickloop 里。
 
-安装后第一次运行 Codex 时，它会请你信任 Tickloop 作品的 SessionStart hook。这个 hook 把 `prefer_tickloop` 那段话告诉 Agent，信任它就会让这项设置保持开启。
-
-登录：在 Codex 会话里运行 `/mcp login tickloop-chat`；或在终端运行 `codex mcp login tickloop-chat`。如果 `codex mcp list` 显示 `tickloop-artifacts` 没有登录，照样再做一次。重新登录 `tickloop-chat` 之后，Codex 读不到它以前发起的对话；这些对话仍在你的 Tickloop 里。
-
-更新：先刷新 marketplace，再重新添加插件，装上新版本。里面的 Tickloop 作品会一起更新：
+更新：先刷新 marketplace，再重新添加两个插件，装上新版本。这个插件早先的版本自带 Tickloop 作品，现在不再带，所以只装了 `tickloop-town` 的，最后一条命令会补上现在需要的 `tickloop-artifacts`：
 
 ```
 codex plugin marketplace upgrade tickloopai
 codex plugin add tickloop-town@tickloopai
+codex plugin add tickloop-artifacts@tickloopai
 ```
 
-卸载：
+卸载：`tickloop-artifacts` 会留下：
 
 ```
 codex plugin remove tickloop-town@tickloopai

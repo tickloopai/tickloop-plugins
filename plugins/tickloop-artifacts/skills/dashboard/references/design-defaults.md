@@ -45,9 +45,9 @@ The tokens:
 
 ### States
 
-The dashboard shows readers load errors, so a source's message stays off the page. For your CSS, it sets `data-dash-source-state="loading|refreshing|error"` on marks and `data-dash-state="loading|error"` on `#dash-root`. While a source re-runs, its marks keep their last values, so fade the `refreshing` ones: `[data-dash-source-state=refreshing] { opacity: .5; }`. A page full of `—` reads as broken while it loads. The class `dash-skeleton` draws a placeholder over an element and hides its contents. It fills a box with nothing in it, not even a space, and one that holds only text, a `—` too, gets a short bar. Only your script removes it, when data arrives or the load fails: once the status isn't `"loading"`, or it stays for good.
+The dashboard shows readers load errors, so a source's message stays off the page. For your CSS, it sets `data-dash-source-state="loading|refreshing|error|not-included"` on marks and `data-dash-state="loading|error|not-included"` on `#dash-root`. While a source re-runs, its marks keep their last values, so fade the `refreshing` ones: `[data-dash-source-state=refreshing] { opacity: .5; }`. A page full of `—` reads as broken while it loads. The class `dash-skeleton` draws a placeholder over an element and hides its contents. It fills a box with nothing in it, not even a space, and one that holds only text, a `—` too, gets a short bar. Only your script removes it, when data arrives or the load fails: once the status isn't `"loading"`, or it stays for good.
 
-A chart's box with no `min-height` is at most a line tall until its data arrives, so the page jumps as each one does. Where the status is `"error"`, a quiet "Failed to load" drawn in the chart's place tells the reader which chart failed.
+A chart's box with no `min-height` is at most a line tall until its data arrives, so the page jumps as each one does. Where the status is `"error"` and `notIncluded` isn't `true`, a quiet "Failed to load" drawn in the chart's place tells the reader which chart failed. With `notIncluded`, leave the place empty: the dashboard puts its own note there.
 
 ### Handing over
 
