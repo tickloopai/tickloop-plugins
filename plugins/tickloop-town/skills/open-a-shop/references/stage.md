@@ -31,6 +31,7 @@ Every place is `[right, towards the reader, up]` in units from the middle of the
 | Field | |
 | --- | --- |
 | `hour`, `tick`, `pace` | light; the metronome in beats a minute (0: none), the pulse of the lead; how fast passers-by walk: 1 usual, 0 they stand still, above 1 in a hurry |
+| `music`, `room` | how full the shop's own music is, 0 to 3, 0 unless you say so; where the act is, for the ear: `street` unless you say so (`values.mjs sound` lists both) |
 | `asker` | who asks Tickloop, if it is not the lead of the act |
 | `cast` | everybody of the act and how they stand at first: `at`, `turn`, `mood`, `arms`, `look`, `holds`, `sits` (height of the seat). Who comes later starts far off the picture, such as `[-9, 3]`. |
 | `called` | `{"hemiao-mama": "何苗的妈妈"}`: what the text of the page calls somebody who speaks, on the stage or from off it, if they have no name (催她的人) or the name alone says too little. It stands on the plate of the telephone when they call, there at most 6 letters, and over their first words if they are `named` |
@@ -61,9 +62,9 @@ An act that belongs to a guest may have two more fields, in its entry in `shop.j
 - `leave` is an arrival: the thing leaves the telephone and lands in its place. `arc` says how high it flies on the way (.7 unless you say so): lower, when it would fly over a face or out of the picture. Away go `hide`, `flip-away` and `blown`. **What goes is seen going**: `slide` it out while it is in the picture, one beat with nothing else in it, then `hide`. A big sign that is simply not there any more in the next shot was not sent back, it was forgotten.
 - An empty street cannot be asked for: with `pace` 0 the passers-by stand still. They are gone in every shot nearer than 20 (`far`), unless the beat has `"crowd": true`, which brings them in.
 - `seen`: one sentence on what the picture shows without words: 三个铺位的招租牌翻了过来。 Never drawn; it is for those who read the story instead of watching it. Every beat of `less` needs one, also with a line.
-- `cue`: sounds. `tick`, `hour`, `pace`: from here on.
+- `cue`: sounds. `tick`, `hour`, `pace`, `music`, `room`: from here on.
 - A thing comes in with `do`: `drop`, `pop`, `flip-in`, `unroll` ...; `hide` takes it away. Some need `to` (a place) or `by` (degrees; `turn` goes about its own middle): `values.mjs things`, `do`.
-- `mark`: a yellow frame on a part of a panel, the rest goes darker, unless `"light": true` keeps it bright, for a drawing whose arrows are needed: `{"on": "<panel>", "part": [left, top, width, height], "after": .4}`, parts from 0 to 1. It does not follow a panel that was moved. It lies over everything, also over a face before the panel: nobody stands there in that shot. `inside`: the id of an act whose shop is seen without its front; `values.mjs houses` says which have an inside. `dark`: the second at which the lamps go out.
+- `mark`: a yellow frame on a part of a panel, the rest goes darker, unless `"light": true` keeps it bright, for a drawing whose arrows are needed: `{"on": "<panel>", "part": [left, top, width, height], "after": .4}`, parts from 0 to 1. It follows a thing that moved `to` a place, not one that was turned. It lies over everything, also over a face before the panel: nobody stands there in that shot. `inside`: the id of an act whose shop is seen without its front; `values.mjs houses` says which have an inside. `dark`: the second at which the lamps go out.
 
 **What a person has stays until it is changed**: mood, arms, look, holds. Most odd pictures come from a gesture left over from two beats before. After asking, always set `turn`, `arms` and `look`. **A thing goes back only if you say so**, at a cut away from it: `{"do": "turn", "by": 0, "over": 0.01}`, `{"do": "slide", "to": <its first place>, "over": 0.01}`. Each `turn` starts from 0 again.
 

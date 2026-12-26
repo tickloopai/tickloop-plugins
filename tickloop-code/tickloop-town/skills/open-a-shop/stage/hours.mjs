@@ -9,6 +9,7 @@ const HOURS = {
   morning: { sky: '#a9d6ee', low: '#ffe3c2', sun: '#ffe2b4', air: '#c9d3ea', night: 0 },
   evening: { sky: '#40477f', low: '#f2a07c', sun: '#c98a86', air: '#6f77ae', night: 0.75 },
   night: { sky: '#0b1130', low: '#3a3568', sun: '#8fa2ea', air: '#4a5599', night: 1 },
+  late: { sky: '#060919', low: '#1d2147', sun: '#36447f', air: '#1b2350', night: 1 }, // everybody sleeps
 };
 const AT_NIGHT = {
   lawn: '#4f8f70',

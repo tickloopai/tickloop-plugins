@@ -227,7 +227,8 @@ html:has(> .stage),
   pointer-events: none;
   transition: opacity 0.45s;
 }
-.board.is-off::after {
+.board.is-off::after,
+.board.is-empty::after { /* `is-empty`: its talk is not held yet */
   opacity: 0.93;
 }
 /* The town */
@@ -262,7 +263,7 @@ html:has(> .stage),
   width: 640px;
   height: 460px;
 }
-.is-town .board.is-here {
+.is-town .board.is-here:not(.is-empty) {
   box-shadow: 0 0 60px rgb(190 220 255 / 0.6);
 }
 .is-near .board {
@@ -618,6 +619,20 @@ html:has(> .stage),
     font-size: 26px;
   }
 }
+#phone.is-dimmed {
+  background: #111733;
+  color: #dbe3ff;
+}
+#phone.is-dimmed header {
+  background: #1a2247;
+  border-color: #2b3566;
+}
+#phone.is-dimmed div {
+  background: #232d5c;
+}
+#phone.is-dimmed div i {
+  background: #3a467f;
+}
 #mark {
   width: 1000px;
 }
@@ -765,6 +780,17 @@ html:has(> .stage),
 #note.is-large::before {
   font-size: 0.36em;
 }
+#note.is-small {
+  left: 14px;
+  bottom: 70px;
+  translate: none;
+  padding: 5px 11px;
+  border-radius: 10px;
+  background: rgb(18 26 54 / 0.78);
+  box-shadow: none;
+  font-size: 15px;
+  color: #fff;
+}
 @container stage (orientation: portrait) {
   #line {
     font-size: min(22px, (100cqw - 56px) / 14); /* as many letters as a line may have (`line_letters`) */
@@ -775,6 +801,9 @@ html:has(> .stage),
     padding: 7px 14px;
     bottom: 98px;
   }
+  #note.is-small {
+    bottom: 98px;
+  }
   .is-awake #note {
     bottom: 124px; /* over the two rows of keys */
   }
@@ -782,7 +811,7 @@ html:has(> .stage),
     bottom: auto;
     top: 62%;
     padding: 18px 30px 24px;
-    font-size: 46px;
+    font-size: min(46px, (92cqw - 64px) / 7); /* seven letters in one row */
   }
   #line.is-call {
     top: 60px;
@@ -908,6 +937,41 @@ html:has(> .stage),
   opacity: 0;
   visibility: hidden;
 }
+/* Moved by opacity alone, which goes on while the scripts are busy with the town */
+#still p {
+  position: absolute;
+  inset: 46% 0 auto;
+  margin: 0;
+  text-align: center;
+  font-size: 20px;
+  font-weight: 700;
+  color: var(--t-dark);
+}
+#still i {
+  display: inline-block;
+  width: 6px;
+  height: 6px;
+  margin-left: 6px;
+  border-radius: 50%;
+  background: currentcolor;
+  animation: opening 1.2s infinite;
+}
+#still i:nth-child(2) {
+  animation-delay: 0.2s;
+}
+#still i:nth-child(3) {
+  animation-delay: 0.4s;
+}
+@keyframes opening {
+  50% {
+    opacity: 0.2;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  #still i {
+    animation: none;
+  }
+}
 #still img {
   position: absolute;
   max-width: none;
@@ -989,6 +1053,11 @@ html:has(> .stage),
   flex: none;
   white-space: nowrap;
   min-width: 0;
+}
+#bar > #go {
+  background-image: linear-gradient(rgb(255 255 255 / 0.24) 0 0);
+  background-repeat: no-repeat;
+  background-size: calc(var(--k, 0) * 100%) 100%;
 }
 #go small {
   font-size: 13px;

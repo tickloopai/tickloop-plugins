@@ -91,7 +91,7 @@ class Street extends Shape {
   pane(s, z, w, h, y, paint, lit = 0) {
     return this.front(-s - w / 2, z, -s + w / 2, z + h, y, ink(paint), lit);
   }
-  art(s, z, w, h, y, name) {
+  art(s, z, w, h, y, name, lit = 0) {
     const [l, t, r, b] = this.places[name],
       L = -s + w / 2,
       R = -s - w / 2,
@@ -101,12 +101,12 @@ class Street extends Shape {
         [0, 1, 0],
       ],
       p = ink('art');
-    this.tri([L, y, z], [R, y, z], [R, y, z + h], n, p, 0, [
+    this.tri([L, y, z], [R, y, z], [R, y, z + h], n, p, lit, [
       [l, b],
       [r, b],
       [r, t],
     ]);
-    this.tri([L, y, z], [R, y, z + h], [L, y, z + h], n, p, 0, [
+    this.tri([L, y, z], [R, y, z + h], [L, y, z + h], n, p, lit, [
       [l, b],
       [r, t],
       [l, t],
@@ -1146,11 +1146,20 @@ const TALL = 460 / 640; // a big screen as the style sheet has it: the picture, 
 const NAME = { wide: { w: 5, tall: 196 / 640 }, low: { w: 9.2, tall: 158 / 640 }, phone: { w: 7.6, tall: 196 / 640 } }; // the town's name: a banner beside the first screen, larger in a low window, and on a phone a sign on the roof above it
 const backHigh = (i, { z, w }) => z + w * TALL + 0.5 + noise(i + 2) * 1.1;
 const MINE_WIDE = 8.5; // the lot of the visitor's own shop (mine.mjs)
-function layOut(lots, mineAfter = []) {
-  // `lots`: { id, building, state } from left to right; `mineAfter`: to the right of which the visitor's lot lies
+const HOUSE_EVERY = 4.6,
+  HOUSES = 4, // low houses past each end
+  APART = 2 * HOUSES * HOUSE_EVERY; // between two streets of a shop that runs: those houses past both ends
+function layOut(lots, mineAfter = [], isApart = false) {
+  // `lots`: { id, building, state } from left to right; `mineAfter`: to the right of which the visitor's lot lies;
+  // `isApart`: each stands on a street of its own, too far from the next to be seen from there
   let at = 0;
   const yours = [],
+    stretches = [{ from: 0, to: 0 }],
     laid = lots.map(({ id, building, state }, i) => {
+      if (isApart && i) {
+        at += APART;
+        stretches.push({ from: at, to: at });
+      }
       const { wide, screen, middle = wide / 2, hasSign } = BUILDINGS[building][state],
         s = at + middle,
         high = backHigh(i, screen);
@@ -1160,6 +1169,7 @@ function layOut(lots, mineAfter = []) {
         yours.push(at + MINE_WIDE / 2);
         at += MINE_WIDE;
       }
+      stretches.at(-1).to = at;
       return {
         s,
         left: right - wide,
@@ -1178,7 +1188,7 @@ function layOut(lots, mineAfter = []) {
       phone: { s: first.screen.s, y: first.screen.y - 1.2, z: first.high + 0.35, w: NAME.phone.w },
     };
   for (const kind of Object.keys(NAME)) name[kind].top = name[kind].z + name[kind].w * NAME[kind].tall + 0.15;
-  return { from: 0, to: at, lots: laid, yours, name };
+  return { from: 0, to: at, stretches, lots: laid, yours, name };
 }
 
 export {
@@ -1186,6 +1196,8 @@ export {
   BUILDINGS,
   DRESSING,
   FRONT,
+  HOUSES,
+  HOUSE_EVERY,
   INSIDE_LAMPS,
   KERB,
   KINDS,

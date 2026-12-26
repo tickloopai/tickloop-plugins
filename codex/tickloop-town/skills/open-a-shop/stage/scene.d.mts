@@ -12,8 +12,13 @@ export interface TownOptions {
    * WebGL; without it the acts stay cards then.
    */
   onFailed?: (error: unknown) => void
-  /** The visitor went on to another lot, by a key of the stage or by `goTo`; not `isChosen`: the keyboard's focus only passed there. */
+  /** The visitor went on to another lot, by a key of the stage or by `goTo`; not `isChosen`: the keyboard's focus only passed there, or the act of a shop that `runs` came by itself. */
   onAct?: (id: string, how: { isChosen: boolean }) => void
+  /**
+   * Whether the visitor is at what the page says of the act in view, which goes when the act does: the next act of a shop
+   * that `runs` does not come by itself then, nor afterwards.
+   */
+  isReading?: () => boolean
   /** An act has come to its end, skipped beats or not. */
   onPlayed?: (id: string) => void
   /** The visitor asks to try one of their own, from this lot. */

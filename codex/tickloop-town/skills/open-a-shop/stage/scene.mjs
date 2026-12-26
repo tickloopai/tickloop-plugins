@@ -32,7 +32,7 @@ const remembered = () => {
  * Brings the page to life that page.mjs has laid out for this street (town.mjs), a shop's. What it is told, and what it
  * tells a page around the stage: `TownOptions` in scene.d.mts.
  */
-function openTown(shopStreet, { start, at: begunAt, onDrawn = () => {}, onFailed, onAct = () => {}, onPlayed = () => {}, onTry = () => {} }) {
+function openTown(shopStreet, { start, at: begunAt, onDrawn = () => {}, onFailed, onAct = () => {}, isReading = () => false, onPlayed = () => {}, onTry = () => {} }) {
   const box = root();
   const street = { ...shopStreet, lots: withoutBadActs(shopStreet.lots) },
     { lots } = street;
@@ -168,13 +168,14 @@ function openTown(shopStreet, { start, at: begunAt, onDrawn = () => {}, onFailed
     el.append(...inside);
     return el;
   };
-  function overlay(asks, marked) {
+  function overlay(asks, marked, hour) {
     // the telephone's screen and the mark lie on the model as the big screens do
     phone.hidden = !asks;
     if (asks) {
       const { words, k, at, tall, isWhole, left } = asks,
         works = isWhole ? 1 - left / WORK_SECONDS : (k - WORK_FROM) / (WORK_TILL - WORK_FROM);
       phone.classList.toggle('is-whole', isWhole);
+      phone.classList.toggle('is-dimmed', hour === 'late'); // a white screen after a dark room hurts the eyes
       phone.style.height = isWhole ? '' : `${(PHONE_PIXELS * tall) / at.w}px`;
       if ($('p', phone).textContent !== words)
         $('p', phone).replaceChildren(...clausesOf(words).map(clause => span(...clause.map(word => span(word)))));
@@ -266,11 +267,12 @@ function openTown(shopStreet, { start, at: begunAt, onDrawn = () => {}, onFailed
   const STILL_MOMENT = 15,
     ARRIVE_SECONDS = 1,
     LEAVE_SECONDS = 1.5,
+    LINGER_SECONDS = 4,
     RUSH = 9,
-    NEAR_LOTS = 16; // seconds; how much faster the rest of a beat goes by; units
+    NEAR_LOTS = 16; // seconds; how long the street is seen before the next act of a shop that `runs`; how much faster the rest of a beat goes by; units
   async function raise(gl) {
     const layOutStreet = () => {
-      street.plan = layOut(lots, street.yours[mine.shop ? 'shop' : 'vacant']);
+      street.plan = layOut(lots, street.yours[mine.shop ? 'shop' : 'vacant'], street.runs);
     };
     let last = 0,
       lightOf = hourly(isStill),
@@ -281,7 +283,8 @@ function openTown(shopStreet, { start, at: begunAt, onDrawn = () => {}, onFailed
       walked = 0;
     let play = null,
       way = null,
-      less = 0; // the act that runs: { stage, t, until }; the way of the camera from one view to the next: { from, t, lasts }
+      lingers = null,
+      less = 0; // seconds since the act ended, while the next one is to come by itself; the act that runs: { stage, t, until }; the way of the camera from one view to the next: { from, t, lasts }
     let isVisit = false,
       isAside = false,
       isHeld = false;
@@ -343,7 +346,7 @@ function openTown(shopStreet, { start, at: begunAt, onDrawn = () => {}, onFailed
       });
     const standOn = () => {
       painter.stage(built.things);
-      sound.stand(lots.map(({ id, sound }, i) => ({ id, sound, s: street.plan.lots[i].s })));
+      sound.stand(lots.map(({ id, sound, music }, i) => ({ id, sound, music, s: street.plan.lots[i].s })));
     };
     const markStop = () => {
       nameKeys();
@@ -355,6 +358,10 @@ function openTown(shopStreet, { start, at: begunAt, onDrawn = () => {}, onFailed
           rail.scrollLeft = stop.offsetLeft - (rail.clientWidth - stop.offsetWidth) / 2;
         } else stop.removeAttribute('aria-current');
       }
+    };
+    const stay = () => {
+      lingers = null;
+      go.style.removeProperty('--k');
     };
     function begin() {
       const { id } = lots[at],
@@ -372,7 +379,7 @@ function openTown(shopStreet, { start, at: begunAt, onDrawn = () => {}, onFailed
     }
     function finish() {
       if (!play) return;
-      sound.score()?.cue('act-end', {});
+      sound.end();
       heard = null;
       tempo = undefined;
       played.add(play.id);
@@ -383,8 +390,9 @@ function openTown(shopStreet, { start, at: begunAt, onDrawn = () => {}, onFailed
       box.classList.remove('is-playing');
       nameKeys();
       visit(!mine.shop && !!mine.mention(id));
+      if (street.runs && lots[at + 1] && !isVisit) lingers = 0;
       onPlayed(id);
-      travel(LEAVE_SECONDS);
+      travel(Math.cos(seen.yaw) < 0 ? 0 : LEAVE_SECONDS); // from the inside of a house no way leads out but through its walls
     }
     function onward() {
       // a press beside the keys: the next beat
@@ -416,7 +424,7 @@ function openTown(shopStreet, { start, at: begunAt, onDrawn = () => {}, onFailed
     let heard = null,
       tempo;
     const quiet = () => {
-      sound.score()?.hush();
+      sound.hush();
       heard = null;
       tempo = undefined;
     }; // seconds
@@ -433,6 +441,7 @@ function openTown(shopStreet, { start, at: begunAt, onDrawn = () => {}, onFailed
         tempo = beat.tick;
         score.tempo(tempo);
       }
+      score.scene({ music: lots[at].music, full: beat.music, room: beat.room, isAsked: !!beat.asks });
       if (play.t - beat.start > JUST_NOW) return;
       const { seconds, cue = [], say } = beat;
       for (const name of cue) score.cue(name, { seconds });
@@ -449,6 +458,7 @@ function openTown(shopStreet, { start, at: begunAt, onDrawn = () => {}, onFailed
       });
     };
     walkTo = (next, { isAgain = false, isChosen = true } = {}) => {
+      stay();
       visit(false);
       hold(false);
       quiet();
@@ -462,7 +472,7 @@ function openTown(shopStreet, { start, at: begunAt, onDrawn = () => {}, onFailed
       if (isElsewhere) onAct(lot.id, { isChosen });
       if (want([lot])) hang();
       sound.greet(lot.id);
-      travel(Object.keys(built.shops).length ? 0 : ARRIVE_SECONDS); // no way leads from a shop to itself at another time
+      travel(street.runs || Object.keys(built.shops).length ? 0 : ARRIVE_SECONDS); // no way leads from a shop to itself at another time
       if (isAgain || !played.has(lot.id)) begin();
       else if (wantAround()) hang();
     };
@@ -544,7 +554,7 @@ function openTown(shopStreet, { start, at: begunAt, onDrawn = () => {}, onFailed
         state = built.yours.size ? shopState(lot.id) : null,
         shop = shopNear(lot),
         yoursAt = nearestOf(view.ear),
-        about = { inside, state, yoursAt, shop, isDark: beat?.dark !== undefined && play.t - beat.start >= beat.dark };
+        about = { inside, state, yoursAt, shop, isDark: beat?.dark !== undefined && play.t - beat.start >= beat.dark, sunHigh: built.stages[lot.id]?.sunAt(timeOf(lot.id)) };
       walked += dt * (beat?.pace ?? 1);
       move(built, street.plan.name[kind()], idle + STILL_MOMENT, walked + STILL_MOMENT, {
         isNear,
@@ -567,11 +577,11 @@ function openTown(shopStreet, { start, at: begunAt, onDrawn = () => {}, onFailed
       if (inside) parts.push(...metronomeAt(built.insides[inside].s + BAR.metronome, BAR.y + 0.32, BAR.high + 0.07, 0.62, play.stage.swingAt(play.t)));
       const own = built.yours.get(state);
       if (own?.person && Math.abs(yoursAt - view.ear) < NEAR_LOTS) parts.push(...keeperOf(own, yoursAt, idle));
-      const isCutTo = play && play.t > play.stage.beats[0].end; // within an act the hour changes with a cut, at once
+      const isCutTo = play && (street.runs || play.t > play.stage.beats[0].end); // within an act, and between those of a shop that runs, the hour changes with a cut, at once
       painter.draw(matrix, lightOf(hourNow(), isCutTo ? Infinity : dt), shining(built, view.ear, isNear ? 11 : undefined, about), parts);
       elements[lot.id].board.classList.toggle('is-off', !isOn);
       pin(at, !!play && !isOn);
-      overlay(play?.stage.asksAt(play.t), play?.stage.markAt(play.t));
+      overlay(play?.stage.asksAt(play.t), play?.stage.markAt(play.t), hourNow());
       if (play) follow();
       const head = beat?.say && play.stage.headOf(beat.say[0], play.t),
         isFirstCall = beat?.say && !head && (isStill || beat === play.stage.beats.find(({ say }) => say?.[0] === beat.say[0]));
@@ -584,7 +594,8 @@ function openTown(shopStreet, { start, at: begunAt, onDrawn = () => {}, onFailed
       $('#note').hidden = !caption;
       $('#note').classList.toggle('is-answer', !!beat?.answer);
       $('#note').classList.toggle('is-large', !!beat?.large);
-      if (caption) $('#note').textContent = caption;
+      $('#note').classList.toggle('is-small', !!beat?.small);
+      if (caption) $('#note').textContent = caption.replace(/^……/, '……\u2060'); // the words left out never stand on a line of their own
     }
     let grip = null;
     draw(0); // the words and the links are there from the start
@@ -637,6 +648,7 @@ function openTown(shopStreet, { start, at: begunAt, onDrawn = () => {}, onFailed
     };
     box.addEventListener('dragstart', e => e.preventDefault()); // a mouse would carry off the picture on the screen, and the swipe would end there
     box.addEventListener('pointerdown', e => {
+      if (!e.target.closest('#hold, #sound')) stay(); // the visitor looks round
       hasWalked = false;
       wasSoundOffered = sound.isOffered();
       grip = e.button || e.target.closest('#bar, #hud, #next-door, dialog') ? null : { x: e.clientX, by: 0 };
@@ -673,6 +685,7 @@ function openTown(shopStreet, { start, at: begunAt, onDrawn = () => {}, onFailed
       if (!spendOnSound(wasSoundOffered)) onward();
     }); // on the canvas itself: iOS makes no click out of a tap on what has no listener of its own
     box.addEventListener('keydown', e => {
+      if (!e.target.closest('#hold, #sound')) stay();
       hasWalked = false;
       if (e.key === 'Tab') wakeKeys();
       if (e.altKey || e.ctrlKey || e.metaKey || e.shiftKey) return; // the browser's own: back and forward, a page up
@@ -724,6 +737,11 @@ function openTown(shopStreet, { start, at: begunAt, onDrawn = () => {}, onFailed
           }
           if (play.t >= play.stage.lasts) finish();
           else if (!play.until) perform(play.stage.beatAt(play.t));
+        } else if (lingers !== null && isReading()) stay();
+        else if (lingers !== null) {
+          lingers += dt;
+          go.style.setProperty('--k', Math.min(1, lingers / LINGER_SECONDS).toFixed(3));
+          if (lingers >= LINGER_SECONDS) walkTo(at + 1, { isAgain: true, isChosen: false });
         }
       }
       if (isMoving || isStale) {
@@ -732,6 +750,7 @@ function openTown(shopStreet, { start, at: begunAt, onDrawn = () => {}, onFailed
       }
       if (!still.classList.contains('is-over')) {
         still.classList.add('is-over');
+        opening.remove();
         sound.rest(isHeld);
         onDrawn();
         hang();
@@ -745,7 +764,7 @@ function openTown(shopStreet, { start, at: begunAt, onDrawn = () => {}, onFailed
         frame(dt);
       } catch (error) {
         sound.rest(true);
-        (onFailed ?? rethrow)(error);
+        fail(error);
         return;
       }
       requestAnimationFrame(tick);
@@ -771,8 +790,16 @@ function openTown(shopStreet, { start, at: begunAt, onDrawn = () => {}, onFailed
   }
   nameKeys();
   const gl = canvas.getContext('webgl2', { antialias: true });
+  const opening = $('p', still); // over the empty sky; a page with a picture of its own underneath shows the stage once it is drawn
+  function fail(error) {
+    opening.remove();
+    (onFailed ?? rethrow)(error);
+  }
   if (gl)
-    requestAnimationFrame(() => setTimeout(() => raise(gl).catch(onFailed ?? rethrow))); // the page is painted first: making the shaders holds it up
+    requestAnimationFrame(() => {
+      opening.innerHTML = '正在打开<i></i><i></i><i></i>'; // written only now: a screen reader tells what comes into a status
+      setTimeout(() => raise(gl).catch(fail)); // the page is painted first: making the shaders holds it up
+    });
   else {
     still.remove();
     box.classList.add('is-flat');

@@ -5,7 +5,9 @@
  * comes to lie.
  */
 const LOOK_AT = 4.5,
-  DROP = 0.5; // units; how much lower than z = 0 the pavement's edge is seen
+  PITCH = 0.15,
+  EYE_FAR = 26,
+  BELOW = LOOK_AT + 0.5; // units, radians, units; how far below the point looked at the pavement's edge is seen
 const KINDS_OF_WINDOW = {
   // pixels kept for the bar below, for the pavement, and free above for the corner; how much of the width a screen takes; where what is left over goes
   wide: { bar: 68, words: 40, air: 52, share: 0.4, above: 0.5 },
@@ -14,6 +16,11 @@ const KINDS_OF_WINDOW = {
 };
 const LEFT_OF_MIDDLE = 0.035,
   BEYOND = 0.7; // on a phone the next lot looks in from the right; units the picture may show past the first and the last lot
+/* How far above the point looked at the camera sees what is `z` high and `y` back: what is high up is nearer to it, and looks higher than it is. */
+function seenAbove(z, y) {
+  const up = z - LOOK_AT;
+  return ((up * Math.cos(PITCH) - y * Math.sin(PITCH)) * EYE_FAR) / (EYE_FAR - y * Math.cos(PITCH) - up * Math.sin(PITCH));
+}
 const kindOf = (W, H) => (W < H ? 'phone' : H <= 480 ? 'low' : 'wide');
 function placeOf({ from, to, lots, name }, i, W, H) {
   const lot = lots[i],
@@ -21,11 +28,13 @@ function placeOf({ from, to, lots, name }, i, W, H) {
     { bar, words, air, share, above } = KINDS_OF_WINDOW[kind],
     { s, w } = lot.screen,
     high = H - bar - words - air,
-    widest = (W * share) / w;
-  const hasRoofSign = kind === 'phone' && lot.signTop && high / (lot.signTop + DROP) >= widest,
-    top = (i === 0 && name ? Math.max(lot.top, name[kind].top) : hasRoofSign ? lot.signTop : lot.top) + DROP; // the sign on the roof is shown where it costs the screen nothing
-  const u = Math.min(widest, high / top),
-    y = air + (high - top * u) * above + (top - DROP - LOOK_AT) * u;
+    widest = (W * share) / w,
+    screenTop = seenAbove(lot.top, lot.screen.y),
+    signTop = kind === 'phone' && lot.signTop && seenAbove(lot.signTop, lot.screen.y),
+    hasRoofSign = signTop && high / (signTop + BELOW) >= widest, // the sign on the roof is shown where it costs the screen nothing
+    top = i === 0 && name ? Math.max(screenTop, seenAbove(name[kind].top, name[kind].y)) : hasRoofSign ? signTop : screenTop;
+  const u = Math.min(widest, high / (top + BELOW)),
+    y = air + (high - (top + BELOW) * u) * above + top * u;
   let x = W * (0.5 - (kind === 'phone' ? LEFT_OF_MIDDLE : 0));
   if (kind !== 'phone') {
     const most = (s - from + BEYOND) * u,
@@ -40,11 +49,9 @@ function placeOf({ from, to, lots, name }, i, W, H) {
  * that point lies. A lot's place is one of them.
  */
 const PLAY_BAR = { wide: 60, low: 44, phone: 94 }; // pixels kept below while an act plays: the keys that stay, and on a phone the line above them
-const PITCH = 0.15,
-  EYE_FAR = 26,
-  HUD_HIGH = 58,
+const HUD_HIGH = 58,
   SHOT_MIDDLE = 0.53,
-  FACE_WIDE = 0.6; // radians; units; pixels kept above; how far down what is looked at lies, below its bubble; how wide a shot is at least, in parts of its height
+  FACE_WIDE = 0.6; // pixels kept above; how far down what is looked at lies, below its bubble; how wide a shot is at least, in parts of its height
 const viewOfLot = ({ s, u, x, y, ear }) => ({ to: [-s, 0, LOOK_AT], yaw: 0, pitch: PITCH, far: EYE_FAR, u, x, y, ear });
 function viewOfShot({ high, wide = high * FACE_WIDE, yaw = 0, pitch = 4, far = 8, side = 0, lift = 0 }, [s, y, z], W, H, zoom = 1) {
   const free = H - HUD_HIGH - PLAY_BAR[kindOf(W, H)],

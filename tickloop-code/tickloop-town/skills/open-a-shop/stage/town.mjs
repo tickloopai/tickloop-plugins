@@ -21,6 +21,7 @@ export function streetOf(shop, { pictureAt, replayAt, cardAt }) {
     look: act.look,
     lead: personOf(shop, act.lead),
     sound: act.sound ?? shop.sound,
+    music: shop.music,
     words: act.words ?? {},
     pictures: addressesOf(shop, act, pictureAt),
     picture: act.picture && pictureAt(shop, act.picture),
@@ -34,7 +35,7 @@ export function streetOf(shop, { pictureAt, replayAt, cardAt }) {
     act: stagingOf(shop, act, pictureAt),
     cast: castOf(shop, act),
   }));
-  return { id: shop.id, name: shop.name, lead: personOf(shop, shop.lead), backs: shop.backs ?? BACKS, lots, yours: besideWhich(lots) };
+  return { id: shop.id, name: shop.name, lead: personOf(shop, shop.lead), backs: shop.backs ?? BACKS, runs: !!shop.runs, lots, yours: besideWhich(lots) };
 }
 
 /** The street out of `parts`, each with some of its lots: a page reads each act from a file of its own and plays only those it is shown. */

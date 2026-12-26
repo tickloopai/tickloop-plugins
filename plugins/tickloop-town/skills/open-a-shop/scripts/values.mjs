@@ -49,6 +49,8 @@ trade     ${list(NAMES.trades)} (of "mine")`,
 voices    ${list(NAMES.voices)}; anybody else brings "voice"
 moods     ${list(NAMES.spoken_moods)} (the third of "say")
 sound     ${list(NAMES.sounds)} (of a shop or an act)
+music     ${list(NAMES.music)} (of a shop); how full it is, 0 to 3, is the "music" of an act and of a beat
+room      ${list(NAMES.rooms)} (of an act and of a beat)
 a line    ${least} s + ${letter} s a letter, at least; ${format.line_letters} letters take ${(least + letter * format.line_letters).toFixed(1)} s`,
 };
 const [only] = process.argv.slice(2);

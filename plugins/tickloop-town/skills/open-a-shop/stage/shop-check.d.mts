@@ -41,7 +41,8 @@ export interface Act {
   look: Look
   title: string
   summary: string
-  work: string
+  /** The address of what was made; missing in an act on a talk alone. */
+  work?: string
   /** The act stands on a talk; without it, on a work alone. */
   asks?: string
   says?: string

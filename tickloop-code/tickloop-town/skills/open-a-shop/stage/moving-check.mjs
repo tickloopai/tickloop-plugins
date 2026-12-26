@@ -106,9 +106,9 @@ function strays({ stage, room, floor }) {
         say = what => wrong.push(`${name} at ${t.toFixed(1)} s ${what}`);
       if (
         stage.propAt(name, t).some(({ pose }) => Math.abs(pose[1]) > 0.02 && Math.abs(pose[2]) < 1e-4 && Math.abs(pose[9]) < 1e-4) &&
-        y[0] < stage.backOf(name) - THICK
+        y[0] < stage.backOf(name, t) - THICK
       )
-        say(`turns ${(stage.backOf(name) - y[0]).toFixed(2)} into what is behind it`);
+        say(`turns ${(stage.backOf(name, t) - y[0]).toFixed(2)} into what is behind it`);
       if (z[0] < -0.06) say(`is ${(-z[0]).toFixed(2)} under the ground`);
       if (!room || -s[1] < room[0] - 0.3 || -s[0] > room[1] + 0.3 || y[0] > ROOM.front || z[0] > ROOM.top) continue;
       if (y[0] < ROOM.back - 0.02) say(`is ${(ROOM.back - y[0]).toFixed(2)} in the wall behind`);
@@ -197,7 +197,7 @@ const facesOfPart = ({ thing, pose }) => worldOf(thing.mesh, p => pointOf(pose, 
 
 /** What is wrong in the acts of a street (town.mjs) while they play, each as a sentence; none: `[]`. `only`: the id of one lot. */
 export function movingFaults(street, only) {
-  const plan = layOut(street.lots, street.yours.vacant),
+  const plan = layOut(street.lots, street.yours.vacant, street.runs),
     built = buildStreet({ ...street, plan: { ...plan, yours: [] } }, NO_SHOP),
     passing = new Set(Object.values(built.moving)),
     standing = built.things.filter(thing => !passing.has(thing));

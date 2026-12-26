@@ -26,7 +26,8 @@ function soundKey(button, whereIsReader, { isWanted, onTurned }) {
     rest = 0,
     heard = '',
     wasNight,
-    isPressing = false;
+    isPressing = false,
+    release = 0;
   const greeted = {};
   const ctx = new AudioContext(),
     master = ctx.createGain();
@@ -50,7 +51,7 @@ function soundKey(button, whereIsReader, { isWanted, onTurned }) {
     score = makeScore(ctx, master);
     street = streetSound(ctx, score.street, diceOf(Date.now() | 0));
     street.stand(lots);
-    score.prepare(pause);
+    score.prepare(pause, lots.find(({ music }) => music)?.music);
     setInterval(() => {
       if (!isHeard() || ctx.state !== 'running') return;
       const place = whereIsReader(),
@@ -81,6 +82,7 @@ function soundKey(button, whereIsReader, { isWanted, onTurned }) {
     isAway = false;
     onTurned(isWanted);
     settle();
+    if (isWanted) ctx.resume(); // also while the street is held: only a press gets the browser's leave, and the key shows it
   });
   document.addEventListener('visibilitychange', () => {
     if (!document.hidden) isAway = false;
@@ -97,15 +99,23 @@ function soundKey(button, whereIsReader, { isWanted, onTurned }) {
     if (isAllowed) back(e);
   }); // it lets no page sound, and in a frame it comes amid the first press on the key, which then turned the sound off
   /* The key gives up its words only once nothing is pressed: the keys beside it would move from under the finger. */
-  addEventListener('pointerdown', () => (isPressing = true), true);
+  addEventListener(
+    'pointerdown',
+    () => {
+      clearTimeout(release);
+      isPressing = true;
+    },
+    true,
+  );
   for (const end of ['pointerup', 'pointercancel'])
     addEventListener(
       end,
-      () =>
-        setTimeout(() => {
+      () => {
+        release = setTimeout(() => {
           isPressing = false;
           settle();
-        }, CLICK_MS),
+        }, CLICK_MS);
+      },
       true,
     );
   for (const gesture of GESTURES) addEventListener(gesture, back, true); // before anything there can keep it to itself
@@ -121,6 +131,9 @@ function soundKey(button, whereIsReader, { isWanted, onTurned }) {
     /* Whether the browser still keeps back the sound the visitor may have. */
     isOffered,
     score: () => (isHeard() ? score : null),
+    /* The act is over, or the visitor goes on. Told while nobody hears it too, or what lay under the act would lie under the street once the sound is back. */
+    end: () => score?.cue('act-end', {}),
+    hush: () => score?.hush(),
     stand(there) {
       lots = there;
       if (!street) return;

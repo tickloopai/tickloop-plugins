@@ -1,4 +1,5 @@
-import { MAKERS as STREET_MAKERS } from './sound.mjs';
+import { MUSIC, OPEN, ROOMS, WHILE_ASKED } from './music.mjs';
+import { MAKERS as STREET_MAKERS, diceOf } from './sound.mjs';
 
 /*
  * The score of the acts: a metronome, one tune around it, people who babble, and things that make a noise. All of it is
@@ -348,6 +349,43 @@ function felt(into, at, note, strength = 1) {
       0.006,
     );
 }
+/* The voices of music.mjs: a nylon string, a wooden bar, and a metal one that trembles. */
+const VOICES = {
+  string(note) {
+    const out = silence(2.8);
+    pluck(out, 0, diceOf(Math.round(hertzOf(note))), hertzOf(note), 1, 0.38);
+    return low(out, 2600);
+  },
+  bar(note) {
+    const out = silence(1.1),
+      hertz = hertzOf(note),
+      longer = (300 / hertz) ** 0.5;
+    strike(out, 0, [[hertz, 1, 0.2 * longer], [hertz * 3.93, 0.22, 0.05], [hertz * 9.2, 0.06, 0.02]], 1, 0.003);
+    return out;
+  },
+  vibe(note) {
+    const out = silence(4.2),
+      hertz = hertzOf(note);
+    strike(out, 0, [[hertz, 1, 1.1], [hertz * 4, 0.12, 0.35]], 1, 0.012);
+    return out.map((x, i) => x * (0.86 + 0.14 * Math.sin((TURN * 4.6 * i) / RATE)));
+  },
+};
+/* Goes round without a seam: its last `seam` seconds flow into its first. */
+function round(samples, seam = 0.5) {
+  const n = Math.round(seam * RATE),
+    out = samples.slice(0, samples.length - n);
+  for (let i = 0; i < n; i++) out[i] = samples[i] * Math.sin(((i / n) * Math.PI) / 2) + samples[out.length + i] * Math.cos(((i / n) * Math.PI) / 2);
+  return out;
+}
+const humming = (seconds, parts, noise) => silence(seconds).map((_, i) => parts.reduce((sum, [hertz, loud]) => sum + loud * Math.sin((TURN * hertz * i) / RATE), noise[i]));
+/* What a room sounds like by itself. Whole waves fit into the seconds that go round. */
+const HUMS = {
+  fridge: dice => round(humming(4.5, [[50, 0.5], [100, 1], [150, 0.4], [200, 0.25]], band(hiss(dice, 4.5), 250, 900).map(x => x * 0.5))),
+  lift: dice => round(humming(4.5, [[60, 1], [120, 0.6], [180, 0.2]], low(hiss(dice, 4.5), 260).map(x => x * 1.6))),
+  engine: dice => round(humming(4.5, [[26, 0.6], [52, 1], [78, 0.5], [104, 0.3]], low(hiss(dice, 4.5), 180).map(x => x * 1.4))),
+  air: dice => round(band(hiss(dice, 6.5), 140, 700)),
+  people: dice => round(low(gathering(dice, 16, 9.5, () => dice() * 8), 1400)),
+};
 /* A sheet flies up and slaps on. */
 function flies(out, dice, at) {
   const swift = between(dice, 900, 1500);
@@ -1398,6 +1436,12 @@ const DUCKS_SECONDS = 0.04,
   STREET_SECONDS = 0.8,
   GLIDE_SECONDS = 1,
   ECHO_SECONDS = 1.1,
+  HALL = { seconds: 2.4, fades: 0.55 },
+  HUSHED_SECONDS = 2,
+  COMES_BACK_SECONDS = 1.2,
+  ROOM_SECONDS = 0.25,
+  MUSIC_SECONDS = 0.35,
+  BAR = 4,
   WIDEST = 0.7,
   BEATS_KEPT = 8,
   AHEAD_SECONDS = 0.6,
@@ -1411,25 +1455,39 @@ function makeScore(ctx, out, dice = Math.random) {
   };
   const echo = ctx.createConvolver(),
     rate = ctx.sampleRate,
-    room = ctx.createBuffer(2, ECHO_SECONDS * rate, rate);
-  for (const side of [0, 1]) {
-    let y = 0;
-    room.copyToChannel(
-      Float32Array.from({ length: room.length }, (_, i) => {
-        const t = i / rate;
-        y += (dice() * 2 - 1 - y) * 0.32;
-        return y * Math.min(1, t / 0.012) * Math.exp(-t / 0.22);
-      }),
-      side,
-    );
-  }
-  echo.buffer = room;
+    answerOf = (seconds, fades) => {
+      const room = ctx.createBuffer(2, seconds * rate, rate);
+      for (const side of [0, 1]) {
+        let y = 0;
+        room.copyToChannel(
+          Float32Array.from({ length: room.length }, (_, i) => {
+            const t = i / rate;
+            y += (dice() * 2 - 1 - y) * 0.32;
+            return y * Math.min(1, t / 0.012) * Math.exp(-t / fades);
+          }),
+          side,
+        );
+      }
+      return room;
+    };
+  echo.buffer = answerOf(ECHO_SECONDS, 0.22);
   echo.connect(out);
-  const front = gainTo(out, 1),
-    frontEcho = gainTo(echo, 1),
+  const near = gainTo(echo, 1),
+    front = gainTo(out, 1),
+    frontEcho = gainTo(near, 1),
     under = gainTo(out, 1),
-    underEcho = gainTo(echo, 1),
-    street = gainTo(under, 1); // the voice in front, everything else under it
+    underEcho = gainTo(near, 1), // the voice in front, everything else under it
+    outside = gainTo(under, 1),
+    wall = ctx.createBiquadFilter(),
+    street = gainTo(wall, 1),
+    song = { gain: gainTo(under, 0), sent: gainTo(underEcho, 0), name: undefined, full: 0, beat: 0, next: 0, isHushed: false },
+    hums = {};
+  wall.type = 'lowpass';
+  wall.frequency.value = OPEN;
+  wall.connect(outside);
+  let hall = null, // the long echo is made where a room first has one
+    roomNow = 'street',
+    streetNow = 1;
   const takes = {},
     heardOf = {},
     sounding = new Set(),
@@ -1521,8 +1579,48 @@ function makeScore(ctx, out, dice = Math.random) {
     street.gain.cancelScheduledValues(ctx.currentTime);
     street.gain.setTargetAtTime(value, ctx.currentTime, seconds);
   }
+  const musicalNote = (name, note) => (takes[`${name} ${note}`] ??= buffer(ends(level(VOICES[MUSIC[name].voice](note)), 0.3)));
+  /* The shop's own music. */
+  function goSong(seconds) {
+    const now = ctx.currentTime;
+    if (!isRunning() || !song.full || song.isHushed || isResting) return;
+    const { pace, beats, level: loud, far, voices } = MUSIC[song.name],
+      many = beats[song.full - 1];
+    song.beat %= many;
+    if (song.next < now) song.next = now;
+    for (; song.next < now + seconds; song.next += 60 / pace, song.beat = (song.beat + 1) % many)
+      for (const [note, beat, strength] of voices.slice(0, song.full).flat())
+        if (Math.floor(beat) === song.beat) play(musicalNote(song.name, note), { thing: 'song', level: loud * strength, far }, song.next + ((beat - song.beat) * 60) / pace, song.gain, song.sent);
+  }
+  function enter(name) {
+    if (name === roomNow) return;
+    roomNow = name;
+    const { street: left, dulled, near: soon, hall: late, hum } = ROOMS[name],
+      steer = (param, value, seconds = ROOM_SECONDS) => param.setTargetAtTime(value, ctx.currentTime, seconds);
+    steer(outside.gain, left);
+    steer(wall.frequency, dulled);
+    steer(near.gain, soon);
+    if (late && !hall) {
+      const long = ctx.createConvolver();
+      long.buffer = answerOf(HALL.seconds, HALL.fades);
+      long.connect(out);
+      hall = gainTo(long, 0);
+      frontEcho.connect(hall);
+      underEcho.connect(hall);
+    }
+    if (hall) steer(hall.gain, late);
+    if (hum && !hums[hum[0]]) {
+      const s = ctx.createBufferSource();
+      s.buffer = buffer(level(HUMS[hum[0]](dice)));
+      s.loop = true;
+      s.connect((hums[hum[0]] = gainTo(under, 0)));
+      s.start();
+    }
+    for (const [one, { gain }] of Object.entries(hums)) steer(gain, one === hum?.[0] ? hum[1] : 0);
+  }
   /* Lays out the beats that are due within `seconds`. */
   function go(seconds) {
+    goSong(seconds);
     const now = ctx.currentTime;
     if (!isRunning() || !((pulse.isHeard && !isResting) || tunes.length)) return;
     if (pulse.next < now) pulse.next = now;
@@ -1550,15 +1648,24 @@ function makeScore(ctx, out, dice = Math.random) {
       pulse.isHeard = false;
       fallSilent();
       setStreet(0, HUSH_SECONDS);
+      if (song.name) street.gain.setTargetAtTime(streetNow, now + HUSHED_SECONDS, COMES_BACK_SECONDS); // no metronome brings it back here
+      song.isHushed = true;
     }
-    if (isEnd) pulse.isHeard = false; // a tick that is laid out already still comes, and a tune plays to its end
-    if (left !== undefined) setStreet(left, STREET_SECONDS);
+    if (isEnd) {
+      pulse.isHeard = false; // a tick that is laid out already still comes, and a tune plays to its end
+      song.full = 0;
+      enter('street');
+    }
+    if (left !== undefined) {
+      streetNow = left;
+      setStreet(left, STREET_SECONDS);
+    }
     if (beatIn !== undefined) {
       replan();
       pulse.next = now + beatIn;
     }
     if (cuts) for (const one of sounding) if (one.thing === cuts) cut(one, at);
-    if (tune) {
+    if (tune && !song.name) {
       if (pulse.isHeard) {
         if (beatIn === undefined && pulse.next <= now) replan();
       } else {
@@ -1572,12 +1679,29 @@ function makeScore(ctx, out, dice = Math.random) {
     if (note) play(noteOf(note), { thing: 'note', ...how }, at);
     if (thing && !(goesOn && [...sounding].some(one => one.thing === thing))) play(takeOf(thing), { thing, ...how }, at);
   }
+  /* Where the act is and what lies under it, from the beat on that begins now. */
+  function scene({ music, full = 0, room = 'street', isAsked = false }) {
+    wake();
+    if (music !== song.name) Object.assign(song, { name: music, beat: 0 });
+    if (full && (!song.full || song.isHushed)) Object.assign(song, { beat: (Math.ceil(song.beat / BAR) * BAR) % MUSIC[music].beats[full - 1], next: ctx.currentTime }); // it comes back with a bar
+    Object.assign(song, { full, isHushed: false });
+    for (const { gain } of [song.gain, song.sent]) {
+      gain.cancelScheduledValues(ctx.currentTime);
+      gain.setTargetAtTime(!full ? 0 : isAsked ? WHILE_ASKED : 1, ctx.currentTime, MUSIC_SECONDS);
+    }
+    enter(room);
+  }
   setInterval(() => go(AHEAD_SECONDS), LAY_MS);
   return {
     /* Where the street's own sound goes in: it steps back under a voice, and is still when the act is. */
     street,
-    /* Makes every take ahead of its cue; `pause` lets the picture move between two of them. */
-    async prepare(pause) {
+    scene,
+    /* Makes every take ahead of its cue, first those of `music`; `pause` lets the picture move between two of them. */
+    async prepare(pause, music) {
+      for (const note of new Set((MUSIC[music]?.voices ?? []).flatMap(notes => notes.map(([name]) => name)))) {
+        musicalNote(music, note);
+        await pause();
+      }
       for (let n = 0; n < MURMURS; n++) {
         murmur(dice, n);
         await pause();
@@ -1633,6 +1757,11 @@ function makeScore(ctx, out, dice = Math.random) {
     hush() {
       fallSilent();
       isResting = true;
+      enter('street');
+      if (!song.name) return;
+      song.beat = 0;
+      streetNow = 1;
+      setStreet(1, STREET_SECONDS);
     },
     go,
   };

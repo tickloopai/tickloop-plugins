@@ -22,6 +22,7 @@
       "name": "one-pot",
       "seconds": 3.2,
       "shot": {"on": "xiaohe", "high": 1.7, "yaw": 0, "pitch": 3, "far": 6, "cut": true},
+      "say": ["xiaohe", "我只有这一口锅。", "worried"],
       "seen": "小禾蹲在一口大锅前，手里的粉笔停在空牌子上。"
     },
     {

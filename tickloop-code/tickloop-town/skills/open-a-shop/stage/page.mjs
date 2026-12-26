@@ -20,7 +20,7 @@ function lotView(lot, number) {
     ? `<a class="made" href="${escaped(lot.work)}" ${NEW_TAB} aria-label="打开作品：${escaped(lot.title)}">${screenOf(lot)}</a>`
     : `<div class="made">${screenOf(lot)}</div>`;
   const see = lot.replay ? `<a class="see" href="${escaped(lot.replay)}" ${NEW_TAB}>${PLAY}看它怎么做的</a>` : '';
-  return `<article class="case" data-case="${lot.id}"><div class="board">${asked}${made}
+  return `<article class="case" data-case="${lot.id}"><div class="board${lot.work || screenOf(lot) ? '' : ' is-empty'}">${asked}${made}
 <div class="edge"><span class="plate"><b>${number}</b>${escaped(lot.title)}</span>${see}</div></div></article>`;
 }
 const streetView = ({ name, lots }) =>
@@ -30,7 +30,7 @@ const stopsView = ({ lots }) =>
     .map((lot, i) => `<li><button type="button" data-stop="${lot.id}" aria-label="第 ${i + 1} 幕，${escaped(lot.title)}"><b>${i + 1}</b><span>${escaped(lot.title)}</span></button></li>`)
     .join('')}</ol>`;
 /** What stands in the element of class `stage` for the street of a shop (town.mjs), before `openTown` (scene.mjs) brings it to life. */
-export const pageBody = street => `<div id="still"></div>
+export const pageBody = street => `<div id="still"><p role="status"></p></div>
 <canvas id="town" aria-hidden="true"></canvas>
 <div id="lots"><h2 id="town-name">Tickloop 小镇<small>看他们用 Tickloop 把事做成</small></h2>
 ${streetView(street)}

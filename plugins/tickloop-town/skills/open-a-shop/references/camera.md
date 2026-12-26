@@ -38,7 +38,7 @@ From act 3 on **no more back before a telephone**: the screen is the whole pictu
 
 Both 2.3 to 3 seconds, with `"asks"`, `"screen": "on"` and the cue `screen-on`; in the first the asker's `turn` is 180. An act on a work alone has no such shot.
 
-**The street**, for the last picture, with the people of the act in it, and for a place we have not seen. `high` 4.4 to 5.5, `wide` 5 to 6, `far` 13 to 16. At most twice an act.
+**The street**, for the last picture, with the people of the act in it, and for a place we have not seen. `high` 4.4 to 5.5, `wide` 5 to 6, `far` 13 to 16, and always less than 20: from there on the big screens come into the picture and the keys to the talk and the work go. At most twice an act.
 
 `"phone": {...}` in a shot gives other values for an upright screen. Give one whenever `wide` is above 3.6: usually nearer, and on the one thing that counts.
 
@@ -68,9 +68,12 @@ Seen in 慢半拍, act 1: `workdays`, `stops`, `turns-over`, `hand-back` (first 
 
 ## Sound
 
-It has to work without. With sound, it is a metronome, small noises and voices that babble; nobody speaks words. `node <skill>/scripts/values.mjs sound` lists the cues and the moods of voices.
+It has to work without. With sound, it is a metronome or a music of the shop's own, small noises and voices that babble; nobody speaks words. `node <skill>/scripts/values.mjs sound` lists the cues and the moods of voices.
 
 - `tick` is the lead's pulse: 60 calm, 96 usual, 130 pressed, 0 for the big moment. Change it two to four times an act.
+- A shop with a `music` (in `shop.json`) has no `tick`. Its acts say how full the music is, from there on: `"music": 1` single notes, 2 a second voice, 3 everything, 0 nothing. Quiet for the big moment, 3 once at most, where the act turns. It steps back under a line and under the question by itself.
+- `room`: where we are, from there on. It opens or shuts out the street, and gives an echo or takes it. A bare flat echoes, a finished one does not.
+- `hush` silences all of it for one beat. The music comes back with the next beat, the street a little later.
 - One or two cues a beat, on what is seen to happen. A cue has its own delay: put the thing's `after` near it, .2 to .5.
 - `question` on the last beat of an act that ends open, also when that beat is the question to Tickloop.
 

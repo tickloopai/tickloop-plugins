@@ -2,6 +2,7 @@ import { ARMS, BUILDS, HATS, HELD, MOODS, STYLES } from './actors.mjs';
 import { BUILDINGS, DRESSING, KINDS, SIGNS } from './buildings.mjs';
 import { HOURS } from './hours.mjs';
 import words from './mine.json' with { type: 'json' };
+import { MUSIC, ROOMS } from './music.mjs';
 import { PAINT } from './paint.mjs';
 import { CUES, SPEAKERS, MOODS as SPOKEN_MOODS } from './score.mjs';
 import { PLACES } from './sound.mjs';
@@ -24,6 +25,9 @@ export const NAMES = {
   /** The kinds of pictures and lettering; a name in `art`, `words` or `pictures` begins with one. */
   art: Object.keys(KINDS),
   sounds: Object.keys(PLACES),
+  /** What a shop may have under its acts, and where a beat may be. */
+  music: Object.keys(MUSIC),
+  rooms: Object.keys(ROOMS),
   hours: Object.keys(HOURS),
   styles: STYLES,
   builds: Object.keys(BUILDS),

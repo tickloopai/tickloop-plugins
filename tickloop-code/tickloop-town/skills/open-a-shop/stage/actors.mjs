@@ -621,6 +621,7 @@ function partsOf(person, tall, now) {
     const at = ['papers', 'notebook', 'camera'].includes(now.holds) ? mix(now.right, now.left, 0.5) : now.right;
     put(HELD[now.holds], times(trunk, shift(at[0], at[1] + 0.03, at[2] + 0.02), aboutZ(-now.side), aboutX(now.tip), aboutZ(now.shake ?? 0)));
   }
+  now.handsAt = { right: pointOf(trunk, now.right), left: pointOf(trunk, now.left) };
   const head = times(
     trunk,
     shift(0, 0, NECK - mood.droop * 0.6 + now.breath * 0.003),

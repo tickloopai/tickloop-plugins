@@ -58,6 +58,8 @@ An act may stand on a later question of the talk: `asks` in `shop.json` is then 
 
 **A work alone.** The person has something that was really made and no talk, or none they want to show: leave `asks`, `says` and `replay` out, give `work` and its picture. The turn is then something one can see in the work itself, a piece cut out of it. Nothing in the act says or hints how it was made, and the small line of act 1 is 人物和店是编的，作品是真做的.
 
+**A talk alone.** Tickloop answered and made nothing that opens by itself: leave `work` out, and the page has no key that opens one. The act's `picture` is then a photograph of the talk, where the answer stands.
+
 ## 3. Pictures of the works, and the cards
 
 Photograph the finished work at 1280 wide, light, without a mouse pointer, as PNG or JPEG. Then

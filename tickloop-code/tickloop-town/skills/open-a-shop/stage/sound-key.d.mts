@@ -3,11 +3,15 @@ export interface TownSound {
   isOffered: () => boolean
   /** What the voices and cues of an act are played on; nothing while the visitor is not to hear them. */
   score: () => object | null
+  /** The act is over: what lay under it ends, also while nobody hears it. */
+  end: () => void
+  /** The visitor goes on: all that sounds is gone at once, also while nobody hears it. */
+  hush: () => void
   /** The houses that sound, and where along the street each stands. */
   stand: (lots: { id: string; sound?: string; s: number }[]) => void
   /** What a visitor hears who comes to the house `id`. */
   greet: (id: string) => void
-  /** While `is`, nobody sees the town, and it is silent; so it is from the start, until the town is drawn. */
+  /** While `is`, the visitor holds the street or nobody sees it, and the town is silent; so it is from the start, until the town is drawn. */
   rest: (is: boolean) => void
 }
 

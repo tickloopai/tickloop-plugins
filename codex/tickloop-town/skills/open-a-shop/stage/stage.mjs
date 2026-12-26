@@ -26,7 +26,8 @@ import { unit } from './shape.mjs';
  * with their back to the visitor, arms `show`; with a shot on `screen` the telephone's screen is the whole picture),
  * `under` (the bubble hangs below the face), `mark` ({ on, part, after }: the part of a panel that counts, from 0 to 1,
  * the rest goes dim). A change is a list of steps; `after`: seconds into the beat, `over`: how long it takes. Turns are
- * in degrees: 0 to the visitor, 90 to the visitor's right.
+ * in degrees: 0 to the visitor, 90 to the visitor's right. `sun` (in the act, and in a beat over which it climbs): how
+ * high it stands, in degrees; the shadows follow. `small`: the note stands small in the corner.
  */
 const KEEPER_TALL = 1.9,
   PAVEMENT = 0.1,
@@ -106,6 +107,8 @@ const SHOWS = {
     pose: (k, { by = 2.4 }) => ({ move: [by * k * k, 2.6 * k, 0.5 * Math.sin(k * Math.PI)], roll: -Math.sign(by) * k * 1.8 }),
   }, // out of a room by its open side, for it has a ceiling; `by`: how far to the right
   pop: { lasts: 0.42, pose: k => ({ size: spring(k) }) },
+  take: { lasts: 0.3, places: true, pose: () => ({}) }, // into a `hand`, and out of it again `to` a place
+  put: { lasts: 0.4, places: true, pose: () => ({}) },
   hide: { lasts: 0.16, leaves: true, pose: k => ({ size: 1 - k }) },
   unroll: {
     lasts: 0.8,
@@ -439,14 +442,19 @@ const THINGS = {
     const thing = thingOf(g);
     return { ...prop, tall, parts: pose => [{ thing, pose }] };
   },
-  /* A piece of a work, or words, on a board. */
+  /* `isLoose`: it lies about or is in a `hand`, and spotOf says where that is and how it is turned. */
+  box({ size = 1, paint = 'trunk', ...prop }) {
+    const thing = thingOf(new Clay().block(0, -0.23, 0, 0.6, 0.46, 0.44, paint));
+    return { ...prop, wide: 0.3 * size, tall: 0, behind: 0.25 * size, isLoose: true, parts: pose => [{ thing, pose: times(pose, stretch(size)) }] };
+  },
+  /* A piece of a work, or words, on a board; `lit`: a screen, which shows its own colours at every hour. */
   panel(prop, places, aspects) {
     const tall = prop.wide * aspects[prop.art],
       g = new Clay(places);
     if (prop.legs) for (const k of [-1, 1]) g.block(k * prop.wide * 0.38, -0.06, -prop.legs, 0.07, 0.07, prop.legs, 'trunk');
     if (prop.frame) g.block(0, -0.07, -0.06, prop.wide + 0.12, 0.07, tall + 0.12, prop.frame);
     else g.block(0, -0.012, 0, prop.wide, 0.012, tall, 'cream');
-    g.art(0, 0, prop.wide, tall, 0.006, prop.art);
+    g.art(0, 0, prop.wide, tall, 0.006, prop.art, +!!prop.lit);
     if (prop.label) {
       const wide = prop.wide + 0.12,
         high = wide * aspects[prop.label],
@@ -503,6 +511,8 @@ function layOutAct(act, cast, mention) {
     pace = act.pace ?? 1,
     hour = act.hour,
     screen = act.screen ?? 'on',
+    music = act.music,
+    room = act.room,
     beaten = 0;
   const beats = [],
     shots = [],
@@ -529,6 +539,8 @@ function layOutAct(act, cast, mention) {
     pace = beat.pace ?? pace;
     hour = beat.hour ?? hour;
     screen = beat.screen ?? screen;
+    music = beat.music ?? music;
+    room = beat.room ?? room;
     if (beat.pay) money -= beat.pay;
     days = beat.days ?? days;
     if (beat.shows) seen[beat.shows] = start;
@@ -561,6 +573,8 @@ function layOutAct(act, cast, mention) {
       pace,
       hour,
       screen,
+      music,
+      room,
       money: [from.money, money],
       days: [from.days, days],
       beaten,
@@ -641,7 +655,9 @@ function stageOf(act, cast, middle, { places, aspects, rooms = [], home, mention
           ? [-eye[0], eye[1], eye[2]]
           : target in people
             ? faceOf(target, t)
-            : [middle + props[target].at[0], props[target].at[1], props[target].at[2] + props[target].wide * 0.6],
+            : props[target].isLoose
+              ? spotOf(target, t, 0).at.map((v, i) => v + (i === 2 ? props[target].wide * 0.6 : 0))
+              : [middle + props[target].at[0], props[target].at[1], props[target].at[2] + props[target].wide * 0.6],
       ds = there[0] - s,
       dy = there[1] - y,
       side = turned(0, Math.atan2(ds, dy) / RAD - turn, 1) * RAD;
@@ -652,9 +668,9 @@ function stageOf(act, cast, middle, { places, aspects, rooms = [], home, mention
     const [s, y, z] = standsAt(asker, t);
     return [s - middle + TELEPHONE.beside, y - TELEPHONE.before, z - PAVEMENT + TELEPHONE.foot + TELEPHONE.tall / 2];
   };
-  function person(name, t, idle, eye) {
+  /* How somebody stands. `looksTo(turn)`: the turns of the head, which do not move the hands. */
+  function nowOf(name, t, idle, looksTo) {
     const { first, keys, did } = people[name],
-      tall = cast[name].tall,
       beat = beatAt(t),
       seed = seeds[name];
     let far = 0,
@@ -669,12 +685,8 @@ function stageOf(act, cast, middle, { places, aspects, rooms = [], home, mention
     const [s, y, z] = standsAt(name, t),
       turn = read(name, 'turn', t, angle),
       runs = first.gait === 'run',
-      hands = read(name, 'arms', t, posture);
-    let look = [0, 0];
-    for (const key of [{ t: -1, over: 0, what: 'look', value: first.look }, ...keys]) {
-      if (key.t > t) break;
-      if (key.what === 'look') look = mix(look, lookTo(name, key.value, t, turn, eye), smooth(between(t, key.t, key.over)));
-    }
+      hands = read(name, 'arms', t, posture),
+      look = looksTo(turn);
     const now = {
       s,
       y,
@@ -708,9 +720,56 @@ function stageOf(act, cast, middle, { places, aspects, rooms = [], home, mention
     const said = t - beat.start;
     now.talk = beat.say?.[0] === name && said > 0.1 && said < beat.mouth ? Math.abs(Math.sin(said * 13)) * (0.45 + noise(Math.floor(said * 5)) * 0.55) : null;
     now.shake = beat.cue?.includes('phone-buzz') && now.holds === 'phone' && said < 0.9 && said % 0.5 < 0.3 ? Math.sin(said * 90) * 0.1 : 0;
-    return partsOf(who[name], tall, now);
+    return now;
   }
-  function prop(name, t, swing) {
+  function person(name, t, idle, eye) {
+    const { first, keys } = people[name];
+    const looksTo = turn => {
+      let look = [0, 0];
+      for (const key of [{ t: -1, over: 0, what: 'look', value: first.look }, ...keys]) {
+        if (key.t > t) break;
+        if (key.what === 'look') look = mix(look, lookTo(name, key.value, t, turn, eye), smooth(between(t, key.t, key.over)));
+      }
+      return look;
+    };
+    return partsOf(who[name], cast[name].tall, nowOf(name, t, idle, looksTo));
+  }
+  /* ---------- What is in somebody's hand ---------- */
+  /* `hand`: such as "xiaohe left". Where it is on the street, and how its owner is turned. */
+  function handAt(hand, t, idle) {
+    const [name, side] = hand.split(' '),
+      now = nowOf(name, t, idle, () => [0, 0]);
+    partsOf(who[name], cast[name].tall, now);
+    const [x, y, z] = now.handsAt[side];
+    return { at: [-x, y, z], turn: now.turn / RAD };
+  }
+  /* Every step that brings a thing to another place: into a hand, out of it, or by a move with a `to`. */
+  const placesOf = name => [{ t: 0, over: 0, ...props[name], to: props[name].at }, ...things[name].filter(({ show, to }) => show.places || to)],
+    handOf = (name, t) => placesOf(name).findLast(step => step.t <= t).hand;
+  /*
+   * Where a thing is on the street, and how it is turned: in a hand it goes and turns with its owner, until it leaves the
+   * hand. `without`: a move that is left out, for it draws the way itself.
+   */
+  function spotOf(name, t, idle, without) {
+    let spot;
+    const steps = placesOf(name);
+    for (const [i, step] of steps.entries()) {
+      const { t: since, over, hand, to, show } = step;
+      if (since > t) break;
+      if (step === without) continue;
+      const { turn = 0, nod = 0, roll = 0 } = show && !show.places ? spot : step; // a move leaves it turned as it was
+      let next = { at: to && [middle + to[0], to[1], to[2]], turn, nod, roll };
+      if (hand) {
+        const held = handAt(hand, Math.min(t, steps[i + 1]?.t ?? t), idle);
+        next = { at: held.at, turn: held.turn + turn, nod, roll };
+      }
+      const k = spot ? smooth(between(t, since, over)) : 1;
+      spot = k === 1 ? next : { at: mix(spot.at, next.at, k), turn: turned(spot.turn, next.turn, k), nod: turned(spot.nod, next.nod, k), roll: turned(spot.roll, next.roll, k) };
+    }
+    return spot;
+  }
+  const turnsOf = ({ turn, nod, roll }) => times(aboutZ(turn * RAD), aboutX(nod * RAD), aboutY(roll * RAD));
+  function prop(name, t, swing, idle) {
     const one = props[name];
     let isShown = one.shown !== false,
       rest = {},
@@ -724,6 +783,7 @@ function stageOf(act, cast, middle, { places, aspects, rooms = [], home, mention
           place[i] = v;
         });
       last = step;
+      if (one.isLoose && step.to) spotOf(name, step.t, idle, step).at.forEach((v, i) => (place[i] = i ? v : v - middle));
       const k = between(t, step.t, step.over);
       isShown = !(step.show.leaves && k >= 1);
       rest = {
@@ -747,6 +807,8 @@ function stageOf(act, cast, middle, { places, aspects, rooms = [], home, mention
         );
     }
     if (!isShown) return dust;
+    const spot = one.isLoose && spotOf(name, t, idle, last?.show.places ? undefined : last);
+    if (spot) spot.at.forEach((v, i) => (place[i] = i ? v : v - middle));
     const { move = [0, 0, 0], up = 0, toward = 0, roll = 0, nod = 0, spin = 0, size = 1, high = 1, wide = 1 } = rest,
       lift = (one.tall ?? 0) / 2;
     const pose = times(
@@ -757,6 +819,7 @@ function stageOf(act, cast, middle, { places, aspects, rooms = [], home, mention
       aboutY(roll),
       stretch(size * wide, size, size * high),
       shift(0, 0, -lift),
+      ...(spot ? [turnsOf(spot)] : []),
     );
     const off = last?.show === SHOWS.hoist ? Math.max(0, t - last.t - last.over) * 9 : 7,
       ropes =
@@ -768,6 +831,7 @@ function stageOf(act, cast, middle, { places, aspects, rooms = [], home, mention
           : []; // the ropes go up when it hangs
     return [...one.parts(pose, { ...rest, swing }), ...ropes, ...dust];
   }
+  const isCarried = (name, t) => props[name].isLoose && !!handOf(name, t); // it goes with its owner when the act is over
   function view(t, W, H) {
     // the shot at this time; a new one is cut to, or travelled to
     let now = null;
@@ -796,6 +860,15 @@ function stageOf(act, cast, middle, { places, aspects, rooms = [], home, mention
     view,
     less: (act.less ?? []).map(name => beats.find(beat => beat.name === name).end - 0.05),
     hourAt: t => beatAt(t).hour,
+    /* How high the sun stands, in degrees; without a word about it in the act, as high as on every street. */
+    sunAt(t) {
+      let high = act.sun;
+      for (const beat of beats) {
+        if (beat.start > t) break;
+        if (beat.sun !== undefined) high = mix(high, beat.sun, smooth(between(t, beat.start, beat.seconds)));
+      }
+      return high;
+    },
     insideAt: t => beatAt(t).inside,
     screenOn: t => beatAt(t).screen !== 'off',
     /* What stands in the corner at this time: money runs while it is paid. */
@@ -814,19 +887,20 @@ function stageOf(act, cast, middle, { places, aspects, rooms = [], home, mention
       return Math.sin((beat.beaten + ((Math.min(t, beat.end) - beat.start) * beat.tick) / 60) * Math.PI);
     },
     propNames: Object.keys(props),
-    propAt: (name, t) => prop(name, t, 0),
-    backOf: name => props[name].at[1], // for the check of what moves
+    propAt: (name, t) => prop(name, t, 0, 0),
+    backOf: (name, t) => (isCarried(name, t) ? -Infinity : (props[name].isLoose ? spotOf(name, t, 0).at : props[name].at)[1] - (props[name].behind ?? 0)), // for the check of what moves; nothing is behind what is in a hand
     bodiesAt: t => Object.keys(people).map(name => ({ name, at: standsAt(name, t), tall: cast[name].tall, build: cast[name].build })), // for the check of where people stand
     /*
      * What it leaves on the street, without its people. `isOver`: seen from another act, which has only what stands
      * before this one's own house.
      */
-    scenery(t, isOver = false) {
+    scenery(t, isOver = false, idle = 0) {
       const swing = this.swingAt(t),
         isAtHome = ({ at: [s] }) => middle + s > home[0] && middle + s < home[1];
       return Object.keys(props)
         .filter(name => !isOver || act.stands || isAtHome(props[name]))
-        .flatMap(name => prop(name, t, swing));
+        .filter(name => !isOver || !isCarried(name, t))
+        .flatMap(name => prop(name, t, swing, idle));
     },
     /*
      * `isWhole`: with those too who are elsewhere on the street; from afar only who is at home. `drawn`: the looks of
@@ -840,7 +914,7 @@ function stageOf(act, cast, middle, { places, aspects, rooms = [], home, mention
       drawn.push(...there.map(name => looks[name]));
       return [
         ...there.flatMap(name => person(name, t, idle, eye)),
-        ...(isWhole || !act.stands ? this.scenery(t) : []),
+        ...(isWhole || !act.stands ? this.scenery(t, false, idle) : []),
         ...(beatAt(t).asks ? (([s, y, z]) => [{ thing: TELEPHONE_THING, pose: shift(-(middle + s), y, z - TELEPHONE.tall / 2) }])(phoneAt(t)) : []),
       ];
     },
@@ -862,12 +936,9 @@ function stageOf(act, cast, middle, { places, aspects, rooms = [], home, mention
       const beat = beatAt(t),
         { mark } = beat;
       if (!mark) return null;
-      const {
-        at: [s, y, z],
-        wide,
-        tall,
-      } = props[mark.on];
-      return { part: mark.part, isLight: !!mark.light, k: between(t, beat.start + mark.after, 0.3), at: { s: middle + s, y: y + 0.02, z, w: wide }, tall };
+      const { wide, tall } = props[mark.on],
+        [s, y, z] = spotOf(mark.on, t, 0).at;
+      return { part: mark.part, isLight: !!mark.light, k: between(t, beat.start + mark.after, 0.3), at: { s, y: y + 0.02, z, w: wide }, tall };
     },
     /* The name on the plate of who is on the telephone. */
     calledOf: name => cast[name].name,

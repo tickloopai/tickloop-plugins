@@ -47,7 +47,7 @@ void main() {
   if (paint == ${ink('glass')}) c = mix(mix(c, vec3(1.), .16), lit > .5 ? vec3(1., .66, .24) * 1.1 : base * .35, night);
   if (paint == ${ink('lamp')}) c = mix(c, vec3(1., .82, .45) * 1.4, night);
   if (paint == ${ink('glow')}) c = base * 1.15; // it shines by itself: a telephone, a screen that is on
-  if (paint == ${ink('art')}) c = max(c, base * mix(.75, .62, night));
+  if (paint == ${ink('art')}) c = lit > .5 ? base : max(c, base * mix(.75, .62, night));
   color = vec4(pow(min(c, vec3(1.)), vec3(1. / 2.2)), 1.);
 }`;
 const SHADE_FRAGMENT = `#version 300 es
@@ -67,16 +67,22 @@ function lookAt(eye, to) {
 const NEAR = 1,
   FAR = 300;
 const SUN = unit([0.55, 0.62, 0.85]),
-  SHADE_REACH = 21,
+  SUN_HIGH = 45.7, // degrees
+  SUN_GOES = 1.1; // degrees round, for one it climbs
+const sunAt = high => {
+  const [up, off] = [(high * Math.PI) / 180, ((SUN_HIGH - high) * SUN_GOES * Math.PI) / 180 + Math.atan2(0.62, 0.55)];
+  return [Math.cos(up) * Math.cos(off), Math.cos(up) * Math.sin(off), Math.sin(up)];
+};
+const SHADE_REACH = 21,
   SHADE = new Float32Array([1 / SHADE_REACH, 0, 0, 0, 0, 1 / SHADE_REACH, 0, 0, 0, 0, -2 / 90, 0, 0, 0, -1, 1]);
-const lightAt = (s, reach = SHADE_REACH) => {
+const lightAt = (s, reach = SHADE_REACH, sun = SUN) => {
   const middle = [-s, 1, 2],
     shade = SHADE.slice();
   shade[0] = shade[5] = 1 / reach;
   return multiply(
     shade,
     lookAt(
-      middle.map((v, i) => v + SUN[i] * 45),
+      middle.map((v, i) => v + sun[i] * 45),
       middle,
     ),
   );
@@ -212,7 +218,7 @@ function painterOf(gl) {
       gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR_MIPMAP_LINEAR);
       if (sharper) gl.texParameterf(gl.TEXTURE_2D, sharper.TEXTURE_MAX_ANISOTROPY_EXT, 4);
     },
-    draw(matrix, palette, { light, lamps, boards, rooms }, parts = []) {
+    draw(matrix, palette, { light, sun = SUN, lamps, boards, rooms }, parts = []) {
       for (const c of copies) {
         gl.bindBuffer(gl.ARRAY_BUFFER, c.places);
         gl.bufferData(gl.ARRAY_BUFFER, c.thing.places, gl.DYNAMIC_DRAW);
@@ -243,7 +249,7 @@ function painterOf(gl) {
       gl.uniform3fv(at.lamps, lamps);
       gl.uniform4fv(at.boards, boards);
       gl.uniform2fv(at.rooms, rooms);
-      gl.uniform3fv(at.sun, SUN);
+      gl.uniform3fv(at.sun, sun);
       gl.uniform3fv(at.sunLight, palette.sun);
       gl.uniform3fv(at.skyLight, palette.sky);
       gl.uniform1f(at.night, palette.night);
@@ -280,4 +286,4 @@ const readPalette = () => ({
   night: +getComputedStyle(root()).getPropertyValue('--night'),
 });
 
-export { FAR, HOME, NEAR, NEAR_BOARDS, NEAR_LAMPS, NEAR_ROOMS, SUN, Thing, cross, lightAt, lookAt, minus, multiply, painterOf, place, readPalette, rgb };
+export { FAR, HOME, NEAR, NEAR_BOARDS, NEAR_LAMPS, NEAR_ROOMS, SUN, Thing, cross, lightAt, lookAt, minus, multiply, painterOf, place, readPalette, rgb, sunAt };

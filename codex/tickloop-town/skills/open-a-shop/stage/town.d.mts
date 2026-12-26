@@ -27,6 +27,8 @@ export interface Street {
   name: string
   /** The shop's own lead; an act may have another. */
   lead: { name: string }
+  /** Whether the next act comes by itself, some seconds after one has ended. */
+  runs: boolean
   lots: Lot[]
   /** To the right of which houses the visitor's own lot lies. */
   yours: { vacant: string[]; shop: string[] }

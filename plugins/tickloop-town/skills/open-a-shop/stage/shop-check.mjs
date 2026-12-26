@@ -106,12 +106,16 @@ const SHOP = fields(
     format: number, id, language: oneOf(format.languages), name: text(), trade: text(), line: text(), lead: id,
     look: LOOK, sound: oneOf(NAMES.sounds), acts: list(ACT, { least: 1 }),
   },
-  { summary: text(format.summary_letters), cover: id, people: map(PERSON), backs: list(paint, { least: 5, most: 5 }), sample: flag },
+  { summary: text(format.summary_letters), cover: id, people: map(PERSON), backs: list(paint, { least: 5, most: 5 }), sample: flag, runs: flag, music: oneOf(NAMES.music) },
 );
 
 const STANDS = { turn: number, mood: oneOf(NAMES.moods), arms: oneOf(NAMES.arms), look: text(), holds: oneOf(NAMES.holds), wears: oneOf(NAMES.wears), sits: number };
 const CAST_STEP = fields({}, { ...STANDS, after: number, over: number, jump: place(2), to: place(2), do: oneOf(NAMES.gestures), head: oneOf(NAMES.gestures) });
-const PROP_STEP = fields({ do: oneOf(NAMES.moves) }, { after: number, over: number, to: place(3), by: number, tilt: number, arc: number });
+const HAND_OF = /^[a-z0-9-]+ (left|right)$/;
+const HANDY = Object.keys(THING_NEEDS).filter(kind => THING_NEEDS[kind].may?.includes('hand')); // what can be taken and put down
+const HAND = like(HAND_OF, 'the hand of somebody, such as "xiaohe left"');
+const TURNS = { turn: number, nod: number, roll: number };
+const PROP_STEP = fields({ do: oneOf(NAMES.moves) }, { after: number, over: number, to: place(3), by: number, tilt: number, arc: number, hand: HAND, ...TURNS });
 const stepsOf = change => (Array.isArray(change) ? change : [change]);
 const steps = step => (value, where) => stepsOf(value).forEach((one, i) => step(one, `${where}[${i}]`));
 const AIM = { on: textOr(place(3)), high: measure, yaw: number, pitch: number, far: measure };
@@ -122,12 +126,14 @@ const SAY = (value, where) => {
   refuseUnless(Array.isArray(value) && value.length === 3, where, 'is not [who, words, mood]');
   [id, text(), oneOf(NAMES.spoken_moods)].forEach((field, i) => field(value[i], `${where}[${i}]`));
 };
+/** How full the shop's own music is: 0 is silence. */
+const FULLNESS = (value, where) => refuseUnless([0, 1, 2, 3].includes(value), where, `${value} is not 0, 1, 2 or 3`);
 const BEAT = fields({ name: text() }, {
   seconds: measure, shot: SHOT, then: SHOT, cue: list(oneOf(NAMES.cues)), say: SAY, quoted: flag,
   asks: textOr((value, where) => refuseUnless(value === true, where, 'is neither true nor text')), answer: text(), note: text(), seen: text(), mention: id,
   cast: map(steps(CAST_STEP)), props: map(steps(PROP_STEP)), mark: fields({ on: text(), part: place(4), after: number }, { light: flag }),
   hour: oneOf(NAMES.hours), tick: number, pace: number, crowd: flag, screen: oneOf(['on', 'off']), dark: number, inside: id,
-  pay: number, days: number, daysAfter: number, shows: oneOf(['money', 'days']), under: oneOf(['collar', 'feet']), large: flag,
+  pay: number, days: number, daysAfter: number, shows: oneOf(['money', 'days']), under: oneOf(['collar', 'feet']), large: flag, small: flag, sun: measure, music: FULLNESS, room: oneOf(NAMES.rooms),
 });
 /** A row of a `tally`: the lettering before it, which may be none, and how many strokes. */
 const row = (value, where) => refuseUnless(Array.isArray(value) && value.length === 2 && (value[0] === null || typeof value[0] === 'string') && Number.isInteger(value[1]), where, 'is not [lettering or null, strokes]');
@@ -136,11 +142,12 @@ const cups = (value, where) => value === null || number(value, where);
 const STAGING = fields(
   { hour: oneOf(NAMES.hours), card: fields({ beat: text(), part: number }), less: list(text(), { least: 3, most: 3 }), cast: map(fields({ at: place(2) }, { ...STANDS, gait: oneOf(['run']) })), beats: list(BEAT, { least: 1 }) },
   {
-    asker: id, called: map(text()), named: list(id), tick: number, pace: number, screen: oneOf(['on', 'off']), money: number, stands: id, beside: map(number),
+    music: FULLNESS, room: oneOf(NAMES.rooms), sun: measure, asker: id, called: map(text()), named: list(id), tick: number, pace: number, screen: oneOf(['on', 'off']), money: number, stands: id, beside: map(number),
     art: map((value, where) => (isObject(value) && 'from' in value ? fields({ from: picture }, { cut: place(4), wide: measure }) : fields({ text: text() }))(value, where)),
     props: map(fields({ kind: oneOf(NAMES.props), at: place(3) }, {
       what: oneOf(NAMES.dressing), art: textOr(list(text(), { least: 1 })), label: text(), wide: measure, tall: measure, size: measure, legs: number,
       frame: paint, paint, shown: flag, hour: number, shares: list(number), pick: number, many: measure, seed: number,
+      ...TURNS, hand: HAND, lit: flag,
       rows: list(row), hours: list(cups), none: text(),
     })),
   },
@@ -217,7 +224,8 @@ function checkEntry(shop, act, directory, at, { isOfficial, missing }) {
   }
   for (const name of Object.keys({ ...act.words, ...act.pictures })) refuseUnless(isArt(name), at, `nothing in the scene is called "${name}"`);
   for (const [name, words] of Object.entries(act.words ?? {})) if (!NAMES.signs.includes(name)) checkLettering(name, words, at);
-  for (const name of ['summary', 'work']) askFor(name in act, at, `has no "${name}"`, missing);
+  askFor('summary' in act, at, 'has no "summary"', missing);
+  askFor('asks' in act || 'work' in act, at, 'stands on neither a talk ("asks") nor a "work"', missing);
   askFor(act.picture || act.sum, at, 'has neither a "picture" nor a "sum" for the big screen', missing);
   refuseUnless(!act.sum || building === 'shop', at, 'only a house of the kind "shop" shows a "sum"');
   const cutOut = Object.values(act.staging.art ?? {}).flatMap(art => art.from ?? []);
@@ -284,8 +292,13 @@ function checkThing(name, prop, drawn, file) {
 
 /** The longest day a card can bear. */
 const LONGEST_DATE = { year: 2000, month: 12, day: 31 };
-/** What stands in one row that neither shrinks nor breaks. */
-function checkWords({ says = '', line = '', made = '' }, at) {
+/** Only the date has blanks, and what stands in one row neither shrinks nor breaks. */
+function checkWords(words, at) {
+  for (const [name, said] of Object.entries(words)) {
+    const [blank] = name === 'made' ? [] : blanksIn([said].flat().join('\n'));
+    refuseUnless(blank === undefined, `${at}.${name}`, `has the blank "${blank}", and only "made" has blanks`);
+  }
+  const { says = '', line = '', made = '' } = words;
   for (const blank of blanksIn(made)) refuseUnless(Object.hasOwn(LONGEST_DATE, blank), `${at}.made`, `no blank "${blank}"`);
   for (const [name, said, room] of [['says', says, SPEECH_LETTERS], ['line', line, LINE_ROOM], ['made', fill(made, LONGEST_DATE), FOOT_ROOM]])
     refuseUnless(lengthOf(said) <= room, `${at}.${name}`, `is ${lengthOf(said)} letters wide, and ${room} have room`);
@@ -324,8 +337,12 @@ function checkStaging(shop, act, directory, file, missing) {
   for (const [name, prop] of Object.entries(props)) checkThing(name, prop, drawn, file);
   checkWall(shop, act, file);
   checkTicking(staging, file);
+  for (const [one, at] of [[staging, file], ...beats.map(beat => [beat, beatAt(beat)])]) refuseUnless(!one.music || shop.music, at, 'says how full the "music" is, and the shop has none');
+  for (const beat of beats) refuseUnless(beat.sun === undefined || staging.sun !== undefined, beatAt(beat), 'moves the "sun", and the act does not say where it stands');
+  for (const [one, at] of shop.music ? [[staging, file], ...beats.map(beat => [beat, beatAt(beat)])] : []) refuseUnless(one.tick === undefined, at, 'has a "tick", and the shop has a "music" of its own: one or the other');
   checkOpening(beats, beatAt);
   checkCounts(staging, beatAt);
+  checkHands(staging, file);
   const houses = [...(staging.stands ? [staging.stands] : []), ...Object.keys(staging.beside ?? {}), ...beats.flatMap(beat => beat.inside ?? [])];
   for (const house of houses) refuseUnless(shop.acts.some(one => one.id === house), file, `no act "${house}" in this shop`);
   refuseUnless(beats.filter(beat => beat.mention).length <= 1, file, "the visitor's shop is spoken of more than once");
@@ -348,6 +365,19 @@ function checkWall({ acts }, { id, pictures, staging: { art, props = {} } }, fil
   const onThings = Object.values(props).flatMap(prop => prop.art ?? []);
   for (const name of Object.keys({ ...art, ...pictures }))
     refuseUnless(kindOfArt(name) !== 'wall' || onThings.includes(name), file, `"${name}" hangs in the house of "${id}", and no beat looks "inside" it; it belongs to the act whose house is looked into`);
+}
+
+/* What is taken is put into the hand of somebody who is here. */
+function checkHands({ beats, cast, props = {} }, file) {
+  const isHand = name => HAND_OF.test(name) && Object.hasOwn(cast, name.split(' ')[0]);
+  const read = (kind, { do: does, hand, to }, at) => {
+    refuseUnless(hand === undefined || isHand(hand), at, `nobody here has the hand "${hand}"`);
+    refuseUnless(does !== 'take' || hand, at, 'takes something and has no "hand"');
+    refuseUnless(does !== 'put' || to, at, 'puts something down and has no "to"');
+    refuseUnless(!['take', 'put'].includes(does) || HANDY.includes(kind), at, `only ${HANDY.join(', ')} can be taken and put down, not a ${kind}`);
+  };
+  for (const [name, prop] of Object.entries(props)) read(prop.kind, prop, `${file}.props.${name}`);
+  for (const beat of beats) for (const [name, change] of Object.entries(beat.props ?? {})) if (Object.hasOwn(props, name)) for (const step of stepsOf(change)) read(props[name].kind, step, `${file}, beat ${beat.name}.props.${name}`);
 }
 
 /** The metronome beats from the first moment on, or what swings with it has no place at all. */
@@ -427,6 +457,7 @@ function checkBeat(shop, act, beat, at) {
     refuseUnless(stands(speaker) || [...nameOf(shop, act, speaker)].length <= format.telephone_letters, at, `"${nameOf(shop, act, speaker)}" speaks on the telephone, whose plate holds ${format.telephone_letters} letters`);
     refuseUnless(!isKnown(shop, speaker) || shop.people?.[speaker]?.voice || NAMES.voices.includes(speaker), at, `"${speaker}" speaks and has no voice`);
   }
+  refuseUnless(!beat.small || (beat.note && !beat.large), at, 'is "small" and has no "note", or is "large" as well');
   refuseUnless(!beat.large || beat.note || beat.answer, at, 'is "large" and has neither a "note" nor an "answer"');
   refuseUnless(!beat.mention || stands(beat.mention), at, `nobody called "${beat.mention}" stands here to speak of the visitor's shop`);
   refuseUnless(beat.seconds !== undefined || beat.mention, at, 'has no "seconds"');

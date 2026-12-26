@@ -12,7 +12,7 @@ import { LETTERING } from './buildings.mjs';
  * the act's `tick`.
  */
 export const THING_NEEDS = {
-  panel: { needs: ['art', 'wide'], may: ['frame', 'label', 'legs'] },
+  panel: { needs: ['art', 'wide'], may: ['frame', 'label', 'legs', 'lit'] },
   bar: { needs: ['art', 'wide', 'paint', ['tall', 'hours']], may: ['none'] },
   strings: { needs: ['art'], pieces: { least: 2 }, isSwinging: true },
   metronome: { needs: ['tall'], isSwinging: true },
@@ -42,6 +42,7 @@ export const THING_NEEDS = {
   book: { needs: ['art', 'paint'], pieces: { least: 2, most: 2 } },
   stamp: { needs: ['art', 'wide'] },
   pile: { needs: ['many', 'seed'] },
+  box: { may: ['size', 'paint', 'turn', 'nod', 'roll', 'hand'] },
   shelf: {},
   pages: {},
   stop: {},
@@ -60,6 +61,8 @@ export const MOVE_NEEDS = {
   swept: { may: ['by'] },
   pop: {},
   hide: {},
+  take: { may: ['hand', 'turn', 'nod', 'roll'] },
+  put: { may: ['to', 'turn', 'nod', 'roll'] },
   unroll: {},
   hoist: {},
   'flip-away': {},

@@ -1,8 +1,8 @@
 import { passer } from './actors.mjs';
-import { BUILDINGS, INSIDE_LAMPS, KERB, KINDS, LETTERING, ROAD_TOP, ROOM, SIGNS, Street, back, car, cloud, figure, frame, ground, house, isTaken, lamp, roofSign, skyline, tree } from './buildings.mjs';
+import { BUILDINGS, HOUSES, HOUSE_EVERY, INSIDE_LAMPS, KERB, KINDS, LETTERING, ROAD_TOP, ROOM, SIGNS, Street, back, car, cloud, figure, frame, ground, house, isTaken, lamp, roofSign, skyline, tree } from './buildings.mjs';
 import { HOURS } from './hours.mjs';
 import { ink, noise } from './paint.mjs';
-import { HOME, NEAR_BOARDS, NEAR_LAMPS, NEAR_ROOMS, Thing, lightAt, place, rgb } from './painter.mjs';
+import { HOME, NEAR_BOARDS, NEAR_LAMPS, NEAR_ROOMS, SUN, Thing, lightAt, place, rgb, sunAt } from './painter.mjs';
 import { eyeOf } from './place.mjs';
 import { root } from './root.mjs';
 import { stageOf } from './stage.mjs';
@@ -280,8 +280,6 @@ function withoutBadActs(lots) {
 const COATS = ['blue', 'lilac', 'sun', 'pink', 'white', 'leaf', 'brick'],
   PERSON = 1.45,
   HERO = PERSON * 1.3;
-const HOUSE_EVERY = 4.6,
-  HOUSES = 4; // low houses past each end
 /*
  * A shop has a lot for each time of its story, but it is one shop: only the one of the act in view stands there, and from
  * act to act the picture cuts.
@@ -293,7 +291,7 @@ function buildStreet({ id, backs, plan, lots }, mine) {
     /* A shop is seen as it opens and as it is taken after an act too, whether or not an act here has it so. */
     next = new Map([...new Set([...Object.values(yourStates), ...(mine.shop ? [TAKEN, FRESH] : [])])].map(state => [state, mine.lot(state)])),
     sheet = sheetOf(lots, next.values().next().value?.picture),
-    { from, to } = plan,
+    { from, to, stretches } = plan,
     ends = [from - HOUSES * HOUSE_EVERY, to + HOUSES * HOUSE_EVERY],
     things = [new Thing(ground(...ends)), new Thing(skyline(...ends), [HOME], false)],
     heroes = [],
@@ -352,10 +350,10 @@ function buildStreet({ id, backs, plan, lots }, mine) {
     for (const [along, many, coats] of scene.through ?? []) walks.push({ along: along.map(([a, y]) => [s + a, y]), many, coats });
   });
   for (let i = 0; i < HOUSES; i++)
-    for (const [s, k] of [
+    for (const [s, k] of stretches.flatMap(({ from, to }) => [
       [from - (i + 0.55) * HOUSE_EVERY, i],
       [to + (i + 0.55) * HOUSE_EVERY, i + HOUSES],
-    ])
+    ]))
       things.push(
         new Thing(house(['cream', 'lilac', 'blue', 'hall', 'white'][(k * 2 + id.length) % 5], k), [place(s, 0, 0, 0, 1)]),
         new Thing(back(backs[(k + 1) % backs.length], 5, { y: -2 }, 6 + noise(k + 3) * 6), [place(s, 0, 0, 0, 1)]),
@@ -438,11 +436,13 @@ const nearest = (all, s, many, size) => {
   while (near.length < many) near.push(Array(size).fill(AWAY));
   return near.flat();
 };
-const shining = ({ lamps, boards, rooms, insides, yours }, s, reach, { inside, state, yoursAt, isDark }) => {
+const shining = ({ lamps, boards, rooms, insides, yours }, s, reach, { inside, state, yoursAt, isDark, sunHigh }) => {
   const own = yours.get(state),
-    lit = own?.room ? [[yoursAt, -(yoursAt + own.room[1]), -(yoursAt + own.room[0])]] : [];
+    lit = own?.room ? [[yoursAt, -(yoursAt + own.room[1]), -(yoursAt + own.room[0])]] : [],
+    sun = sunHigh === undefined ? SUN : sunAt(sunHigh);
   return {
-    light: lightAt(s, reach),
+    light: lightAt(s, reach, sun),
+    sun,
     lamps: nearest(inside ? INSIDE_LAMPS.map(([at, y, z]) => [insides[inside].s + at, -(insides[inside].s + at), y, z]) : lamps, s, NEAR_LAMPS, 3),
     boards: inside ? Array(NEAR_BOARDS * 4).fill(AWAY) : nearest(boards, s, NEAR_BOARDS, 4),
     rooms: nearest(isDark ? [] : [...rooms, ...lit], s, NEAR_ROOMS, 2),
