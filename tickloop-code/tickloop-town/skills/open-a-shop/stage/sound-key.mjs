@@ -2,7 +2,9 @@ import { makeScore } from './score.mjs';
 import { diceOf, streetSound } from './sound.mjs';
 
 /*
- * The visitor's one key. Silent until it is pressed, and whenever the page is out of sight or a replay is open.
+ * The sound is on until the visitor turns it off with its one key, and then off until they turn it on again. A browser
+ * may keep a page silent until it is touched: so long the key offers the sound, and the first touch of anything brings
+ * it. Silent until the town is drawn, and whenever the page is out of sight or a replay is open.
  */
 const VOLUME = 1,
   FADE_SECONDS = 0.12,
@@ -10,37 +12,41 @@ const VOLUME = 1,
   LISTEN_MS = 100,
   PAUSE_MS = 20,
   AHEAD_SECONDS = 0.6,
-  GREET_AGAIN_MS = 25000;
-function soundKey(button, whereIsReader) {
-  // `whereIsReader` answers { ear, span, isNight }
+  GREET_AGAIN_MS = 25000,
+  CLICK_MS = 400, // within which a browser makes a click out of a press
+  GESTURES = ['pointerdown', 'pointerup', 'touchend', 'keydown', 'click']; // which of them lets a page sound differs from browser to browser
+/* `whereIsReader` answers { ear, span, isNight }; `onTurned` hears whether the visitor wants the sound, when they turn it. */
+function soundKey(button, whereIsReader, { isWanted, onTurned }) {
   let lots = [],
-    ctx,
-    master,
     street,
     score,
-    isWanted = false,
+    isAllowed = false, // by the browser, which never takes it back
     isAway = false,
-    isResting = false,
+    isResting = true, // until the town is drawn
     rest = 0,
     heard = '',
-    wasNight;
+    wasNight,
+    isPressing = false;
   const greeted = {};
-  const isHeard = () => isWanted && !isAway && !isResting && !document.hidden,
+  const ctx = new AudioContext(),
+    master = ctx.createGain();
+  master.gain.value = 0;
+  master.connect(ctx.destination);
+  const isOn = () => isWanted && isAllowed,
+    isOffered = () => isWanted && !isAllowed,
+    isDue = () => isWanted && !isAway && !isResting && !document.hidden,
+    isHeard = () => isAllowed && isDue(),
     pause = () => new Promise(go => setTimeout(go, PAUSE_MS));
   function settle() {
-    button.setAttribute('aria-pressed', isWanted);
-    if (!ctx) return;
+    button.setAttribute('aria-pressed', isOn());
+    if (!isOffered() && !isPressing) button.classList.add('is-known');
     clearTimeout(rest);
     master.gain.cancelScheduledValues(ctx.currentTime);
     master.gain.setTargetAtTime(isHeard() ? VOLUME : 0, ctx.currentTime, FADE_SECONDS);
-    if (isHeard()) ctx.resume();
+    if (isDue()) ctx.resume();
     else rest = setTimeout(() => ctx.suspend(), REST_MS);
   }
   function begin() {
-    ctx = new AudioContext();
-    master = ctx.createGain();
-    master.gain.value = 0;
-    master.connect(ctx.destination);
     score = makeScore(ctx, master);
     street = streetSound(ctx, score.street, diceOf(Date.now() | 0));
     street.stand(lots);
@@ -63,35 +69,57 @@ function soundKey(button, whereIsReader) {
     }, LISTEN_MS);
   }
   button.hidden = false;
+  ctx.addEventListener('statechange', () => {
+    if (isAllowed || ctx.state !== 'running') return;
+    isAllowed = true;
+    begin();
+    settle();
+  });
+  settle();
   button.addEventListener('click', () => {
-    isWanted = !isWanted;
-    button.classList.add('is-known');
+    isWanted = !isOn();
     isAway = false;
-    if (!ctx) begin();
+    onTurned(isWanted);
     settle();
   });
   document.addEventListener('visibilitychange', () => {
     if (!document.hidden) isAway = false;
     settle();
   });
-  const back = () => {
-    if (isAway || (isHeard() && ctx.state !== 'running')) {
+  const back = e => {
+    if (!isAllowed && e.composedPath().includes(button)) return; // or the sound would be on before the key is let go, which then turned it off
+    if (isAway || (isDue() && ctx.state !== 'running')) {
       isAway = false;
       settle();
     }
   }; // a replay may have opened beside this window; a phone may have stopped the sound for a call
-  addEventListener('focus', back);
-  addEventListener('pointerdown', back);
-  addEventListener('keydown', back);
+  addEventListener('focus', e => {
+    if (isAllowed) back(e);
+  }); // it lets no page sound, and in a frame it comes amid the first press on the key, which then turned the sound off
+  /* The key gives up its words only once nothing is pressed: the keys beside it would move from under the finger. */
+  addEventListener('pointerdown', () => (isPressing = true), true);
+  for (const end of ['pointerup', 'pointercancel'])
+    addEventListener(
+      end,
+      () =>
+        setTimeout(() => {
+          isPressing = false;
+          settle();
+        }, CLICK_MS),
+      true,
+    );
+  for (const gesture of GESTURES) addEventListener(gesture, back, true); // before anything there can keep it to itself
   addEventListener('click', e => {
-    if (!isHeard() || e.defaultPrevented || !e.target.closest('a, button')) return;
-    street.press();
+    if (e.defaultPrevented || !e.target.closest('a, button')) return;
+    if (isHeard()) street.press();
     if (e.target.closest('a')) {
       isAway = true;
       settle();
     }
   });
   return {
+    /* Whether the browser still keeps back the sound the visitor may have. */
+    isOffered,
     score: () => (isHeard() ? score : null),
     stand(there) {
       lots = there;
@@ -100,7 +128,7 @@ function soundKey(button, whereIsReader) {
       heard = '';
       street.prepare(pause);
     },
-    /* Silent while the town rests. */
+    /* Silent while the town rests, as it does until it is drawn. */
     rest(is) {
       isResting = is;
       settle();

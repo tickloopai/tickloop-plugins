@@ -4,7 +4,7 @@ import { MAKERS as STREET_MAKERS } from './sound.mjs';
  * The score of the acts: a metronome, one tune around it, people who babble, and things that make a noise. All of it is
  * made here, sample by sample; nothing is fetched, no speech is recorded or synthesised.
  * It borrows the bells, paper, birds and children of sound.mjs, and plays into the context that sound-key.mjs opens
- * when the visitor presses the sound key.
+ * with the stage.
  */
 const RATE = 32000,
   TURN = Math.PI * 2; // the rate of sound.mjs's takes too

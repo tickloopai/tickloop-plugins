@@ -6,8 +6,8 @@
 const CLAUSES = /.+?(?:(?:[，。？！、；]|……)+|$)/gs;
 /** A number stays with what it counts. */
 const QUANTITY = /(?:\d+|[一两二三四五六七八九十几哪那这每]) ?(?:个月|小时|[个家张页件条号点天周年杯次位间])/g;
-/** Never at the beginning of a line. */
-const PARTICLE = /^[的了吧吗呢]$/;
+/** Never at the beginning of a line; 了三 of 听了三个 comes as one word. */
+const PARTICLE = /^(?:[的了吧吗呢]$|了[\d一两二三四五六七八九十几])/;
 /** Never at the end of a line: 不一样 comes as two words. */
 const BEFORE_ITS_WORD = /^[不没]$/;
 const STOPS_AT_THE_END = /[，。？！、；…]*$/;

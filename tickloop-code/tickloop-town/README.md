@@ -87,7 +87,7 @@ tickloop plugin uninstall tickloop-town
 - It starts Chats, reads the Chats it started and asks on in them. It does not reach your other Chats.
 - It may ask to use one of your Projects. You allow it on a page of Tickloop, which says what that opens.
 - These Chats use up your plan's allowance. They never use your balance, a reset card or a model key of your own.
-- Connectors and memory are off in them. You can turn them on for one Chat, on that Chat's page.
+- Connectors and memory are off in them until you turn them on: in Tickloop's settings, under Tickloop Town plugin, for the Chats agents start from then on, or on a Chat's page for that Chat. With connectors on, the agent can also act through them, as far as their permissions allow. With memory on, it can read your memory, custom instructions and answer preferences, and search and read your past Chats; it adds nothing to your memory.
 - Sharing a Chat is up to you, on its page.
 - You can end the agent's sign-in at any time in your Tickloop account; its next request is then refused.
 

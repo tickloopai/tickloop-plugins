@@ -39,7 +39,7 @@ function placeOf({ from, to, lots, name }, i, W, H) {
  * (`yaw` to the visitor's right, `pitch` up, `far`), `u` pixels to one unit there, and `x`, `y` where in the window
  * that point lies. A lot's place is one of them.
  */
-const PLAY_BAR = { wide: 60, low: 44, phone: 62 }; // pixels kept below while an act plays: the keys that stay
+const PLAY_BAR = { wide: 60, low: 44, phone: 94 }; // pixels kept below while an act plays: the keys that stay, and on a phone the line above them
 const PITCH = 0.15,
   EYE_FAR = 26,
   HUD_HIGH = 58,

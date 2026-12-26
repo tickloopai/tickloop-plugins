@@ -1,7 +1,7 @@
 import { ARMS, MOODS, mix, partsOf, passer, personOf, smooth } from './actors.mjs';
 import { FRONT, KERB, ROAD_TOP, ROOM, Street, back, car, cloud, ground, house, lamp, signedShop, skyline, tree } from './buildings.mjs';
 import { FACE, FLOOR, LOT_TOP, SHEET, doorOf, drawLot, drawRent, housePartsOf, openOf, pageFace, penOf, placesOn, rowsOf, topOf, write } from './mine-house.mjs';
-import { HERO_HIGH, copy } from './mine-words.mjs';
+import { HERO_HIGH, copy, lengthOf } from './mine-words.mjs';
 import { OWN_ACCENT, ink, noise } from './paint.mjs';
 import { HOME, NEAR_BOARDS, NEAR_ROOMS, SUN, Thing, lightAt, lookAt, multiply, readPalette, rgb } from './painter.mjs';
 import { fill } from './question.mjs';
@@ -129,7 +129,7 @@ function sceneOf(shop, lead) {
         : [
             [0, 'sun'],
             [17, 'blue'],
-          ].map(([k, coat]) => standing(-24 + ((k + t * 2.6) % 48), 6.3, 0.04, Math.PI, 0.92, ink(coat))),
+          ].map(([k, coat]) => standing(-24 + ((k + t * 2.6) % 48), 6.3, ROAD_TOP, Math.PI, 0.92, ink(coat))),
     ),
   );
   const rent = fixed(drawRent);
@@ -594,15 +594,22 @@ async function paintScene(pen, scene, sheet, view, w, h) {
 const CARD = [1080, 1440],
   VIEW_TALL = 1120,
   KEPT = 0.9; // pixels; the quality of the JPEG
+const CARD_SIDE = 64,
+  LINE_LETTER = 42,
+  TOWN_LETTER = 34,
+  FOOT_LETTER = 26; // pixels
+/* How many wide letters have room in the line under the name, and between the town's name and what stands at the right of the foot. */
+const LINE_ROOM = Math.floor((CARD[0] - CARD_SIDE * 2) / LINE_LETTER),
+  FOOT_ROOM = Math.floor((CARD[0] - (CARD_SIDE + lengthOf(copy.town) * TOWN_LETTER + FOOT_LETTER) * 2) / FOOT_LETTER);
 const asPicture = pen => pen.canvas.toDataURL('image/jpeg', KEPT);
 function cardFoot(pen, face, ink2, y, middle) {
   pen.fillStyle = ink2;
-  pen.font = `900 34px ${face}`;
+  pen.font = `900 ${TOWN_LETTER}px ${face}`;
   pen.textAlign = 'left';
-  pen.fillText(copy.town, 64, y);
+  pen.fillText(copy.town, CARD_SIDE, y);
   pen.textAlign = 'right';
-  pen.font = `500 26px ${face}`;
-  pen.fillText(copy.madeWith, CARD[0] - 64, y);
+  pen.font = `500 ${FOOT_LETTER}px ${face}`;
+  pen.fillText(copy.madeWith, CARD[0] - CARD_SIDE, y);
   if (middle) {
     pen.textAlign = 'center';
     pen.fillText(middle, CARD[0] / 2, y);
@@ -625,10 +632,10 @@ async function shopCard(shop, sheet, lead) {
   pen.fill();
   pen.fillStyle = '#1d2b4f';
   write(pen, rowsOf(shop.name), 64, VIEW_TALL - 16, w - 128, 176, FACE, 104);
-  pen.font = `900 42px ${face}`;
+  pen.font = `900 ${LINE_LETTER}px ${face}`;
   pen.fillStyle = '#4a5674';
   pen.fillText(shop.line, w / 2, VIEW_TALL + 206);
-  cardFoot(pen, face, '#6b7690', h - 46, fill(copy.today, { year: now.getFullYear(), month: now.getMonth() + 1, day: now.getDate() }));
+  cardFoot(pen, face, '#6b7690', h - 46, fill(shop.made, { year: now.getFullYear(), month: now.getMonth() + 1, day: now.getDate() }));
   return asPicture(pen);
 }
 const loaded = async src => {
@@ -711,4 +718,4 @@ async function actCard({ question, answer }, { scene, picture, sum }) {
   return asPicture(pen);
 }
 
-export { BUILT, CARD, SPEAKS, VIEW_TALL, actCard, asPicture, loaded, matrixOf, sceneOf, shiningOn, shopCard };
+export { BUILT, CARD, FOOT_ROOM, LINE_ROOM, SPEAKS, VIEW_TALL, actCard, asPicture, loaded, matrixOf, sceneOf, shiningOn, shopCard };

@@ -43,7 +43,7 @@ Without the tools: the person copies the talk, and you write `records/<act>.json
 
 The same for both:
 
-- Connectors and memory off, so that nothing of the account comes in. The account's own name must not appear. If you cannot switch them off, say so to the person before you begin.
+- Connectors and memory off, so that nothing of the account comes in: what a shop shows is public. The tools neither show nor turn these switches, so before you begin ask the person to check that both are off in Tickloop's settings, in the Town plugin's section, and wait for their answer. A talk that has begun with one on is turned off on its own page. The account's own name must not appear.
 - The first question word for word as in the script. Later ones only fix what is really wrong with what was made: look at the work first, then write the sentence.
 - Wait until the answer is whole and the work is made. Half an answer is not a record.
 - **Compare the numbers.** Every number the act needs, against the answer, against the work, and against the script that wrote the files (step 1). They agree in all three, or the talk does not stand.

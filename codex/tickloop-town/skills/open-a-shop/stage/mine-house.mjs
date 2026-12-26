@@ -1811,7 +1811,8 @@ function write(pen, rows, x, y, w, h, face, most = Infinity) {
   rows.forEach((row, i) => pen.fillText(row, x + w / 2, y + h / 2 + (i - (rows.length - 1) / 2) * size * 1.12 + size * 0.04));
   return size;
 }
-function sheetOfShop(shop) {
+/* `board`: the two rows on the empty ground. */
+function sheetOfShop(shop, board = copy.board) {
   const pen = penOf(SHEET, SHEET),
     face = pageFace(),
     on = (name, back, front) => {
@@ -1821,7 +1822,7 @@ function sheetOfShop(shop) {
       pen.fillStyle = front;
       return [x, y, w, h];
     };
-  write(pen, copy.rent, ...on('rent', '#fff6e0', '#26304d'), face, 74);
+  write(pen, board.split('\n'), ...on('rent', '#fff6e0', '#26304d'), face, 74);
   write(pen, [copy.slow], ...on('slow', '#1f5142', '#fff0d2'), face, 84);
   if (!shop) return pen.canvas;
   const {

@@ -23,6 +23,8 @@ export interface Mine {
   line: string
   hints: Record<string, string>
   then: string
+  /** What the visitor's building says where the act asks about something else than a shop. */
+  words?: { title?: string; board?: string; says?: string; sample?: string; again?: string; line?: string; made?: string; couplet?: string[] }
 }
 
 /** The kind of a house and its two paints, by the names of the stage. */

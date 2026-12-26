@@ -19,6 +19,8 @@ import { root } from './root.mjs';
 function mineOf({ acts, lead, start }) {
   const isStill = matchMedia('(prefers-reduced-motion: reduce)').matches,
     actOf = id => acts[id] ?? words.lot,
+    [first] = Object.values(acts), // the vacant lot lies beside the first act and the last
+    lotBoard = first?.words?.board ?? copy.board,
     shopWritten = (act, values) => ({ ...shopOf(actOf(act), values), act });
   const SMALL = 380,
     SAID = 3.6; // in a small window the words would stay over the sign: they go once they were read twice
@@ -129,10 +131,11 @@ function mineOf({ acts, lead, start }) {
   /* The way through: the line, the building, then the shop with its card and its first words. */
   async function open({ act = 'lot' } = {}) {
     const about = actOf(act),
-      { dialog, shut } = dialogOf(copy.title),
+      { title, board, sample, again: another } = { ...copy, ...(about === words.lot ? { board: lotBoard } : about.words) },
+      { dialog, shut } = dialogOf(title),
       { canvas, gl } = easelOf(),
       still = make('img', 'mine-still'),
-      form = make('form', 'mine-ask'),
+      form = make('div', 'mine-ask'), // no form: the frame an Artifact's page stands in sends none
       says = make('p', 'mine-says'),
       made = make('section', 'mine-made'),
       { box, img: large } = bigCard('');
@@ -174,7 +177,7 @@ function mineOf({ acts, lead, start }) {
       for (const input of Object.values(inputs)) input.style.width = `${Math.min(13, Math.max(2, lengthOf(input.value || input.placeholder)) + 1.3)}em`;
     };
     line.addEventListener('input', grow);
-    const goKey = Object.assign(make('button', 'mine-go', about.go), { type: 'submit' });
+    const goKey = Object.assign(make('button', 'mine-go', about.go), { type: 'button' });
     form.append(make('h2', '', isLot ? copy.title : ''), line);
     if (!isLot) {
       form.firstChild.remove();
@@ -213,7 +216,7 @@ function mineOf({ acts, lead, start }) {
     else dialog.focus();
 
     let palette = readPalette(),
-      sheet = sheetOfShop(null),
+      sheet = sheetOfShop(null, board),
       scene = sceneOf(null, lead),
       builtAt = -1,
       seen = null,
@@ -340,9 +343,9 @@ function mineOf({ acts, lead, start }) {
       }
       const see = Object.assign(make('button', 'mine-see'), { type: 'button', disabled: true }), // until its card is drawn
         frame = make('span'),
-        heading = make('h2', '', copy.sample),
+        heading = make('h2', '', sample),
         begin = make('a', 'mine-go', copy.start),
-        again = Object.assign(make('button', 'mine-again', copy.again), { type: 'button' }),
+        again = Object.assign(make('button', 'mine-again', another), { type: 'button' }),
         text = make('div');
       see.setAttribute('aria-label', fill(copy.seeName, { name: made2.name }));
       see.append(frame, copy.see);
@@ -364,7 +367,7 @@ function mineOf({ acts, lead, start }) {
         large.removeAttribute('src');
         form.hidden = false;
         builtAt = -1;
-        sheet = sheetOfShop(null);
+        sheet = sheetOfShop(null, board);
         scene = sceneOf(null, lead);
         show();
         const [first] = Object.values(inputs);
@@ -391,7 +394,10 @@ function mineOf({ acts, lead, start }) {
         layStill();
       } // the card without its words
     }
-    form.addEventListener('submit', e => {
+    const COMPOSING = 229; // the code of a key that belongs to a word still being composed: Safari says so by nothing else at its end
+    goKey.addEventListener('click', build);
+    line.addEventListener('keydown', e => {
+      if (e.key !== 'Enter' || e.isComposing || e.keyCode === COMPOSING) return;
       e.preventDefault();
       build();
     });
@@ -426,7 +432,7 @@ function mineOf({ acts, lead, start }) {
       look = shop?.look;
     return {
       wide: WIDE,
-      picture: sheetOfShop(shop),
+      picture: sheetOfShop(shop, lotBoard),
       room: isEmpty ? null : openOf(look),
       person: isEmpty ? null : look.person,
       her: isEmpty

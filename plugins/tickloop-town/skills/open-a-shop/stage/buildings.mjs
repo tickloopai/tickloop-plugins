@@ -163,7 +163,7 @@ function threeFronts(g, { wall, trim }) {
       .block(s, 0.3, 2.5, 0.24, 0.4, 0.08, 'roof')
       .block(s, 0.64, 2.15, 0.24, 0.4, 0.08, 'roof');
   for (const s of [3.35, 5.15]) g.ball(-s, FRONT + 0.3, 1.52, 0.17, ink('red'), 1.15, 10).block(s, FRONT + 0.28, 1.7, 0.03, 0.03, 0.2, 'dark');
-  for (let i = 0; i < 6; i++) g.block(4.5 + i * 0.45, KERB + 0.15, 0.04, 0.25, ROAD_END - KERB - 0.3, 0.016, 'line'); // the crossing the students take
+  for (let i = 0; i < 6; i++) g.block(4.5 + i * 0.45, KERB + 0.15, ROAD_TOP, 0.25, ROAD_END - KERB - 0.3, 0.016, 'line'); // the crossing the students take
 }
 const shopWall = (g, wall, trim) => {
   g.block(0, -1.2, 0, 8, 2.1, ROOF, wall).block(0, -1.26, ROOF, 8.14, 2.22, 0.12, trim).block(0, FRONT, 0, 8, 0.05, 0.25, 'trunk');
@@ -1095,7 +1095,7 @@ function ground(from, to) {
     .block(middle, KERB, 0, long, ROAD_END - KERB, ROAD_TOP, 'road')
     .block(middle, ROAD_END, 0, long, FAR_KERB - ROAD_END, 0.1, 'walk')
     .block(middle, 17.4, 0, long, 1.4, 0.031, 'walk');
-  for (let s = start; s < start + long; s += 1.9) g.block(s, 5.05, 0.04, 1, 0.11, 0.01, 'line');
+  for (let s = start; s < start + long; s += 1.9) g.block(s, 5.05, ROAD_TOP, 1, 0.11, 0.01, 'line');
   /* The park on the visitor's side: what a tall phone shows below the street. */
   for (let s = from + PARK.first, i = 0; s < to; s += PARK.every, i++) {
     if (i % 2 === 0)

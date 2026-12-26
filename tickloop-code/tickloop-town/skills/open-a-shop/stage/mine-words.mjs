@@ -122,9 +122,9 @@ function openingOf(name, { trade, word, isJoined, isWhole }) {
   const measure = measureOf(clause) ?? a;
   if (plain(clause) === word && !isPlace) return `我想${act}${a}${noun}${name.slice(clause.length)}。`;
   if (IS_A_DEED.test(clause) && !isPlace) return `我想${act}${a}${isJoined ? other.noun : noun}，${name}。`;
-  const isNamed = act === '开' && clause.startsWith(act); // 开一家开… cannot be said
+  const isActSaidTwice = act === '开' && clause.startsWith(act); // 开一家开… cannot be said
   if (isWhole && !isPlace && !trade.a) return `我想${act}${a}${name}${other.noun}。`;
-  return (isPlace || isJoined) && !isNamed ? `我想${act}${measure}${name}。` : `我想${act}${a}${noun}，名字叫「${name}」。`;
+  return (isPlace || isJoined) && !isActSaidTwice ? `我想${act}${measure}${name}。` : `我想${act}${a}${noun}，名字叫「${name}」。`;
 }
 function lotWords(name, found) {
   if (!name) return `${words.empty.open}${words.empty.ask}`;
@@ -288,9 +288,10 @@ function shopOf(act, values) {
     trade,
     second,
     who,
-    said,
-    line: isEmpty ? words.empty.line : trade.line,
-    couplet: trade.couplet,
+    said: act.words?.says ?? said,
+    line: act.words?.line ?? (isEmpty ? words.empty.line : trade.line),
+    couplet: act.words?.couplet ?? trade.couplet,
+    made: act.words?.made ?? copy.made,
     look: lookOf(name || words.empty.name),
     message: isLot ? lotWords(name, found) : spaced(`${fill(act.line, blanks)}${act.then}`),
   };

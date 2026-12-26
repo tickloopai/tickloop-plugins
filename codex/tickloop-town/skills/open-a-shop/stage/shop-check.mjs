@@ -1,11 +1,13 @@
 import { existsSync, readFileSync } from 'node:fs';
 import { basename, join } from 'node:path';
 import format from '../format.json' with { type: 'json' };
+import { FOOT_ROOM, LINE_ROOM } from './mine-card.mjs';
+import { SPEECH_LETTERS, lengthOf } from './mine-words.mjs';
 import { NAMES } from './names.mjs';
 import { MOVE_NEEDS, ROWS, THING_NEEDS } from './needs.mjs';
 import register from './people.json' with { type: 'json' };
 import { sizeOfWebp } from './picture-size.mjs';
-import { blanksIn } from './question.mjs';
+import { blanksIn, fill } from './question.mjs';
 import { askerOf, nameOf } from './story.mjs';
 
 const AI_IN_A_RECORD = 'AI';
@@ -77,9 +79,17 @@ const PERSON = fields(
 );
 const BLANKS = map(text({ most: format.blank_letters }));
 const IN_TWO_ROWS = like(/^[^\n]+\n[^\n]+$/, 'in two rows');
+const COUPLET_LETTERS = 7;
+/** The two sides of a door, and what stands over it. */
+const COUPLET = (value, where) => {
+  list(text(), { least: 3, most: 3 })(value, where);
+  for (const side of value.slice(0, 2)) refuseUnless([...side].length === COUPLET_LETTERS, where, `"${side}" is not of ${COUPLET_LETTERS} letters`);
+};
+/** What the visitor's building says where the act asks about something else than a shop; what is left out speaks of a shop (`copy` in mine.json). */
+const WORDS = fields({}, { title: text(), board: IN_TWO_ROWS, says: text(), sample: text(), again: text(), line: text(), made: text(), couplet: COUPLET });
 const MINE = fields(
   { line: text(), hints: BLANKS, choices: list(BLANKS, { least: 3, most: 4 }), pick: text(), then: text(), sign: text(), go: text(), question: IN_TWO_ROWS, answer: text() },
-  { trade: oneOf(NAMES.trades), about: text(), shop: oneOf(Object.keys(NAMES.buildings.shop)), mention: text() },
+  { trade: oneOf(NAMES.trades), about: text(), shop: oneOf(Object.keys(NAMES.buildings.shop)), mention: text(), words: WORDS },
 );
 const LOOK = fields({ building: oneOf(Object.keys(NAMES.buildings)), wall: paint, trim: paint });
 const ACT = fields(
@@ -272,6 +282,15 @@ function checkThing(name, prop, drawn, file) {
   refuseUnless(!prop.hours?.includes(null) || prop.none, at, 'has an hour nobody counted, and no "none" to write into it');
 }
 
+/** The longest day a card can bear. */
+const LONGEST_DATE = { year: 2000, month: 12, day: 31 };
+/** What stands in one row that neither shrinks nor breaks. */
+function checkWords({ says = '', line = '', made = '' }, at) {
+  for (const blank of blanksIn(made)) refuseUnless(Object.hasOwn(LONGEST_DATE, blank), `${at}.made`, `no blank "${blank}"`);
+  for (const [name, said, room] of [['says', says, SPEECH_LETTERS], ['line', line, LINE_ROOM], ['made', fill(made, LONGEST_DATE), FOOT_ROOM]])
+    refuseUnless(lengthOf(said) <= room, `${at}.${name}`, `is ${lengthOf(said)} letters wide, and ${room} have room`);
+}
+
 function checkMine(mine, at) {
   const blanks = blanksIn(mine.line), isWhole = given => blanks.length === Object.keys(given).length && blanks.every(name => Object.hasOwn(given, name));
   refuseUnless(blanks.length > 0, at, 'the line has no blank');
@@ -281,6 +300,7 @@ function checkMine(mine, at) {
   for (const [name, known] of [['sign', blanks], ['about', blanks], ['mention', ['name']]]) {
     for (const blank of blanksIn(mine[name] ?? '')) refuseUnless(known.includes(blank), `${at}.${name}`, `no blank "${blank}"`);
   }
+  checkWords(mine.words ?? {}, `${at}.words`);
 }
 
 function checkStaging(shop, act, directory, file, missing) {

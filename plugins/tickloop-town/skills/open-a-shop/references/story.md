@@ -143,8 +143,10 @@ People pass on what is about themselves. Write a line the visitor can send as it
 
 - `line`: the sentence, a blank as `{goods}`; `then`: what is sent behind it, and not asked for: how the answer should look.
 - `hints`: the example in each blank; `choices`: three or four lives, each with every blank; `pick`: the blank whose words stand on the keys of the choices.
+- A blank keeps its words from act to act where it has the same name: `{goods}` in every act is the visitor's one shop. A blank that asks for something else has another name, or act 7 asks about two 吃饭不看手机.
 - `sign`: what stands on the visitor's own house, usually a blank; `go`: the word on the key that builds it.
 - `question`, `answer`: the two lines of the card.
+- `words`, where the act asks about something else than a shop: what the visitor's building says instead of 你的店，开在这儿。. Each may be left out: `board` on the empty ground, in two rows (that of the first act also stands on the empty lot at the end of the street, under 这块空地，你想开什么？: it has to make sense in both places); `says`, whoever passes by, at most 14 letters; `sample` over the question; `again`, the key for another; `line`, at most 22 letters, and `made`, the date, out of `{year}`, `{month}` and `{day}` and at most 17 letters with them filled, on the card; `couplet`, two sides of seven letters and what stands over the door; `title`, which is only read aloud.
 
 **Test.** Fill in each choice and read the whole sentence. Would somebody really ask this, and could the AI begin without the shop's files?
 

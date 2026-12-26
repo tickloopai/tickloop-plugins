@@ -17,8 +17,8 @@ const rethrow = error => {
   throw error;
 };
 /*
- * Where the visitor stood and what they saw: the page may be loaded anew when they come back from a replay. A browser
- * may refuse storage to a framed page.
+ * Where the visitor stood, what they saw and whether they turned the sound off: the page may be loaded anew when they
+ * come back from a replay. A browser may refuse storage to a framed page.
  */
 const remembered = () => {
   try {
@@ -226,6 +226,7 @@ function openTown(shopStreet, { start, at: begunAt, onDrawn = () => {}, onFailed
   const before = remembered();
   let at = Math.max(0, numberOf(begunAt ?? before.at));
   const played = new Set(before.played ?? []);
+  let isSilent = !!before.isSilent;
   function nameKeys() {
     const lot = lots[at],
       next = lots[at + 1];
@@ -255,7 +256,7 @@ function openTown(shopStreet, { start, at: begunAt, onDrawn = () => {}, onFailed
   });
   const keep = () => {
     try {
-      sessionStorage.setItem(MEMORY, JSON.stringify({ at: lots[at].id, played: [...played] }));
+      sessionStorage.setItem(MEMORY, JSON.stringify({ at: lots[at].id, played: [...played], isSilent }));
     } catch {
       /* a browser may refuse storage to a framed page: then only this visit remembers */
     }
@@ -332,7 +333,14 @@ function openTown(shopStreet, { start, at: begunAt, onDrawn = () => {}, onFailed
     const stageHere = () => built.stages[lots[at].id],
       timeOf = id => (play?.id === id ? play.t : played.has(id) ? built.stages[id].lasts : 0),
       hourNow = () => stageHere()?.hourAt(timeOf(lots[at].id)) ?? 'day',
-      sound = soundKey($('#sound'), () => ({ ear: seen.ear, span: size[0] / seen.u, isNight: HOURS[hourNow()].night > 0.5 }));
+      whereIsReader = () => ({ ear: seen.ear, span: size[0] / seen.u, isNight: HOURS[hourNow()].night > 0.5 }),
+      sound = soundKey($('#sound'), whereIsReader, {
+        isWanted: !isSilent,
+        onTurned(isWanted) {
+          isSilent = !isWanted;
+          keep();
+        },
+      });
     const standOn = () => {
       painter.stage(built.things);
       sound.stand(lots.map(({ id, sound }, i) => ({ id, sound, s: street.plan.lots[i].s })));
@@ -602,19 +610,35 @@ function openTown(shopStreet, { start, at: begunAt, onDrawn = () => {}, onFailed
       const stop = e.target.closest('[data-stop]');
       if (stop) walkTo(numberOf(stop.dataset.stop));
       if (e.target.closest('#go')) goOn();
+      const dot = e.target.closest('#reel span');
+      if (dot) walkTo([...reel.children].indexOf(dot), { isAgain: true });
     });
     again.addEventListener('click', () => walkTo(at, { isAgain: true }));
     /* A press beside the keys brings the next beat; a swipe, a drag and the arrow keys walk down the street. */
     const SLIP = 8,
-      FLICK = 40;
-    let hasWalked = false; // pixels
+      FLICK = 40, // pixels
+      SLIDE_BACK_SECONDS = 0.4;
+    let hasWalked = false,
+      wasSoundOffered = false,
+      hasGivenAPress = false;
+    /*
+     * The visitor's first press on the picture, or of the space bar, only brings the sound the browser waited for. One
+     * alone: some browser may never let the page sound. Whether it waited is known as the press begins, for the sound
+     * may be there by its end; a scroll never comes to its end here. A swipe and the arrow keys walk on all the same.
+     */
+    const spendOnSound = isOffered => {
+      if (hasGivenAPress || !isOffered) return false;
+      hasGivenAPress = true;
+      return true;
+    };
     const step = by => {
       if (lots[at + by]) walkTo(at + by);
-      else travel(0.4);
+      else travel(SLIDE_BACK_SECONDS);
     };
     box.addEventListener('dragstart', e => e.preventDefault()); // a mouse would carry off the picture on the screen, and the swipe would end there
     box.addEventListener('pointerdown', e => {
       hasWalked = false;
+      wasSoundOffered = sound.isOffered();
       grip = e.button || e.target.closest('#bar, #hud, #next-door, dialog') ? null : { x: e.clientX, by: 0 };
     });
     addEventListener('pointermove', e => {
@@ -631,7 +655,9 @@ function openTown(shopStreet, { start, at: begunAt, onDrawn = () => {}, onFailed
         if (!grip) return;
         const dx = e.clientX - grip.x;
         grip = null;
-        if (hasWalked) step(Math.abs(dx) > FLICK ? -Math.sign(dx) : 0);
+        if (!hasWalked) return;
+        if (Math.abs(dx) > FLICK) step(-Math.sign(dx));
+        else travel(SLIDE_BACK_SECONDS); // the act goes on
       });
     box.addEventListener(
       'click',
@@ -643,16 +669,18 @@ function openTown(shopStreet, { start, at: begunAt, onDrawn = () => {}, onFailed
       },
       true,
     );
-    canvas.addEventListener('click', onward); // on the canvas itself: iOS makes no click out of a tap on what has no listener of its own
+    canvas.addEventListener('click', () => {
+      if (!spendOnSound(wasSoundOffered)) onward();
+    }); // on the canvas itself: iOS makes no click out of a tap on what has no listener of its own
     box.addEventListener('keydown', e => {
       hasWalked = false;
       if (e.key === 'Tab') wakeKeys();
       if (e.altKey || e.ctrlKey || e.metaKey || e.shiftKey) return; // the browser's own: back and forward, a page up
-      if (['ArrowLeft', 'ArrowRight'].includes(e.key)) step(e.key === 'ArrowLeft' ? -1 : 1);
-      if (e.key === ' ' && !e.target.closest('a, button')) {
-        e.preventDefault();
-        onward();
-      }
+      const by = { ArrowLeft: -1, ArrowRight: 1 }[e.key],
+        isOnward = e.key === ' ' && !e.target.closest('a, button');
+      if (isOnward) e.preventDefault();
+      if (by) step(by);
+      else if (isOnward && !spendOnSound(sound.isOffered())) onward();
     });
     /* The visitor stops the whole street and lets it go on: its act, its passers-by and its voices. */
     const holdKey = $('#hold');
@@ -704,6 +732,7 @@ function openTown(shopStreet, { start, at: begunAt, onDrawn = () => {}, onFailed
       }
       if (!still.classList.contains('is-over')) {
         still.classList.add('is-over');
+        sound.rest(isHeld);
         onDrawn();
         hang();
       }

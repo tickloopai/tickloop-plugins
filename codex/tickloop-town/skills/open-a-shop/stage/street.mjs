@@ -1,5 +1,5 @@
 import { passer } from './actors.mjs';
-import { BUILDINGS, INSIDE_LAMPS, KERB, KINDS, LETTERING, ROOM, SIGNS, Street, back, car, cloud, figure, frame, ground, house, isTaken, lamp, roofSign, skyline, tree } from './buildings.mjs';
+import { BUILDINGS, INSIDE_LAMPS, KERB, KINDS, LETTERING, ROAD_TOP, ROOM, SIGNS, Street, back, car, cloud, figure, frame, ground, house, isTaken, lamp, roofSign, skyline, tree } from './buildings.mjs';
 import { HOURS } from './hours.mjs';
 import { ink, noise } from './paint.mjs';
 import { HOME, NEAR_BOARDS, NEAR_LAMPS, NEAR_ROOMS, Thing, lightAt, place, rgb } from './painter.mjs';
@@ -495,7 +495,7 @@ function move(
   moving.people.put([...folk, ...walking]);
   heroes.forEach(({ hero, s, y, z, turn }, i) => hero.put([place(s, y, z, turn + Math.sin(t * 0.45 + i) * 0.2, HERO)]));
   const all = ends[1] - ends[0];
-  moving.cars.put(isNear ? [] : cars.map(c => place(ends[0] + ((c.at + walked * 2.6) % all), 6.3, 0.04, Math.PI, 0.92, c.coat))); // one way, on the visitor's side, so that none hides her
+  moving.cars.put(isNear ? [] : cars.map(c => place(ends[0] + ((c.at + walked * 2.6) % all), 6.3, ROAD_TOP, Math.PI, 0.92, c.coat))); // one way, on the visitor's side, so that none hides her
   moving.airship.put(!isUpright ? [place(name.s + name.w / 2 + ROPE + AIRSHIP.long, name.y, name.z + AIRSHIP.up, 0, 1)] : []);
   moving.clouds.put(clouds.map(([s, z], i) => place(s + Math.sin(t * 0.05 + i) * 1.5, -14, z, 0, 1.3, ink('cloud'))));
 }

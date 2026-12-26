@@ -37,13 +37,14 @@ ${streetView(street)}
 </div>
 <p id="line" aria-live="polite" hidden><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M8 48c1-10 8-14 16-14s15 4 16 14z" fill="#8f79d6"/><circle cx="24" cy="24" r="9" fill="#ffcfa6"/><g fill="#2b3350"><circle cx="24" cy="12" r="6"/><circle cx="16.500" cy="14" r="5.500"/><circle cx="31.500" cy="14" r="5.500"/><circle cx="12.500" cy="21" r="5"/><circle cx="35.500" cy="21" r="5"/><circle cx="13" cy="28" r="4.500"/><circle cx="35" cy="28" r="4.500"/></g></svg><span></span></p>
 <p id="note" hidden></p>
-<div id="phone" hidden><header>Tickloop</header><p></p><div>正在做<i></i></div></div><div id="mark" hidden><i></i></div><div id="reel" aria-hidden="true"></div>
+<div id="phone" hidden><header>Tickloop</header><p></p><div>正在做<i></i></div></div><div id="mark" hidden><i></i></div>
 <div id="hud"><span id="pulse" aria-hidden="true" hidden><svg viewBox="0 0 24 24"><path d="M9 3h6l4 18H5z" fill="none" stroke="#fff" stroke-width="2" stroke-linejoin="round"/></svg><i></i></span><span id="purse" hidden><span>手里的钱</span><b></b></span><span id="days" hidden><span>离开业</span><b></b><span>天</span></span><span class="out"><a data-to="replay" ${NEW_TAB}>看它怎么做的</a><a data-to="work" ${NEW_TAB}>打开作品</a><button id="again" type="button" hidden>重播这一幕</button><button id="card" type="button" hidden>看卡片</button></span></div>
 <div id="next-door" hidden><p aria-live="polite"></p><button id="open-mine" type="button">我来开</button><button id="rather-play" type="button">先看戏</button></div>
 <nav id="bar" aria-label="各幕">
+<div id="reel" aria-hidden="true"></div>
 ${stopsView(street)}
 <button id="go" type="button"><small>下一幕</small><span></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
-<button id="try" type="button" aria-haspopup="dialog">我也试一个</button>
-<button id="hold" type="button" aria-pressed="false" aria-label="暂停"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="off" d="M7 5h3.6v14H7zM13.4 5H17v14h-3.6z"/><path class="on" d="M8 5.2v13.6L19 12z"/></svg></button>
 <button id="sound" type="button" aria-pressed="false" aria-label="小镇的声音" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5v5h3.2L12 18.5v-13L7.2 9.5z"/><path class="waves on" d="M15.4 9.2a4 4 0 0 1 0 5.6M18 6.6a7.6 7.6 0 0 1 0 10.8"/><path class="waves off" d="M16 9.6l4.8 4.8M20.8 9.6L16 14.4"/></svg><span>开声音</span></button>
+<button id="hold" type="button" aria-pressed="false" aria-label="暂停"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="off" d="M7 5h3.6v14H7zM13.4 5H17v14h-3.6z"/><path class="on" d="M8 5.2v13.6L19 12z"/></svg></button>
+<button id="try" type="button" aria-haspopup="dialog">我也试一个</button>
 </nav>`;
