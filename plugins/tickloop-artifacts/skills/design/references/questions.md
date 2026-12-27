@@ -2,15 +2,15 @@
 
 Only with a person there to answer; otherwise (a scheduled or automated run, an Agent caller, "just make it") do what SKILL.md says: decide, build, and state your assumptions in one line.
 
-Read what they gave you first. A brief that still leaves two or more result-changing decisions open earns ONE message of at most 4 questions before your first write; one point you can default, a full brief or a small revision earns none. The design-system question of SKILL.md's Creating step 1 is one of them: ask it in the same message.
+Read what they gave you first. A brief that still leaves two or more result-changing decisions open earns ONE message of at most 4 questions before your first write; one point you can default, a full brief or a small revision earns none. The design-system question of SKILL.md's Creating step 1 never counts toward the two: a brief that earns no other question gets that one ALONE, the rest defaulted; else it is one of the 4.
 
 Write the questions from their material, not from a form: name what you read ("your notes cover four things"), the tension or gap in it, and the decision that would most change what you build, most decisive first: a question only someone who read their brief could ask. Never ask what the Chat already answers; default what the setting implies and say so; stock intake questions (audience? length? screens or prototype?) only for a genuinely empty brief.
 
-The options are the real work: 2–4 concrete directions for THIS piece ("lead with the reorg", not "narrative"), each differing on an axis you can name, never shades of one idea; each a few words that carry the choice, with a few words of description where it helps; your pick first, marked "(Recommended)", none on questions of fact. Say when several may be picked together, since people answering are often still exploring, and when the options exclude each other (one length, one format). No "you decide" options, and no question whose only answer is free text: the person can always answer in their own words.
+The options are the real work: 2–4 concrete directions for THIS piece ("lead with the reorg", not "narrative"), each differing on an axis you can name, never shades of one idea; a look comes from their brand, product or content, never a texture, place or metaphor it doesn't have; each a few words that carry the choice, with a few words of description where it helps; your pick first, marked "(Recommended)", none on questions of fact. Say when several may be picked together and when only one. No "you decide" options, and no question whose only answer is free text: the person can always answer in their own words.
 
 Ask in plain text in the Chat, as a short numbered list of questions, each followed by its lettered options, then end the turn and build nothing until the answer arrives.
 
-Treat the answers as decisions and restate them in your one-line assumptions; whatever they leave to you, decide and say what you picked. One more round (at most 4 new questions) only if they ask for more or an answer opens a question you could not have asked before; otherwise build. Never re-ask.
+Treat the answers as decisions and restate them in your one-line assumptions; whatever they leave to you, decide and say what you picked. One more round (at most 4 new questions) only if they ask for more; otherwise build. Never re-ask.
 
 ## Questions for a canvas
 

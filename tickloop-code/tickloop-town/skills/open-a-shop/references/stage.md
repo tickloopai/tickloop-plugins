@@ -34,7 +34,7 @@ Every place is `[right, towards the reader, up]` in units from the middle of the
 | `music`, `room` | how full the shop's own music is, 0 to 3, 0 unless you say so; where the act is, for the ear: `street` unless you say so (`values.mjs sound` lists both) |
 | `asker` | who asks Tickloop, if it is not the lead of the act |
 | `cast` | everybody of the act and how they stand at first: `at`, `turn`, `mood`, `arms`, `look`, `holds`, `sits` (height of the seat). Who comes later starts far off the picture, such as `[-9, 3]`. |
-| `called` | `{"hemiao-mama": "何苗的妈妈"}`: what the text of the page calls somebody who speaks, on the stage or from off it, if they have no name (催她的人) or the name alone says too little. It stands on the plate of the telephone when they call, there at most 6 letters, and over their first words if they are `named` |
+| `called` | `{"hemiao-mama": "何苗的妈妈"}`: what the text of the page calls somebody who speaks, on the stage or from off it, if they have no name (催她的人) or the name alone says too little. It stands on the plate of the telephone when they call, there at most 6 letters, and over their first words if they are `named`, at most 25 |
 | `named` | `["foreman"]`: people who stand here and whose name is written over their first words. **Everybody who speaks and is not the lead belongs in it**; it does not come by itself |
 | `art` | what stands on things: `"tag-late": {"text": "8,600"}`; the name begins with a kind. Or a piece of a real work: `{"from": "works/<name>.webp", "cut": [x, y, w, h]}` in pixels |
 | `props` | things: `kind`, `at`, `art`, `wide`, for a bar `tall` and `paint`; `"shown": false` until a beat brings it |
@@ -93,7 +93,7 @@ Strike the rest. A repeat (three bangs) becomes one long and two short beats. Tw
 | a fridge that is open, a lit cupboard | a dark `bar`; before it (y + .25) a `panel` with a blank `tile` (`"text": " "`; it is square), which stays bright at night while bars and walls go dark; a narrow second bar as its door; the things inside at y + .4. `card`, `tile` and `title` may all be blank. A `poster` takes no words |
 | something in the hand that `holds` does not have | a small bar or panel before the hands. It does not follow: only while they stand still |
 | something flies off | a small panel or a `cup` with `fly` or `fall` and `to` |
-| something is counted | a `tally`, a page with a stroke for each; or a `bar` with `hours` in place of `tall`, a block for each hour, `null` for one nobody counted and `none`, the art that says so |
+| something is counted | a `tally`, a page with a stroke for each, at most 40 in a row; or a `bar` with `hours` in place of `tall`, a block for each hour, `null` for one nobody counted and `none`, the art that says so |
 | days go by | `days` in the corner; or panels that `flip-in` one after another; `hour` changes at the cut |
 | a crowd round a table | the lead and two others near, the rest in a second row or as voices from outside the picture: a bubble may come from somebody not seen |
 | rain, animals, cars, a hug | not there: tell it by what people do |

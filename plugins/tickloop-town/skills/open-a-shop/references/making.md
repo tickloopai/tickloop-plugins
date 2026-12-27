@@ -1,4 +1,4 @@
-# The making: files, talks, pictures, checks, handing over
+# The making: files, talks, pictures, checks, saving, handing over
 
 ## 1. The files the talk is given
 
@@ -52,7 +52,9 @@ The same for both:
 
 An act may stand on a later question of the talk: `asks` in `shop.json` is then that question, whole. Two acts on one talk each get the whole record.
 
-**Sharing is always the person's own press on the web page.** You never share a talk or a work, also when a tool would let you. When the act is right, ask the person to look at the talk and the work and to share them; then write the two links into the act's entry in `shop.json`: `replay`, the shared talk (`https://…/s/…`), and `work`, the work (`https://…/artifacts/…`). Without a `replay` the page has no key 看它怎么做的; without a `work` none that opens it.
+**A shared work always opens in its latest state.** When the talk changes a work that an earlier act stands on, that act's 打开作品 gives the end away. So an act about an earlier state gets a work of its own: ask Tickloop in the same talk to keep that state as a separate Artifact, share and picture that one for the act, and leave the present one alone.
+
+**Sharing is always the person's own press on the web page.** You never share a talk or a work, also when a tool would let you. When the act is right, ask the person to look at the talk and the work and to share them; then write the two links into the act's entry in `shop.json`: `replay`, the shared talk (`https://…/s/…`, its own link, never a referral link of a prize task), and `work`, the shared work (`https://…/s/…` too: the link its own Share copies once anyone with the link can open it). The address in the browser of a work, `https://…/artifacts/…`, opens for its owner alone. Without a `replay` the page has no key 看它怎么做的; without a `work` none that opens it.
 
 **A rehearsal** (no talk yet) is a record with `"rehearsal": true` and the question alone. An act may be staged on it up to the moment the question is sent. No `answer`, no number of a work. `doubts.mjs --to-share` refuses it.
 
@@ -98,9 +100,63 @@ In this order:
 1. `node <skill>/scripts/doubts.mjs <shop> --to-share`: no rehearsal, no talk without its link, nothing missing.
 2. **Private data.** Read the record, the shared talk and the work, all of it, files too: the person's name, their account, telephone numbers, addresses, people they know. Then the pictures with your own eyes. The built page holds what the acts show, not the records; whoever opens the shared talk reads all of it.
 3. Show the person the list of every quoted sentence, number and picture. They may strike any.
-4. Give them the page and ask, in words: may others see it, and who? **Sharing the talk, the work or the shop is their step.** A yes to the story is not a yes to sharing.
-5. **Keep the folder of the shop and the built page**, and tell the person where both lie. <!-- 店 type: saving the shop as an artifact comes here --> Saving it in Tickloop as a shop comes with the artifact type 店, which is not there yet: do not put it into another type instead, and do not promise a date.
+4. Give them the page and ask, in words: is it right as it is? A yes to the story is not a yes to sharing.
 
-## 6. What to report
+Then save it. A shop they want to keep half made, or with a rehearsal in it, is saved in the same way: say what it lacks, and that nobody else is to see a rehearsal.
 
-What was played on a held talk, what on a work alone and what on a rehearsal; what was checked by machine, looked at in a sketch, seen in a browser, seen on a telephone; the wishes for the stage; what a stranger said, and that a subagent is not the public.
+## 6. Save it in Tickloop as a 店
+
+店 is an artifact type of its own (`shop`). It lies under 我的 in the person's account, for them alone until they share it, and holds the story only: the stage is Tickloop's. **Save it there only once the person has seen what there is of it and said that you may.**
+
+`node <skill>/scripts/changed.mjs <shop>` checks the shop and prints what Tickloop does not have yet. **Send what it names and nothing else.** `records/` is never among it: it is the proof, and stays on this machine. The first time that is the whole shop, later only what changed, so an act that was mended goes alone. In this order:
+
+1. **The artifact**, only while `artifact_id` is `null`: `ArtifactEdit` with `action` `create`, `format` `shop` and as `title` the `name` in `shop.json`, no `content`. At once: `changed.mjs <shop> --created <artifact_id>`, with the id of the receipt. It notes it in `saved.json`, so that the next save, in another session too, goes to the same 店 and makes no second one.
+2. **The pictures**, if `pictures.paths` names any: `ArtifactUploadTicket` with `artifact_id`, and `files` and `bytes` as `pictures` has them. Then from the shell, in the folder of the shop, for each path:
+
+   ```
+   curl -sS -T works/prices.webp '<upload_url>/file/works/prices.webp'
+   ```
+
+   Tickloop Code has `ArtifactUpload` in place of the ticket: one call a picture, with `artifact_id`, `file_path` (where it lies, absolute) and `path` (`works/prices.webp`). An answer with `error` is a refusal, though `curl` ends well. All there: `changed.mjs <shop> --saved pictures`.
+3. **The texts**, if there are any in `texts` or `remove`, all in one call: `ArtifactEdit` with `action` `publish`, `artifact_id` and `files`, an object with an entry for each path:
+   - a path of `texts`: the whole text of the file, letter for letter. For a small change to one with `saved_as`: `{"edits": [{"old_string", "new_string"}], "expected_hash": "<saved_as>"}`, each `old_string` standing once in the file.
+   - a path of `remove`, an act or a picture: `null`. A picture is then gone for good, from the 店, its older versions and the copies in shared Chats. Only a duplicate that somebody made of the whole 店 before keeps its own.
+
+   All of it is saved or nothing. In the receipt the `sha256` of each file is the one `changed.mjs` printed; where it is not, you sent something else than the file says: send that file again. Then `changed.mjs <shop> --saved texts`.
+
+`missing` in the receipt is no refusal: it is what a whole shop has and this one lacks. Tell the person in their language, in a few words: 还缺第二幕的封面图。 The name of the shop changed: `ArtifactEdit` with `action` `rename`, `artifact_id`, the new `title` and the old one as `expected_title`.
+
+**When something is refused:**
+
+| The answer | You do |
+| --- | --- |
+| `invalid_request`, with `act` and `field` in its `details` | The message says what is wrong there and what to do. Mend it in the folder, run `check.mjs`, then `changed.mjs`, and publish again. **Three mends at most**: then stop, and tell the person plainly which act is not saved and why |
+| `content_conflict` | The 店 was changed in Tickloop since. Read the file with `ArtifactRead` (`action` `read`, `path`), tell the person what differs, and send yours only when they say so |
+| `upload_expired`, `upload_used` | Get a new ticket for the pictures still to send |
+| `plan_type_unavailable` | Their plan has no 店: pass the message on |
+| `format` has no `shop`, or `create` answers that it is none of its options; or the Artifact tools are gone | This Tickloop cannot keep a 店 yet, or you are not signed in: say which. The shop stays in its folder, whole, and can be saved later; put it into no other type |
+
+What `check.mjs` lets through and Tickloop refuses: a `work` or a `replay` on another site than the Tickloop it is saved in, a `case`, a `sample`, more than 100 pictures.
+
+**It is done when** `changed.mjs` names nothing more to send, or the person knows what is not saved. Then give them the `url` of the receipt and say:
+
+- Only they see it, unless they shared it before: then whoever has the link sees the change at once. **Sharing it and 申请进小镇 are their own presses on that page**; you do neither, and never say that you did.
+- Where the folder lies, and that it is to be kept: the talks in `records/` are nowhere else in the shop.
+
+### 申请进小镇
+
+The person applies, on the page of the 店. Your part is to bring the 店 to where nothing is lacking, and to hand over the link. When they want their shop in the town, or ask how their application stands, and everything is saved:
+
+1. Ask with `ArtifactRead`: `action` `town_application` and the `artifact_id`. The answer has `lacks`, all that the saved 店 still lacks; `last`, where the last application stands; `town_shop`, where the 店 stands in the town once it was let in; `is_open`, whether the town takes applications now; and `url`, the page where the person applies.
+2. For each entry of `lacks`, `act` and `field` say where and `sentence` says what to do. **Mend in the folder what is yours**: words that differ from the talk, a missing summary, card or picture, an act not staged, the lead of an official shop. Then `check.mjs`, save as above, and ask again. **Theirs is what only they can press or tell**: a talk or a work to share, another link, a talk to hold, a further act of the story. Tell them those together, act by act, in their language.
+3. **It is done when** `lacks` is empty, or all that is left in it is theirs and they know it. Give them the `url` and say what is asked of them there: a name to be shown under, that the story has an end, and their yes to what becomes public. With `is_open` false, say that the town takes no applications now, and that the 店 stays as it is.
+
+`last.state` is `refused`: read `last.reason` first and tell it to the person as it stands. Mend what it names, save, ask again as in 1, and send them to the `url` once more. `waiting`: the town looks at the version they applied with, so what you save now is not in it; to have it in, they withdraw on that page and apply again.
+
+`town_shop.state` is `taken_down` or `left`: `town_shop.sentence` says why and what brings it back, and `town_shop.reason` has the town's own words. Tell the person both, mend what is yours, save, ask again as in 1, and send them to the `url`: only a new application brings it back.
+
+No `town_application` among the actions of `ArtifactRead`: this Tickloop has no applications; the 店 is theirs to keep and share all the same.
+
+## 7. What to report
+
+What was played on a held talk, what on a work alone and what on a rehearsal; what was checked by machine, looked at in a sketch, seen in a browser, seen on a telephone; whether it is saved, its link, and what is still missing or was refused; the wishes for the stage; what a stranger said, and that a subagent is not the public.

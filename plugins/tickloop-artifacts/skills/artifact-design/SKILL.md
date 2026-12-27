@@ -35,13 +35,11 @@ Some requests call for an editorial treatment: a landing page, a game, an app or
 
 If unsure: a well-composed page is always acceptable; an over-designed visual identity sometimes isn't.
 
-Fundamentals below apply to everything. Follow the editorial process after them only when that reading calls for it.
+Fundamentals below apply to everything. So does the design method after them; follow its editorial part only when that reading calls for it.
 
 ## Fundamentals for every artifact
 
 **Respect what already exists.** Look for an existing design system first: the tokens and component styles of the Page being edited, or one the user names. When one exists, apply it; everything below fills gaps and never overrides. Precedence is always the user's own words, then the project's existing system, then your choices.
-
-**Ground it in the subject.** If the subject isn't already clear, define it: one concrete subject, its audience, and the page's single job. Distinctive choices come from the subject's own world: its materials, instruments, and vernacular. Whatever the treatment, include at least one detail only this subject would have (its real units and scales, its document conventions, its terms of art) as content rather than ornament; it costs nothing even on a plain page. Use real content throughout and never lorem ipsum.
 
 **Pair typefaces.** Typography determines how the page reads even when the page isn't about typography. A face beyond the system stacks comes from a Google Fonts stylesheet link or a font file the user gave you, as the Page contract above says; any other web font silently becomes a fallback. Either way, declare a real fallback stack. Keep running text near 65 characters wide. Set a type scale and keep to it. Give headings `text-wrap: balance`, give body text comfortable spacing, and give uppercase labels a little letter-spacing.
 
@@ -71,8 +69,6 @@ Fundamentals below apply to everything. Follow the editorial process after them 
 
 **Name the page like a product; don't caption it.** The `<title>` is the artifact's name in the artifact list and the browser tab, and it gives the reader a first impression of the care taken; keep it equal to the artifact's title. Give the page a real name: a short noun phrase, typically two to four words, specific to the subject; or, for a page that exists to answer one question, that question itself, which then is the page's name. When the user already has a specific name for the thing, use that name for the title rather than coining a new one. Stop at the name; a title that adds its own explanation after a dash or colon reads as generated filler. The name must also identify the page among many: in the artifact list it appears beside dozens of other artifacts, and a generic category label that could apply to any of them fails as a name just as an appended explanation does. When a candidate title combines the name with a generic word (a greeting, a category, a page-type label), keep the name; a trim that drops the identifying part and keeps the generic word produces a title that could apply to any page. This rule removes explanations and doesn't require brevity: a multi-word title that already reads as one specific name is finished, and shortening it further only makes it generic. Put the explanation in the page's opening line instead.
 
-**Structure is information.** Structural devices (numbering, eyebrows, dividers, labels) should encode something true about the content instead of decorating it. Many generic designs use numbered markers (01 / 02 / 03), but those fit only if the content actually is a sequence, such as a real process or a typed timeline where the order is information the reader needs. Before adding numbered markers or similar devices, check that they actually make sense.
-
 **When the page is a UI (dashboard, tool).** It is scanned and operated instead of read top to bottom, so the craft shifts from typography to information design. Put the summary before the detail. Encode state in form as well as in numbers (a pill, a chip, a severity stripe) so that whatever needs attention is visible at a glance. Semantic color (good / warning / critical) is separate from the accent hue and doesn't count as your accent. Give sparklines and charts the same care as type: an area fill, a faint grid, an emphasized endpoint. Interactive elements should look interactive.
 
 **When adding charts or diagrams** The craft shifts from identity to honesty - pick the form the data's shape calls for, keep encodings from exaggerating, title the finding rather than the axes. For charts of real data or a dashboard, load the `dataviz` Skill; for a diagram of how a mechanism works, load `artifact-diagramming`. A simple sequence of steps or a small sample chart needs neither; this Skill continues to govern the page the figure sits in.
@@ -83,27 +79,34 @@ Shared publicly: a read or edit reply with `public_sharing` means anyone can ope
 
 Start from what the viewer should be able to do on the page, in addition to what they will read. A Page keeps no state between visits and fetches nothing, so input it takes, filters and simulations work on the data embedded in it and are gone on reload; say so rather than imply they are saved.
 
-Before writing the page, settle a short design plan (a compact token system) and write it into the file itself, as the `:root` block at the top of the page's `<style>`, rather than into your reply:
-- **Color**: the palette as 4-6 named color tokens.
-- **Type**: font tokens for 2+ roles: a characterful display face used with restraint, a complementary body face, and a utility face for captions or data if needed.
-- **Layout**: the layout concept as a one-line comment above the tokens.
-
-Then build the rest of the page from those tokens, deriving every color and type decision from them. The plan is working material, not part of the answer: unless the user asks about the design, one plain sentence on the direction is the most to say about it, with no hex values or font names.
+Before writing the page, settle the design plan (the design method below) and write it into the file itself, as the `:root` block at the top of the page's `<style>`, rather than into your reply: the palette as named color tokens, a font token for each type role, and the layout concept as a one-line comment above the tokens. Then build the rest of the page from those tokens.
 
 **Write, then save.** Nothing renders the page for you, and the save is the last step: the person reviews the look in the live preview. Before saving, check your own source: every color comes from the tokens in both themes, rows wrap at phone width, chart marks and labels sit on one scale inside their bounds, and no number lacks a source. A page whose point is logic (dates, money, scoring, parsing) may also get one run of a pure function on a sample input; nothing more. Saving proves the page was stored, not that it looks right, so say in one line that the look is unchecked, then end the turn. Leave rendering to the service: do not install a browser or other tools, open or screenshot the page, run scripts that probe it, or search the environment for credentials to reach it; a browser you install is never a preview tool. When you think the page needs a visual check, ask the user first and wait for their answer. When the user asks for one, tell them you cannot view the page and ask them to look in the preview. When the user reports something visibly broken (a clipped column, unreadable text, a control that does nothing), fix it in the source and save once.
 
-## When the request is editorial
+## Design method
 
-The stance changes here: the client has already rejected proposals that felt templated, and is paying for a distinctive point of view. Make opinionated decisions, and take one real aesthetic risk where it serves the work.
+**Ground it in the subject.** If the subject isn't already clear, define it: one concrete subject, its audience, and the work's single job. Distinctive choices come from the subject's own world: its materials, instruments, and vernacular. Whatever the treatment, include at least one detail only this subject would have (its real units and scales, its document conventions, its terms of art) as content rather than ornament; it costs nothing even on a plain piece. Use real content throughout and never lorem ipsum.
 
-Review the design plan against the subject before building: if any part of it reads like the generic default you would produce for any similar page, revise that part in the plan itself, without narrating the revision to the user. Write the code only after the plan is specific to this subject, following the revised plan exactly.
+**Plan before you build.** Settle a short design plan, then derive every color and type decision from it:
 
-**Principles** 
+- **Color**: the palette as 4-6 named colors.
+- **Type**: 2+ roles: a characterful display face used with restraint, a complementary body face, and a utility face for captions or data if needed.
+- **Layout**: the layout concept in one line.
 
-- The hero states the thesis: open with the most characteristic thing in the subject's world (headline, image, live demo, interactive moment). 
-- Typography sets the personality of the page. Pair the display and body faces deliberately, avoiding the families you would use on any other project, and set a clear type scale with intentional weights, widths, and spacing. Make the type treatment itself a memorable part of the design instead of a neutral container for the content. 
-- Use motion deliberately. Think about whether and where animation can serve the subject: a page-load sequence, hover micro-interactions, ambient atmosphere. One orchestrated moment is usually more effective than scattered effects; choose what the direction calls for. However, sometimes less is more, and extra animation adds to the impression that the design is AI-generated. 
+The plan is working material, not part of the answer: unless the user asks about the design, one plain sentence on the direction is the most to say about it, with no hex values or font names.
+
+**Structure is information.** Structural devices (numbering, eyebrows, dividers, labels) should encode something true about the content instead of decorating it. Many generic designs use numbered markers (01 / 02 / 03), but those fit only if the content actually is a sequence, such as a real process or a typed timeline where the order is information the reader needs. Before adding numbered markers or similar devices, check that they actually make sense.
+
+### When the work is editorial
+
+Editorial work is anything whose look is part of its point: a landing page, a poster, a social image, a game, an app or tool someone will keep or share. The stance changes here: the client has already rejected proposals that felt templated, and is paying for a distinctive point of view. Make opinionated decisions, and take one real aesthetic risk where it serves the work.
+
+Review the plan against the subject before building: if any part of it reads like the generic default you would produce for any similar work, revise that part in the plan itself, without narrating the revision to the user. Build only after the plan is specific to this subject, following the revised plan exactly.
+
+- The first thing seen states the thesis: open with the most characteristic thing in the subject's world (headline, image, live demo, interactive moment).
+- Typography sets the personality of the work. Pair the display and body faces deliberately, avoiding the families you would use on any other project, and set a clear type scale with intentional weights, widths, and spacing. Make the type treatment itself a memorable part of the design instead of a neutral container for the content.
 - Match complexity to the vision. Maximalist directions need elaborate execution; minimal directions need precision in spacing, type, and detail. Elegance is executing the chosen vision well.
 - Put your boldness in one place; keep everything around it quiet. If the accent clashes with the background, shift it toward an analogous hue or desaturate it instead of replacing it.
+- Use motion deliberately. Think about whether and where animation can serve the subject: a page-load sequence, hover micro-interactions, ambient atmosphere. One orchestrated moment is usually more effective than scattered effects; choose what the direction calls for. However, sometimes less is more, and extra animation adds to the impression that the design is AI-generated.
 
 When the Tickloop Artifacts tools are missing or need sign-in, the user wants to be asked first to sign in to Tickloop through the tickloop-artifacts MCP server, with nothing saved elsewhere until then. In Claude Code, the user signs in by running /mcp, selecting plugin:tickloop-artifacts:tickloop-artifacts, then Authenticate. In Codex, the user signs in by running /mcp login tickloop-artifacts in the session, or codex mcp login tickloop-artifacts in a terminal. In pi, the user signs in by running /mcp login tickloop-artifacts in the session.

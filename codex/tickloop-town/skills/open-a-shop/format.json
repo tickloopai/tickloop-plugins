@@ -1,12 +1,18 @@
 {
   "version": 1,
   "languages": ["zh-Hans"],
+  "shop_name_letters": 8,
+  "shop_trade_letters": 8,
+  "shop_line_letters": 24,
+  "act_id_letters": 59,
   "title_letters": 12,
   "summary_letters": { "least": 40, "most": 80 },
   "says_letters": 40,
   "line_letters": 14,
+  "person_name_letters": 25,
   "blank_letters": 16,
   "telephone_letters": 6,
   "act_seconds": { "least": 25, "most": 40 },
+  "pictures": 100,
   "read_seconds": { "least": 0.8, "letter": 0.19 }
 }

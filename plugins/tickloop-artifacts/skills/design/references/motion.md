@@ -97,7 +97,12 @@ WAAPI follows the same subscription: keep the animation objects (on elements rea
 
 ## When asked to verify over time
 
-Use preview tools only when the user asks to see or check, or to diagnose an error the user reported. Otherwise finish after saving; if you think a check is needed, ask the user first and wait for their answer.
+Use preview tools only when the user asks to see or check, or to diagnose an error the user reported. Otherwise a new Design gets only SKILL.md's one look, a still with motion off. Ask before checking motion over time. In that still:
+
+- a finite CSS or WAAPI animation is at its end, and so are those its `finished`, `onfinish` or `animationend` starts;
+- an endless one is halfway through a turn, or at its start when that one turn never ends (`duration: Infinity`), each element by its own delay and duration, so elements that take turns may all show, or some, or none, which is not a fault to fix;
+- one driven by scrolling is where the artboard's full frame puts it;
+- a timeline that waits for `tickloopMotion` or its timers stands at its first step: later steps missing from the picture are not a fault to fix.
 
 For that requested check, use `DesignShow` for the initial view and load errors, then `DesignScreenshots` with sequential `steps` and delays to observe distinct moments in the same fresh preview. Each step supplies `code` and a delay of at most 5,000 ms. For a six-second loop, observe its initial, middle, end and next-cycle states. Inspect visible text, opacity or position as well as screenshots; one screenshot and successful clicks do not establish playback. Check Motion off freezes the current state, on resumes, Replay returns to the initial state, and reduced motion stays readable.
 

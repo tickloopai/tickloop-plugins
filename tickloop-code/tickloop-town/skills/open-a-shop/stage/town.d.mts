@@ -9,7 +9,8 @@ export interface Lot {
   building: string
   state: string
   look: Look
-  lead: { name: string }
+  /** The looks of the act's lead. */
+  lead: object
   says?: string
   work?: string
   replay?: string
@@ -25,8 +26,8 @@ export interface Lot {
 export interface Street {
   id: string
   name: string
-  /** The shop's own lead; an act may have another. */
-  lead: { name: string }
+  /** The looks of the shop's own lead; an act may have another. */
+  lead: object
   /** Whether the next act comes by itself, some seconds after one has ended. */
   runs: boolean
   lots: Lot[]

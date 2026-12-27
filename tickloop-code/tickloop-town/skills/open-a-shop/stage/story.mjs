@@ -1,8 +1,20 @@
 import register from './people.json' with { type: 'json' };
 
+const own = (people, person) => (people && Object.hasOwn(people, person) ? people[person] : undefined);
+
 /** The name the story and the stage use for a person in an act; `undefined` when nobody gave one. */
 export function nameOf(shop, act, person) {
-  return act.staging.called?.[person] ?? shop.people?.[person]?.name ?? register[person]?.name;
+  return own(act.staging?.called, person) ?? own(shop.people, person)?.name ?? own(register, person)?.name;
+}
+
+/** Everybody who stands or speaks in a staged act, each once. */
+export function playersOf({ staging: { cast, beats } }) {
+  return [...new Set([...Object.keys(cast), ...beats.flatMap(({ say, mention }) => [say?.[0] ?? [], mention ?? []].flat())])];
+}
+
+/** Everybody whose name an act shows, each once: its lead, and once it is staged whoever stands or speaks in it. */
+export function shownIn(act) {
+  return [...new Set([act.lead, ...(act.staging ? playersOf(act) : [])])];
 }
 
 /** Who asks Tickloop in an act on a talk. */

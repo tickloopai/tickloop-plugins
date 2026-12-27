@@ -31,7 +31,7 @@ Three ways, all equally good:
 | --- | --- |
 | somebody of the town | choose four to six (`node <skill>/scripts/people.mjs who`) who fit by age, trade and manner; draw them, `node <skill>/scripts/people.mjs all <picture> <id> <id> …`; show the picture with one line on each |
 | that one, under another name | `node <skill>/scripts/people.mjs into <shop> fangyuan xiaozhou 小周`: a new id in `people` of `shop.json`; looks and voice come along |
-| somebody of their own | ask for three things only: 多大年纪、做什么的、身上总带着什么. Take the nearest in the same way and change in `shop.json` what differs; draw them, `node <skill>/scripts/people.mjs all <picture> <id> --shop <shop>`; change until they say yes |
+| somebody of their own | ask for three things only: 多大年纪、做什么的、身上总带着什么. Take the nearest in the same way and change in `shop.json` what differs; draw them, `node <skill>/scripts/people.mjs all <picture> <id> --shop <shop>`; show the picture; change until they say yes |
 
 - Anybody of the town may be the lead of anybody's shop, **but nobody of 慢半拍**: 林夏 and the others there belong to their own shop, under their name and under any other. Do not offer them. Under their own name they keep looks, voice and manner, and nothing in the shop contradicts what one knows of them; for more freedom take another name.
 - One more limit, only for a shop that is to **apply for a place in Tickloop 小镇** itself: its lead is not 岑安, who leads an official shop. The same looks under another name are fine. So when they choose 岑安, ask once: 以后想申请进小镇吗？
@@ -47,7 +47,7 @@ Three ways, all equally good:
 Suggest three acts, one line each: what goes wrong, what they find out, how one sees that it is done. Then **every act needs one of two things, something that was really made or a talk with Tickloop that was really held.** An act with neither is not staged. Go through them in order:
 
 1. 这一步你手上有什么？ A list, a chat, a plan, a photograph of a page: what they really have. Names and numbers of others are changed before anything is sent anywhere; show them what you changed. 都在脑子里: they tell it, one thing after another as it comes, titles instead of names (二姨、三舅); or you invent the file whole and say so. Many take the second; it is as good.
-2. 这件事你已经和 Tickloop 聊过，或者做出过什么吗？
+2. 这件事你已经和 Tickloop 聊过，或者做出过什么吗？ Their answer decides, not you. A work stands alone only if they had it before you asked; one still to be made is asked of Tickloop, in a talk. Never make it yourself to spare them the talk or its allowance.
    - **A talk**: with `ChatRead` you read it by its id; else they paste it, whole. Read all of it; look for the sentence or number that made them do something else.
    - **A work, and the talk in which it was made**: the same, by that talk.
    - **A work without a talk**, or with one they do not want to show: the act stands on the work alone, and nobody asks in it. They need a picture of it and, if it is to be opened, its address.
@@ -71,4 +71,4 @@ A question not yet asked counts as a filled cell and is marked 还没问; its ac
 
 Go on with [story.md](story.md) from step 2 for the turn and the lines, lay out the workspace (SKILL.md), then the loop for one act. **One act at a time**: stage it, look at it yourself, then show them the phone sketch and ask one thing: 这一幕像你想的吗？ The next act begins when this one is right.
 
-At the end they see everything that is quoted, every number and picture, and strike what they like. Sharing is their press.
+At the end they see everything that is quoted, every number and picture, and strike what they like. Then save it as a 店 and give them the link ([making.md](making.md), 6). Sharing is their press.

@@ -8,6 +8,7 @@ import { Script } from 'node:vm';
 import { escaped, pageBody } from './page.mjs';
 import './scene.mjs'; // not used here: Node then refuses, with file and line, a name that a module of the page asks for or exports and that is not there
 import { readShop } from './shop-check.mjs';
+import { shopFolder } from './shop-folder.mjs';
 import { streetOf } from './town.mjs';
 
 const STAGE = dirname(fileURLToPath(import.meta.url));
@@ -64,7 +65,7 @@ export function bundleOf(entry) {
 /** The page that plays the shop in `directory`, and what it still lacks (`missing`). */
 export function buildPage(directory) {
   const missing = [];
-  const shop = readShop(directory, { missing });
+  const shop = readShop(shopFolder(directory), { missing });
   const pictureAt = (_, path) => `data:image/webp;base64,${readFileSync(join(directory, path)).toString('base64')}`;
   const street = streetOf(shop, {
     pictureAt,
@@ -104,6 +105,6 @@ if (started && existsSync(started) && import.meta.url === pathToFileURL(realpath
   if (directories.length !== 1) throw new Error('A page plays one shop: node build.mjs <folder of a shop> [--to <page.html>]');
   const { page, missing } = buildPage(resolve(directories[0]));
   writeFileSync(to, page);
-  for (const one of missing) console.log(`still missing: ${one}`);
+  for (const { sentence } of missing) console.log(`still missing: ${sentence}`);
   console.log(`built ${basename(to)}: ${Math.ceil(Buffer.byteLength(page) / 1024)} KB`);
 }

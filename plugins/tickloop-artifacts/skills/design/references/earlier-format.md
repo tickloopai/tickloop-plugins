@@ -1,6 +1,6 @@
 # The earlier format
 
-A Design made before the project layout keeps its files at the top: `canvas.json` and plain HTML boards, with no `project/`. It stays in this format: the service refuses `project/` paths in it, so never move or convert it (to remake one in the new format, make a new Design from it on request). Everything in SKILL.md still applies (the design system step, Craft, Questions, Print's sizes and type, Diagrams' forms, Revising, the View Context, NEVER VERIFY) except what this page replaces: the files, the board format, the order of writes and the install paths. The service checks the rules below on every write; a write that breaks one is refused and changes nothing.
+A Design made before the project layout keeps its files at the top: `canvas.json` and plain HTML boards, with no `project/`. It stays in this format: the service refuses `project/` paths in it, so never move or convert it (to remake one in the new format, make a new Design from it on request). Everything in SKILL.md still applies (the design system step, Craft, Questions, Print's sizes and type, Diagrams' forms, Revising, the View Context, the one look at a new Design) except what this page replaces: the files, the board format, the order of writes and the install paths. The service checks the rules below on every write; a write that breaks one is refused and changes nothing.
 
 ## Files and paths
 

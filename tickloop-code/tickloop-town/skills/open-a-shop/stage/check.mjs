@@ -4,13 +4,14 @@
 import { basename, resolve } from 'node:path';
 import { movingFaults } from './moving-check.mjs';
 import { readShop } from './shop-check.mjs';
+import { shopFolder } from './shop-folder.mjs';
 import { streetOf } from './town.mjs';
 
 const [directory, ...acts] = process.argv.slice(2);
 if (!directory) throw new Error('node check.mjs <folder of a shop> [<act> ...]');
 const missing = [];
-const shop = readShop(resolve(directory), { missing });
-for (const one of missing) console.log(`still missing: ${one}`);
+const shop = readShop(shopFolder(resolve(directory)), { missing });
+for (const { sentence } of missing) console.log(`still missing: ${sentence}`);
 for (const act of acts) if (!shop.acts.some(({ id }) => id === act)) throw new Error(`no act "${act}" in ${shop.id}`);
 
 const street = streetOf(shop, { pictureAt: (_, path) => path, replayAt: () => undefined, cardAt: () => undefined });

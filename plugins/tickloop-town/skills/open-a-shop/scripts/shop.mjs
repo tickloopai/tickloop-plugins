@@ -2,6 +2,7 @@
 import { join, resolve } from 'node:path';
 import { layOut } from '../stage/buildings.mjs';
 import { readShop } from '../stage/shop-check.mjs';
+import { shopFolder } from '../stage/shop-folder.mjs';
 import { buildStreet } from '../stage/street.mjs';
 import { streetOf } from '../stage/town.mjs';
 
@@ -11,7 +12,7 @@ const NO_SHOP = { mention: () => undefined };
 /** The shop in `folder`, its street with every picture as a path on the disk, and what it still `missing`. */
 export function shopIn(folder) {
   const directory = resolve(folder), missing = [];
-  const shop = readShop(directory, { missing });
+  const shop = readShop(shopFolder(directory), { missing });
   const street = streetOf(shop, { pictureAt: (_, path) => join(directory, path), replayAt: () => undefined, cardAt: () => undefined });
   return { shop, street, missing };
 }

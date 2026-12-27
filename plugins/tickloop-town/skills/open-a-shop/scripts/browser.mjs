@@ -8,13 +8,21 @@ import { pathToFileURL } from 'node:url';
 
 const PROGRAMS = [process.env.CHROME, '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome', '/Applications/Chromium.app/Contents/MacOS/Chromium', '/Applications/Microsoft Edge.app/Contents/MacOS/Microsoft Edge', '/usr/bin/google-chrome', '/usr/bin/google-chrome-stable', '/usr/bin/chromium', '/usr/bin/chromium-browser', '/usr/bin/microsoft-edge', 'C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe', 'C:\\Program Files (x86)\\Microsoft\\Edge\\Application\\msedge.exe'];
 const WINDOWS = { phone: { width: 390, height: 800, deviceScaleFactor: 2, mobile: true }, wide: { width: 1280, height: 756, deviceScaleFactor: 1, mobile: false } };
-const LATE = 0.8, OPENS_WITHIN = 30000, SETTLES = 250; // the part of a beat that is photographed; milliseconds; milliseconds
+const LATE = 0.8, OPENS_WITHIN = 30000, SETTLES = 250, SAYS_WITHIN = 1000; // the part of a beat that is photographed; the rest in milliseconds
+const REASON_LINES = 3;
 const [page, act, to, shape = 'phone'] = process.argv.slice(2);
 if (!to || !WINDOWS[shape]) throw new Error('node browser.mjs <page.html> <act> <folder for the pictures> [phone|wide]');
 const program = PROGRAMS.find(one => one && existsSync(one));
 if (!program || typeof WebSocket === 'undefined') {
   console.log(program ? 'not looked at in a browser: this needs node 22 or later' : 'not looked at in a browser: there is no Chrome, Chromium or Edge here. Name one with CHROME=<program>, or say in your report that only the sketch was looked at.');
   process.exit(2);
+}
+
+/** Why a browser ended, out of all it said: a crash prints its stack and registers after the reason. */
+function reasonIn(said) {
+  const lines = said.split(/\r?\n/).filter(line => line.trim());
+  const telling = [/fatal/i, /error/i].map(kind => lines.filter(line => kind.test(line))).find(found => found.length) ?? lines;
+  return telling.slice(0, REASON_LINES).join('\n');
 }
 
 // A profile of its own, and a keychain of its own: the person's passwords are never asked for.
@@ -26,7 +34,10 @@ try {
   const address = await new Promise((done, fail) => {
     let said = '';
     browser.stderr.on('data', piece => { said += piece; const found = said.match(/ws:\/\/\S+/); if (found) done(found[0]); });
-    browser.on('exit', () => fail(new Error(`the browser ended: ${said.slice(-300)}`)));
+    const ended = () => fail(new Error(`the browser ended: ${reasonIn(said)}`));
+    // `close` comes once all it said is read, and a child that outlives the browser holds it back.
+    browser.on('close', ended);
+    browser.on('exit', () => setTimeout(ended, SAYS_WITHIN).unref());
     setTimeout(() => fail(new Error('the browser did not start')), OPENS_WITHIN).unref();
   });
   const socket = new WebSocket(address), waiting = new Map(), errors = [];

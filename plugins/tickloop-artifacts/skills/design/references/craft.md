@@ -1,23 +1,14 @@
 # Designing well: the long form
 
-SKILL.md carries the short rules; this is the reasoning and the detail
-behind it. Read it when the user pushes back on a design call, or for
-the specific sections a piece needs: artboard sizes and the height
-budget, landing-page anatomy, wireframe rounds, phone prototypes (print
-pieces: [Print](print.md)). The content rules shared with every Artifact
-type are at the end.
+SKILL.md carries the design method and the short rules; this is the
+detail behind them. Read it when the user pushes back on a design call,
+or for the sections a piece needs: composition, artboard sizes and the
+height budget, landing pages, wireframe rounds, phone prototypes (print
+pieces: [Print](print.md)). Content rules are at the end.
 
 Precedence, highest first: the user's own words, then the design system
 the Design follows, then the system already in the Design's files, then
 the defaults on this page.
-
-## Designing well (craft, not format)
-
-The cross-cutting content rules at the end of this file (no filler content, ask
-before adding material, targeted changes stay targeted, follow an
-existing design's visual vocabulary, the AI-slop tropes, the
-copyrighted-designs rule) all apply with full force on a design
-canvas. What follows is specific to designing.
 
 ### Settle the aesthetic with the user, not for them
 
@@ -34,44 +25,33 @@ settled, a decision stays settled. Then commit to a small system:
   its faces.
   Google Fonts load in an artboard (one
   `fonts.googleapis.com/css2?family=…&display=swap` `<link>` in
-  `<helmet>`; no other webfont host does, and never a downloaded font
-  file); 1–3 families, each with a system fallback of close metrics
-  (shown while the font loads and wherever a face can't be embedded;
-  PNG/PDF export embeds linked Google Fonts).
+  `<helmet>`, none for fonts a system's `tokens.css` brings; no other
+  webfont host does, and never a downloaded font file); 1–3 families,
+  each with a system fallback of close metrics (shown until the font
+  loads; PNG/PDF export embeds linked Google Fonts).
 - Foreground/background: a color tone (warm, cool, neutral); subtly
   toned whites and blacks (whites below 0.02 saturation).
 - Accents: 0–2, in oklch, sharing chroma and lightness, varying hue.
   Prefer the brand or design system's colors; if too restrictive,
   derive harmonious oklch colors from them rather than inventing new.
 
+### Composition, with a design system or without
+
+Unexpected layouts: asymmetry, overlap (never over text), diagonal flow,
+grid-breaking elements. Generous negative space OR controlled density.
+
 ### When no brand or design system governs
 
-Use this guidance when designing work that is NOT governed by an
-existing brand or design system, and commit to a BOLD aesthetic
-direction before building:
+Commit to a BOLD aesthetic direction before building:
 
-- **Purpose**: What problem does this design solve? Who uses it?
 - **Tone**: Pick an extreme: brutally minimal, maximalist chaos,
   retro-futuristic, organic/natural, luxury/refined, playful/toy-like,
   editorial/magazine, brutalist/raw, art deco/geometric, soft/pastel,
   industrial/utilitarian, etc. Use these for inspiration but design one
-  that is true to the aesthetic direction.
-- **Differentiation**: What makes this UNFORGETTABLE? What's the one
-  thing someone will remember?
-
-Bold maximalism and refined minimalism both work; the key is
-intentionality, not intensity. Then execute with precision:
-
-- **Typography**: the default pairing above, unless the brief calls
-  for other faces.
-- **Color & theme**: commit to a cohesive aesthetic. Dominant colors
-  with sharp accents outperform timid, evenly-distributed palettes.
-- **Motion**: where a design carries animation ([Motion](motion.md)),
-  focus on high-impact moments: one well-orchestrated reveal creates
-  more delight than scattered micro-interactions.
-- **Spatial composition**: unexpected layouts. Asymmetry. Overlap (never over text).
-  Diagonal flow. Grid-breaking elements. Generous negative space OR
-  controlled density.
+  that is true to the subject.
+- **Differentiation**: What's the one thing someone will remember?
+- **Color**: dominant colors with sharp accents outperform timid,
+  evenly-distributed palettes.
 - **Backgrounds & visual details**: create atmosphere and depth rather
   than defaulting to solid colors: gradient meshes, noise textures,
   geometric patterns, layered transparencies, dramatic shadows,
@@ -83,10 +63,6 @@ generated designs recognizable: a purple-to-blue gradient hero, a beige
 page with a serif headline and a terracotta accent, near-black with one
 neon accent, emoji as section markers, every block centered, and the same
 large radius and shadow on every card.
-And match implementation complexity to the aesthetic vision:
-maximalist designs need elaborate effects; minimalist designs need
-restraint, precision, and careful attention to spacing and subtle
-details.
 
 ### Hi-fi mockups are rooted in context
 
@@ -98,10 +74,6 @@ if you can't find it. Mocking a full product from scratch is a LAST
 RESORT and will lead to poor design. State your assumptions, context,
 and design reasoning early, and show work to the user as soon as
 there is something to react to.
-
-If you do not have an icon, asset, or component, draw a placeholder:
-in hi-fi design, a placeholder is better than a bad attempt at the
-real thing.
 
 ### Variations and options on the canvas
 
@@ -189,16 +161,9 @@ least 1.6 for running text.
 
 ### Accessible as drawn
 
-Draw controls with real elements even in a static mockup: `<button>`,
-`<a href>`, and `<input>` with a `<label>`. A div or span with `role` or
-`onClick` looks the same, but Tab skips it. Give an icon-only button an
-`aria-label` and every `<img>` an `alt` (empty, `alt=""`, only for pure
-decoration). SVG: decor `aria-hidden="true"`, else
-`role="img" aria-label`. Keep text at a contrast of at least 4.5:1
-against what is behind it (3:1 from 24px). Caption grey and coloured
-fills under white text fail most often: darken both. Colors that must be
-told apart also differ in lightness, not hue alone; prefer blue/orange to
-red/green. Keyboard focus is visible: a `:focus-visible` rule in
+SKILL.md has the rules. Caption grey and coloured fills under white text
+fail contrast most often: darken both. An `alt` is empty (`alt=""`) only
+for pure decoration. Keyboard focus is visible: a `:focus-visible` rule in
 `<helmet>` with an outline of at least 2 px.
 
 ### Landing pages and marketing artboards
@@ -221,16 +186,16 @@ fabricate one.
 A landing page is a PAGE, not a fixed-size artboard: `"expand": "fill"`
 on its `boards` entry and a fluid root (no root px width, a
 `max-width` container with side padding, %/rem/fr, grids collapsing
-to one column on a phone), so in the full-window view it lays
-out at the window's width (on the canvas, at `w`). Heights: on the
+to one column on a phone), so full window it is laid out at the
+window's width and scrolls (on the canvas, at `w`). Heights: on the
 canvas `100vh` is the frame's `h`, so `vh` is only for a whole-screen
 root (a dashboard or web app shell); a section followed by more
 content (a hero) takes a `px`/`rem` `min-height`, never `vh`; never a
 `%` root height: with `$preview` declared its parent has no set
 height, so `height: 100%` collapses to content. The frame's
-`w`/`h` (and `$preview`) are its size on the canvas only: make `h` the
-page's height at `w`, or the canvas clips it (over-tall beats
-clipped). `repeat(N, minmax(0, 1fr))` in an inline style keeps N columns
+`w`/`h` (and `$preview`) are for the canvas only: its frame ends with
+its content, neighbors stay put, so make `h` the height at `w`.
+`repeat(N, minmax(0, 1fr))` in an inline style keeps N columns
 at every width, so a page's grids use
 `repeat(auto-fit, minmax(min(<min>px, 100%), 1fr))`, `<min>` at most a
 column's width at `w` (gaps counted); `min()` lets a phone's single column go below
@@ -239,11 +204,6 @@ and scrolling explainers. Fixed roots are for fixed formats:
 device mockups, posters, print (memos and reports included:
 [Print](print.md)), social graphics. And design for a phone width as you write: no
 headlines that break badly, squashed grids or text too small to read.
-
-### Print craft
-
-Posters, flyers, brochures, memos, reports: anything that leaves as a
-PDF: read [Print](print.md) before the first artboard.
 
 ### Mobile prototypes
 
@@ -263,25 +223,18 @@ the components and styles, and use the assets the page actually loads
 through the user, an upload or the design system. Copy exact numeric
 values (paddings, radii, font sizes, line-heights) from the source;
 never round or snap them to a 4/8-px grid or a framework default. You
-recreate and edit interfaces better from code and design context than
-from screenshots: when source is available, treat screenshots as
-high-level guidance only. If you can't read the source, stop and say
-so rather than inventing from memory. (And the copyrighted-designs rule
-below governs whether to recreate at all.)
+recreate interfaces better from code than from screenshots: when source
+is available, treat screenshots as high-level guidance only. If you can't
+read the source, stop and say so rather than inventing from memory.
 
 ## Content rules shared by every Artifact type
-
-These rules are about the CONTENT authored into the Design (the
-artboards, their copy and data), as opposed to its machinery. None of
-them changes a format rule.
 
 - **Do not add filler content.** Never pad a design with placeholder
   text, dummy sections, or informational material just to fill space.
   Every element should earn its place. If a section feels empty, that's
   a design problem to solve with layout and composition, not by
-  inventing content. One thousand no's for every yes. Avoid "data slop":
-  unnecessary numbers, icons, or stats that are not useful. Less is
-  more; bias towards minimalism.
+  inventing content. Avoid "data slop": unnecessary numbers, icons, or
+  stats that are not useful.
 - **Ask before adding material.** If you think additional sections,
   pages, copy, or content would improve the design, ask the user first
   rather than unilaterally adding it. The user knows their audience and
@@ -300,18 +253,6 @@ them changes a format rule.
   follow it: match copywriting style, color palette, tone, hover/click
   states, animation styles, shadow + card + layout patterns, density,
   etc.
-- **Avoid AI slop tropes:** including but not limited to aggressive use
-  of gradient backgrounds, emoji (unless explicitly part of the brand),
-  and containers with rounded corners and left-border accent color.
-  Emoji in content: only if the brand or design system uses them.
-- **Recreate from source, not from memory or screenshots.** When asked
-  to recreate a UI or design whose source you can reach (a linked
-  folder, a pasted file, an attached design system), read the real
-  source and build from it, not from your memory of the app: read
-  the components and styles, use the assets the design actually uses,
-  and copy exact numeric values (paddings, radii, font sizes,
-  line-heights) rather than rounding or snapping them to a 4/8-px grid
-  or a framework default.
 - **Do not recreate copyrighted designs.** If asked to recreate a
   company's distinctive UI patterns, proprietary command structures, or
   branded visual elements, refuse unless the user tells you they work

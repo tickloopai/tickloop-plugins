@@ -1,6 +1,6 @@
 ---
 name: open-a-shop
-description: Open a shop in Tickloop 小镇, the town of stories - a small 3D series of acts (25 to 40 seconds each) about something an ordinary person wants to get done, at work first but not only, in which an invented person has a small trouble, asks Tickloop, and something really made changes what they do. Use when somebody wants to open a shop (开店), write or stage an act (写一幕、排一幕), add a person to the town, or turn a talk or a work into a story. Covers the story, the register of people, the look, the camera, the talks and publishing. Not for stories about AI itself or about feelings alone with nothing to get done, a flat page, a slide deck or a film.
+description: Open a shop in Tickloop 小镇, the town of stories - a small 3D series of acts (25 to 40 seconds each) about something an ordinary person wants to get done, at work first but not only, in which an invented person has a small trouble, asks Tickloop, and something really made changes what they do. Use when somebody wants to open a shop (开店), write or stage an act (写一幕、排一幕), add a person to the town, or turn a talk or a work into a story. Covers the story, the register of people, the look, the camera, the talks, and saving it in Tickloop as a 店. Not for stories about AI itself or about feelings alone with nothing to get done, a flat page, a slide deck or a film.
 ---
 
 # Open a shop
@@ -40,8 +40,11 @@ Do them in this order. Do not begin a step before the one before it passes its t
 | 6 | The next acts | the same | the same |
 | 7 | Strangers who see the pictures and not the script | [story.md](references/story.md), step 7 | nobody answers wrongly, and what two of them stopped at is mended |
 | 8 | The whole shop: pictures, cards, a browser, then ask | [making.md](references/making.md), 3 to 5 | `doubts.mjs --to-share` finds no fault, and the person said yes |
+| 9 | Save it as a 店, also after every later change | [making.md](references/making.md), 6 | `changed.mjs` names nothing more to send, and the person has the link |
 
 Nobody there to be a stranger: a fresh subagent that gets the pictures alone is the next best, and your report says so. Not even that: say that the step is open.
+
+**A figure or a draft you drew is shown to the person before you ask whether it is right**: the picture itself where your client can, else the file's full path. If you cannot look at pictures, say so and name what to look for: words cut off at a board's edge, two people who look alike.
 
 Asked for one act of a script that exists: read the script, then **step 2 for everybody who speaks**, also a boss without a name, then step 4. No talk held yet: go on with a **rehearsal** (step 4 makes one), say so in every report, and show it to nobody but the person.
 
@@ -56,10 +59,11 @@ One folder, called by the id of the shop, and in it only the shop:
 | `records/<act>.json` | the talk the act quotes, every turn whole |
 | `works/`, `screens/` | pieces of the finished works seen in an act; the whole works for the big screen. WebP |
 | `cards/<act>.webp` | the picture of the act in lists and link previews |
+| `saved.json` | what of it Tickloop has; `changed.mjs` writes it, never you |
 
 What else you make, the script, the files for the talks, the answers as they came, lies beside this folder, not in it.
 
-1. Write `<shop>/shop.json` after [stage/sample/shop.json](stage/sample/shop.json), which has one act of each kind, without its `sample`, `case`, `cover`, `picture` and `work`: the last two are named when they are made. `node <skill>/scripts/values.mjs houses` names houses, states and paints, and the words a state needs. Somebody of the town comes in with `people.mjs into` ([cast.md](references/cast.md)). Lengths: `title` at most 12 letters, `summary` 40 to 80. `"runs": true` lets the shop play on: some seconds after an act the next one begins by itself. Use it for one story told in order; leave it out where each act stands alone. What every field may hold stands in `stage/shop-check.mjs`; you seldom need it, for the check names the field, the place and the reason.
+1. Write `<shop>/shop.json` after [stage/sample/shop.json](stage/sample/shop.json), which has one act of each kind, without its `sample`, `case`, `cover`, `picture` and `work`: the last two are named when they are made. `node <skill>/scripts/values.mjs houses` names houses, states and paints, and the words a state needs. Somebody of the town comes in with `people.mjs into` ([cast.md](references/cast.md)). Lengths: the shop's `name` and `trade` at most 8 letters each, for its sign, and its `line` 24; an act's `id` at most 59, for the names of its files; `title` at most 12 letters, `summary` 40 to 80; what somebody is called, in `people` or in an act's `called`, 25. `"runs": true` lets the shop play on: some seconds after an act the next one begins by itself. Use it for one story told in order; leave it out where each act stands alone. What every field may hold stands in `stage/shop-check.mjs`; you seldom need it, for the check names the act, the field, what is wrong and what to do.
 2. `node <skill>/scripts/open.mjs <shop>` makes the folders and starts every act as [skeleton.json](references/skeleton.json), twelve beats with the shots already set. Run it again when an act is added; it never touches what is there.
 3. Build it once: `node <skill>/stage/build.mjs <shop> --to <page.html>`.
 

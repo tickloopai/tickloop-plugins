@@ -9,7 +9,7 @@ import { LETTERING } from './buildings.mjs';
 /**
  * The fields of each kind of thing beside `kind`, `at` and `shown`: those it `needs`, of which a list means any one of
  * them, and those it `may` have. `art` is one name; with `pieces` it is a list of that many. `isSwinging`: it moves with
- * the act's `tick`.
+ * the act's `tick`. `most`: the largest number of a field the stage draws one piece after another by.
  */
 export const THING_NEEDS = {
   panel: { needs: ['art', 'wide'], may: ['frame', 'label', 'legs', 'lit'] },
@@ -32,7 +32,7 @@ export const THING_NEEDS = {
   piggy: { needs: ['tall'], may: ['wide', 'art'] },
   carton: { needs: ['art', 'wide'], may: ['tall'] },
   sugar: { needs: ['tall'], may: ['wide'] },
-  shutter: { needs: ['wide', 'tall'] },
+  shutter: { needs: ['wide', 'tall'], most: { tall: 3.2 } }, // the front of a house (FOOT in buildings.mjs)
   pocket: { needs: ['tall'], may: ['wide'] },
   doodle: { needs: ['tall'], may: ['wide'] },
   tests: { needs: ['tall'], may: ['wide'] },
@@ -41,12 +41,19 @@ export const THING_NEEDS = {
   choices: { needs: ['art', 'shares'], may: ['pick'], pieces: { least: 1 } },
   book: { needs: ['art', 'paint'], pieces: { least: 2, most: 2 } },
   stamp: { needs: ['art', 'wide'] },
-  pile: { needs: ['many', 'seed'] },
+  pile: { needs: ['many', 'seed'], most: { many: 30 } }, // books, which are as high as a house's front then
   box: { may: ['size', 'paint', 'turn', 'nod', 'roll', 'hand'] },
   shelf: {},
   pages: {},
   stop: {},
 };
+
+/** In a row of a `tally`: eight bundles of five; a ninth would lie beyond the page. */
+export const MOST_STROKES = 40;
+/** The rows of a `tally`, and the blocks of a `bar`, one for each hour of a day. */
+export const MOST_ROWS = 14, MOST_HOURS = 24;
+/** The things of an act. With each of them as full as it may be, a browser still models them all in some two seconds. */
+export const MOST_THINGS = 300;
 
 /**
  * The fields of each move beside `do`, `after` and `over`, in the same way. `only`: the one kind of thing that shows it.

@@ -77,11 +77,11 @@ const directory = resolve(folder), { shop, street, missing } = shopIn(folder), a
 for (const id of asked) if (!shop.acts.some(act => act.id === id)) throw new Error(`no act "${id}" in ${shop.id}`);
 for (const act of acts) {
   if (act.asks === undefined) continue;
-  const isRehearsal = missing.some(one => one.includes(`records/${act.id}.json`)) || JSON.parse(readFileSync(join(directory, `records/${act.id}.json`), 'utf8')).rehearsal;
+  const isRehearsal = missing.some(one => one.code === 'no_record' && one.act === act.id) || JSON.parse(readFileSync(join(directory, `records/${act.id}.json`), 'utf8')).rehearsal;
   if (isRehearsal) (isToShare ? fail : look)(`${act.id}: a rehearsal: the talk was never held, and nobody else may see the act`);
   else if (!act.replay && !act.case) (isToShare ? fail : look)(`${act.id}: the talk has no "replay" yet: the person shares it and gives you the link`);
 }
-if (isToShare) for (const one of missing) fail(`still missing: ${one}`);
+if (isToShare) for (const { sentence } of missing) fail(`still missing: ${sentence}`);
 const { plan, built } = standing(street);
 for (const act of acts) {
   const lot = `${shop.id}/${act.id}`, stands = `${shop.id}/${act.staging.stands ?? act.id}`;

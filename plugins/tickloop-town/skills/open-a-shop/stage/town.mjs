@@ -1,5 +1,5 @@
 import register from './people.json' with { type: 'json' };
-import { askerOf, nameOf } from './story.mjs';
+import { askerOf, nameOf, playersOf } from './story.mjs';
 
 /** The houses behind the street, where a shop does not choose. */
 const BACKS = ['hall', 'lilac', 'blue', 'cream', 'coral'];
@@ -19,7 +19,7 @@ export function streetOf(shop, { pictureAt, replayAt, cardAt }) {
     building: act.look.building,
     state: act.state,
     look: act.look,
-    lead: personOf(shop, act.lead),
+    lead: looksOf(shop, act.lead),
     sound: act.sound ?? shop.sound,
     music: shop.music,
     words: act.words ?? {},
@@ -35,7 +35,7 @@ export function streetOf(shop, { pictureAt, replayAt, cardAt }) {
     act: stagingOf(shop, act, pictureAt),
     cast: castOf(shop, act),
   }));
-  return { id: shop.id, name: shop.name, lead: personOf(shop, shop.lead), backs: shop.backs ?? BACKS, runs: !!shop.runs, lots, yours: besideWhich(lots) };
+  return { id: shop.id, name: shop.name, lead: looksOf(shop, shop.lead), backs: shop.backs ?? BACKS, runs: !!shop.runs, lots, yours: besideWhich(lots) };
 }
 
 /** The street out of `parts`, each with some of its lots: a page reads each act from a file of its own and plays only those it is shown. */
@@ -46,6 +46,12 @@ export function joined(parts) {
 
 const lotId = (shop, act) => `${shop.id}/${act}`;
 const personOf = (shop, id) => shop.people?.[id] ?? register[id];
+/** Whoever comes to see the visitor's shop is not named there, and an act may call them otherwise. */
+function looksOf(shop, id) {
+  const looks = { ...personOf(shop, id) };
+  delete looks.name;
+  return looks;
+}
 
 /** What hangs on the house: a room without a picture of its own shows the finished work of its act. */
 function addressesOf(shop, { look, picture, pictures }, pictureAt) {
@@ -72,8 +78,7 @@ function stagingOf(shop, act, pictureAt) {
 
 /** Everybody who stands or speaks in the act, by the name they have there; who is only heard has no look. */
 function castOf(shop, act) {
-  const { cast, beats } = act.staging, ids = [...Object.keys(cast), ...beats.flatMap(({ say, mention }) => [say?.[0] ?? [], mention ?? []].flat())];
-  return Object.fromEntries([...new Set(ids)].map(id => [id, { ...personOf(shop, id), name: nameOf(shop, act, id) }]));
+  return Object.fromEntries(playersOf(act).map(id => [id, { ...personOf(shop, id), name: nameOf(shop, act, id) }]));
 }
 
 /**

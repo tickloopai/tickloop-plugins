@@ -1,14 +1,11 @@
-import { readFileSync } from 'node:fs';
-
 /** A WebP file says its size within its first bytes, in one of three ways. */
 const HEAD_BYTES = 30;
 const SIDE_BITS = 14,
   SIDE = 2 ** SIDE_BITS - 1;
 
-/** How many pixels wide and high a WebP picture is; `undefined` when the file is none. */
-export function sizeOfWebp(path) {
-  const bytes = readFileSync(path),
-    word = at => bytes.toString('latin1', at, at + 4);
+/** How many pixels wide and high the WebP picture in `bytes`, a `Buffer`, is; `undefined` when they hold none. */
+export function sizeOfWebp(bytes) {
+  const word = at => bytes.toString('latin1', at, at + 4);
   if (bytes.length < HEAD_BYTES || word(0) !== 'RIFF' || word(8) !== 'WEBP') return undefined;
   switch (word(12)) {
     case 'VP8 ':

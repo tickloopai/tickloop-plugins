@@ -97,7 +97,7 @@ The plugin has no program of its own that runs by itself. The files of the `open
 
 ## What it sends
 
-The agent sends requests to `tickloop-chat` at https://tickloop.ai/chat/mcp, with its Tickloop sign-in: the questions it asks, which Chat it reads, the files you ask it to attach, and the name of a Project when you name one. Tickloop Artifacts has a server of its own, `tickloop-artifacts` at https://tickloop.ai/artifacts/mcp, with a sign-in of its own. The plugin carries no credential; the agent keeps both sign-ins where it keeps the sign-in of any MCP server.
+The agent sends requests to `tickloop-chat` at https://tickloop.ai/chat/mcp, with its Tickloop sign-in: the questions it asks, which Chat it reads, the files you ask it to attach, and the name of a Project when you name one. Tickloop Artifacts has a server of its own, `tickloop-artifacts` at https://tickloop.ai/artifacts/mcp, with a sign-in of its own; a shop is saved there, its text and its pictures, without the records of the Chats it quotes. The plugin carries no credential; the agent keeps both sign-ins where it keeps the sign-in of any MCP server.
 
 ## License
 

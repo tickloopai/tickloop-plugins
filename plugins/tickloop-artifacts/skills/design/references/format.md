@@ -71,9 +71,9 @@ Rules beyond SKILL.md's "Rules that bite":
   static comps. A clickable prototype is one artboard per screen,
   joined by links (Links between artboards, below). A PAGE (landing
   page, dashboard, web app screen, scrolling explainer) gets `"expand":
-  "fill"` on its artboard entry and a fluid root: in the full-window view
-  it fills the window and scrolls as a page (without `fill` it is shrunk to
-  fit), and its frame's `h` is its full content height at `w`; side menu +
+  "fill"` on its artboard entry and a fluid root: full window it is laid out
+  at the window's width and scrolls (without `fill` it is shrunk whole);
+  its `h` is its full content height at `w`; side menu +
   content: a `flex-wrap: wrap` row, content
   `flex: 999 1 560px; min-width: 0`, so the menu (never sticky or `100vh`) stacks on a
   phone; toolbars wrap; wide tables get an `overflow-x: auto` box; a one-file design can launch focused (`{"launch": {"view":
