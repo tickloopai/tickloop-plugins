@@ -48,8 +48,8 @@ export interface Act {
   /** The act stands on a talk; without it, on a work alone. */
   asks?: string
   says?: string
-  /** The public id of the Case the town plays; missing until it was set on production. */
-  case?: string
+  /** The Shared Link of the talk; missing until it is shared. */
+  replay?: string
   mine: Mine
   staging: Staging
 }
@@ -79,16 +79,11 @@ export interface ShopFiles {
   sizeOf(path: string): [wide: number, high: number] | undefined
 }
 
-/** Who reads a shop: the town, whose own shops are official, or somebody with a folder on their disk. */
-export type Reader = { kind: 'official' } | { kind: 'folder' }
-export const OFFICIAL: Reader
-export const FOLDER: Reader
-
 /**
- * The shop in `files`, checked whole; throws a `Refusal` when anything of it is wrong for its `reader`, a folder's unless
- * told otherwise. Half a shop is read when a list for what is `missing` is given.
+ * The shop in `files`, from a folder on somebody's disk, checked whole; throws a `Refusal` when anything of it is wrong. Half
+ * a shop is read when a list for what is `missing` is given.
  */
-export function readShop(files: ShopFiles, options?: { reader?: Reader; missing?: Finding[] }): Shop
+export function readShop(files: ShopFiles, options?: { missing?: Finding[] }): Shop
 
 /** The files of a shop as a service keeps them, by their paths in the shop: the texts, and of each picture its size. */
 export interface KeptShop {

@@ -69,7 +69,7 @@ export function buildPage(directory) {
   const pictureAt = (_, path) => `data:image/webp;base64,${readFileSync(join(directory, path)).toString('base64')}`;
   const street = streetOf(shop, {
     pictureAt,
-    replayAt: (shop, act) => act.replay ?? (act.case && `${PRODUCT}/town/${shop.id}/${act.id}/replay`),
+    replayAt: (_, act) => act.replay,
     cardAt(shop, act) {
       const card = `cards/${act.id}.webp`;
       return existsSync(join(directory, card)) ? pictureAt(shop, card) : undefined;

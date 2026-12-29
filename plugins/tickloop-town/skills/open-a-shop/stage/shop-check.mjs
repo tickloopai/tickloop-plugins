@@ -18,15 +18,6 @@ const PHONE_SCREEN = 'screen';
 /** Decimal seconds do not add up exactly. */
 const SECONDS_ROUNDING = 1e-6;
 
-/*
- * Who reads a shop. The town's own shops are official: no sample, no rehearsed talk, a Case and no Shared Link. A folder on
- * somebody's disk may be either kind of shop, or a sample. A maker's shop is kept as an Artifact on the deployment at
- * `origin`: its talks and works lie there, its records stay with the maker, and its files come one after another.
- */
-export const OFFICIAL = { kind: 'official' };
-export const FOLDER = { kind: 'folder' };
-const madeAt = origin => ({ kind: 'maker', origin });
-
 function refuse(where, code, ...facts) {
   throw new Refusal(findingOf(where, code, ...facts));
 }
@@ -124,7 +115,7 @@ const ENTRY = fields(
   {
     summary: text(format.summary_letters), work: like(WORK, 'not_an_artifact'),
     asks: text(), says: text({ most: format.says_letters }),
-    case: like(/^[0-9A-Za-z]{22}$/, 'not_a_case'), replay: like(new RegExp(String.raw`^${SITE}/s/\w+$`), 'not_a_shared_link'),
+    replay: like(new RegExp(String.raw`^${SITE}/s/\w+$`), 'not_a_shared_link'),
     lead: id, look: LOOK, picture, sum: fields({ text: text(), line: text() }, { is_loss: flag }), pictures: map(picture, { isName: id }), words: map(text(), { isName: id }), sound: oneOf(NAMES.sounds),
   },
 );
@@ -219,11 +210,17 @@ export const shopIn = files => withStagings(files, jsonOf(files, SHOP_FILE));
 
 /**
  * Reads the shop in `files`, each act with its `staging` and with the `lead` and the `look` of the shop where it has none of
- * its own, and refuses it (`Refusal`) unless all of it is right for its `reader`. Half a shop is read too when it is given a
- * list for what is `missing`: what is there has to be right all the same.
+ * its own, and refuses it (`Refusal`) unless all of it is right. Half a shop is read too when it is given a list for what is
+ * `missing`: what is there has to be right all the same.
  */
-export function readShop(files, { reader = FOLDER, missing } = {}) {
-  const isMakers = reader.kind === 'maker', awaited = isMakers ? missing : undefined;
+export const readShop = (files, { missing } = {}) => shopOf(files, { missing });
+
+/**
+ * The shop in `files`, from a folder on somebody's disk; or, with an `origin`, as the deployment there keeps it as an
+ * Artifact: its talks and works lie there, its records stay with the maker, and its files come one after another.
+ */
+function shopOf(files, { origin, missing }) {
+  const isMakers = origin !== undefined, awaited = isMakers ? missing : undefined;
   const at = placeOf(files, SHOP_FILE);
   refuseUnless(files.has(SHOP_FILE), at, 'no_shop');
   const written = jsonOf(files, SHOP_FILE);
@@ -233,7 +230,6 @@ export function readShop(files, { reader = FOLDER, missing } = {}) {
   askFor('summary' in written, missing, at.on('summary'), 'no_summary');
   askFor(written.acts.length > 0, awaited, at.on('acts'), 'no_acts');
   refuseUnless(files.folder === undefined || written.id === files.folder, at.on('id'), 'id_not_its_folder', written.id);
-  refuseUnless(reader.kind !== 'official' || !written.sample, at.on('sample'), 'sample_on_the_street');
   refuseUnless(!isMakers || !written.sample, at.on('sample'), 'sample_of_a_maker');
   const ids = written.acts.map(act => act.id);
   refuseUnless(new Set(ids).size === ids.length, at.on('acts'), 'two_acts_one_id', ids);
@@ -250,7 +246,7 @@ export function readShop(files, { reader = FOLDER, missing } = {}) {
   }
   for (const act of shop.acts) {
     const entry = entryOf(at, act), file = placeOf(files, stagingFile(act), act.id);
-    checkEntry(shop, act, files, entry, file, { reader, missing, awaited });
+    checkEntry(shop, act, files, entry, file, { origin, missing, awaited });
     if (act.staging === undefined) continue;
     checkStaging(shop, act, files, file, missing);
     if (act.asks === undefined) continue;
@@ -258,7 +254,7 @@ export function readShop(files, { reader = FOLDER, missing } = {}) {
     if (isMakers) continue;
     const isThere = files.has(recordFile(act));
     askFor(isThere, missing, at.ofAct(act.id), 'no_record', recordFile(act));
-    if (isThere) checkRecord(act, jsonOf(files, recordFile(act), act.id), placeOf(files, recordFile(act), act.id), file, reader);
+    if (isThere) checkRecord(act, jsonOf(files, recordFile(act), act.id), placeOf(files, recordFile(act), act.id), file);
   }
   checkPeople(shop, at, missing);
   return shop;
@@ -278,7 +274,7 @@ function checkPeople({ acts, lead, people = {} }, at, missing) {
 export function readMakersShop({ texts, pictures }, { origin, missing }) {
   const count = Object.keys(pictures).length;
   refuseUnless(count <= format.pictures, new Place('the shop'), 'too_many_pictures', count, format.pictures);
-  return readShop(keptFiles({ texts, pictures }), { reader: madeAt(origin), missing });
+  return shopOf(keptFiles({ texts, pictures }), { origin, missing });
 }
 
 /** The files of a shop that are kept by their paths and lie in no folder. */
@@ -292,7 +288,7 @@ export const keptFiles = ({ texts, pictures }) => ({
 const entryOf = (at, act) => at.ofAct(act.id, `, act ${act.id}`);
 const isKnown = (shop, person) => Object.hasOwn(shop.people ?? {}, person) || Object.hasOwn(register, person);
 
-function checkEntry(shop, act, files, at, file, { reader, missing, awaited }) {
+function checkEntry(shop, act, files, at, file, { origin, missing, awaited }) {
   const { building } = act.look, house = NAMES.buildings[building][act.state];
   refuseUnless(isKnown(shop, act.lead), at.on('lead'), 'unknown_person', act.lead);
   refuseUnless(nameOf(shop, act, act.lead), at.on('lead'), 'lead_without_name', act.lead);
@@ -317,15 +313,12 @@ function checkEntry(shop, act, files, at, file, { reader, missing, awaited }) {
   const [there, gone] = [true, false].map(is => Object.values(STILLS).map(pathOf => pathOf(act.id)).filter(path => files.has(path) === is));
   askFor(!there.length || !gone.length, awaited, at, 'no_second_still', there, gone);
   if (act.asks === undefined) {
-    for (const name of ['says', 'case', 'replay']) refuseUnless(!(name in act), at.on(name), 'field_of_a_talk', name);
+    for (const name of ['says', 'replay']) refuseUnless(!(name in act), at.on(name), 'field_of_a_talk', name);
   } else {
     refuseUnless(act.says, at.on('says'), 'no_says');
-    refuseUnless(!(act.case && act.replay), at.on('replay'), 'case_and_replay');
-    refuseUnless(reader.kind !== 'official' || !act.replay, at.on('replay'), 'replay_on_the_street');
   }
-  if (reader.kind === 'maker') {
-    refuseUnless(!act.case, at.on('case'), 'case_of_a_maker');
-    for (const name of ['work', 'replay']) refuseUnless(!act[name] || act[name].startsWith(`${reader.origin}/`), at.at(name), 'other_site', act[name], reader.origin);
+  if (origin !== undefined) {
+    for (const name of ['work', 'replay']) refuseUnless(!act[name] || act[name].startsWith(`${origin}/`), at.at(name), 'other_site', act[name], origin);
   }
   checkMine(act.mine, at.at('mine'));
 }
@@ -599,9 +592,8 @@ function checkOwnQuotes(act, at, file) {
   act.staging.beats.forEach((beat, i) => refuseUnless(!beat.quoted || beat.say, file.on('beats').on(i, `, beat ${beat.name}`).on('quoted'), 'quoted_by_nobody'));
 }
 
-function checkRecord(act, record, at, file, reader) {
+function checkRecord(act, record, at, file) {
   RECORD(record, at);
-  refuseUnless(reader.kind !== 'official' || !record.rehearsal, at.on('rehearsal'), 'only_rehearsed');
   const wrong = quotedOf(act, record.turns, at, file).find(isReworded);
   if (wrong) throw new Refusal(findingOf(wrong.at, wrong.code, wrong.reworded));
 }

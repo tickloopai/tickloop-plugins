@@ -136,7 +136,7 @@ Then save it. A shop they want to keep half made, or with a rehearsal in it, is 
 | `plan_type_unavailable` | Their plan has no 店: pass the message on |
 | `format` has no `shop`, or `create` answers that it is none of its options; or the Artifact tools are gone | This Tickloop cannot keep a 店 yet, or you are not signed in: say which. The shop stays in its folder, whole, and can be saved later; put it into no other type |
 
-What `check.mjs` lets through and Tickloop refuses: a `work` or a `replay` on another site than the Tickloop it is saved in, a `case`, a `sample`, more than 100 pictures.
+What `check.mjs` lets through and Tickloop refuses: a `work` or a `replay` on another site than the Tickloop it is saved in, a `sample`, more than 100 pictures.
 
 **It is done when** `changed.mjs` names nothing more to send, or the person knows what is not saved. Then give them the `url` of the receipt and say:
 

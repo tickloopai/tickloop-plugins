@@ -33,7 +33,7 @@
       "picture": "screens/menu.webp",
       "asks": "我周末想在巷口摆摊卖绿豆汤，只有一口锅。帮我写一张价目牌，三样东西，每样标上价钱，远远就能看清。",
       "says": "我周末想在巷口摆摊卖绿豆汤，只有一口锅。……三样东西……",
-      "case": "0000000000000000000001",
+      "replay": "https://example.com/s/abc",
       "work": "https://example.com/artifacts/0000000000000000000002",
       "mine": {
         "line": "我想在{place}摆摊卖{goods}，帮我写一张价目牌。",

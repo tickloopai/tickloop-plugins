@@ -79,7 +79,7 @@ for (const act of acts) {
   if (act.asks === undefined) continue;
   const isRehearsal = missing.some(one => one.code === 'no_record' && one.act === act.id) || JSON.parse(readFileSync(join(directory, `records/${act.id}.json`), 'utf8')).rehearsal;
   if (isRehearsal) (isToShare ? fail : look)(`${act.id}: a rehearsal: the talk was never held, and nobody else may see the act`);
-  else if (!act.replay && !act.case) (isToShare ? fail : look)(`${act.id}: the talk has no "replay" yet: the person shares it and gives you the link`);
+  else if (!act.replay) (isToShare ? fail : look)(`${act.id}: the talk has no "replay" yet: the person shares it and gives you the link`);
 }
 if (isToShare) for (const { sentence } of missing) fail(`still missing: ${sentence}`);
 const { plan, built } = standing(street);

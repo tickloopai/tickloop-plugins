@@ -33,7 +33,6 @@ export const SENTENCES = {
   not_a_picture_path: value => `"${value}" is not a WebP picture in works/ or screens/; name it as "works/<name>.webp", with small letters, digits and dashes`,
   not_in_two_rows: value => `"${value}" is not in two rows; write one \\n between them`,
   not_an_artifact: value => `"${value}" is not the link of an Artifact; the person shares the work on its page and copies the link, https://…/s/<code>`,
-  not_a_case: value => `"${value}" is not the id of a Case`,
   not_a_shared_link: value => `"${value}" is not the address of a Shared Link; the person shares the talk on its page and copies the link, https://…/s/<code>`,
   not_a_hand: value => `"${value}" is not the hand of somebody, such as "xiaohe left"`,
   not_a_couplet_side: (value, letters) => `"${value}" is not of ${letters} letters`,
@@ -47,7 +46,6 @@ export const SENTENCES = {
   no_summary: () => 'has no "summary"; say in a few sentences what one reads here',
   no_acts: () => 'has no act yet; add the first one to "acts"',
   id_not_its_folder: id => `the id "${id}" is not the name of its folder; rename one of the two`,
-  sample_on_the_street: () => 'a sample is never on the street',
   sample_of_a_maker: () => 'only the stage\'s own shop is a "sample"; take the field out',
   two_acts_one_id: ids => `two acts with one id: ${ids.join(', ')}; give each its own`,
   no_cover_act: cover => `no act "${cover}" for the cover; name one of "acts", or leave "cover" out for the first`,
@@ -67,9 +65,6 @@ export const SENTENCES = {
   wrong_rows: (name, are, kind, least, most) => `"${name}" has ${are} ${are === 1 ? 'row' : 'rows'}, and a "${kind}" is written in ${least} to ${most}`,
   field_of_a_talk: name => `"${name}" belongs to an act on a talk, and there is no "asks"; add the question, or take "${name}" out`,
   no_says: () => 'asks the AI and has no "says"; add the question, shortened with …… only',
-  case_and_replay: () => 'has a "case" and a "replay"; it plays one; take the other out',
-  replay_on_the_street: () => 'the town plays a "case", not a "replay"',
-  case_of_a_maker: () => 'only the town\'s own shops play a "case"; take it out and give the Shared Link of the talk as "replay"',
   other_site: (value, origin) => `"${value}" lies on another site; link what was made or shared on ${origin}`,
 
   /* The visitor's own question. */
@@ -153,7 +148,6 @@ export const SENTENCES = {
   quoted_by_nobody: () => 'is "quoted" and nobody speaks; give the beat a "say", or take "quoted" out',
   no_turns: () => 'has no "turns"',
   not_a_turn: () => 'has no "who" and "text"',
-  only_rehearsed: () => 'is a rehearsal: the talk has not been held',
   question_not_in_record: question => `nobody asks "${question}"; "asks" is a whole turn of the talk`,
   not_in_record: words => `the talk does not have the words "${words}"; ${LETTER_FOR_LETTER}`,
   not_in_answer: words => `the answer in the talk does not have the words "${words}"; ${LETTER_FOR_LETTER}`,
