@@ -143,9 +143,9 @@ ArtifactRead read_sheet {"artifact_id":"<id>","kind":"readCells","sheet":"Budget
 - A CELL HOLDS PLAIN TEXT IN ONE LOOK. Words in a look of their own (`{"markdown":…}`) are refused
   (`cellValueNotTaken`): write the words as a string. A whole cell's look is a `formatCells`
   ([formats](references/formats.md)).
-- A PERSON IN A CELL is someone who can open the Sheets, as a read or `you` gives them; anyone else is refused
-  (`personNotKnown`). The `name` is the one that their account has, whatever you send. A cell holds at most 40 people
-  (`tooManyPeople`).
+- A PERSON IN A CELL is someone who can open the Sheets or whom a cell already holds, as a read or `you` gives them;
+  anyone else is refused (`personNotKnown`). The `name` is the one that their account has, whatever you send. A cell
+  holds at most 40 people (`tooManyPeople`).
 - `you`, in `readSheets`, is the person you act for, as a person cell ("put me as owner").
 - `"2/3"` OR `"Feb 3"` IS FEBRUARY 3 OF THIS YEAR, and shows its year: a month and a day are a date. A score, a fraction
   or a label that stays as written is `"'2/3"` or `"'Feb 3"`: the text after the `'`.

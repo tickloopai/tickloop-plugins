@@ -3,7 +3,7 @@ import { LETTERING } from './buildings.mjs';
 /*
  * What a shop has to write beside the names of the stage (names.mjs), so that nothing is drawn as nonsense or not at
  * all: shop-check.mjs refuses what lacks it, and what the stage would not read. A new kind of thing, or a new move, gets
- * its line here too; web/vite-plugins/townNeeds.test.ts compares the lines with what the stage plays.
+ * its line here too; web-town/vite-plugins/townNeeds.test.ts compares the lines with what the stage plays.
  */
 
 /**
